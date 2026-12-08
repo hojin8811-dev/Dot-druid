@@ -36,7 +36,7 @@ js/engine.js        타일 렌더·A*·이동·카메라·조우·정화 파동
 js/battle.js        전투 상태머신·교감·진화 연출
 js/ui.js            파티·도감·가방·지도·대사·확인
 js/main.js          진행(타이틀→스타터→필드→보스→정화), 저장, 효과음
-assets/             도트 PNG 30장 — 스타터 9(g/f/w_01~03) · 야생 12(g03/g04/g07/g10_1~3) · 드루이드 6(hero_down/up/left/right/battle/portrait) · 소품 16
+assets/             도트 PNG 42장 — 스타터 9(g/f/w_01~03) · 야생 12(g03/g04/g07/g10_1~3) · 드루이드 6(hero_down/up/left/right/battle/portrait) · 소품 15
 preview/            검수 스크린샷 (v2_*.png = 대표 4장, p1_*/live_* 이전 버전)
 ```
 
