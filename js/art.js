@@ -1321,8 +1321,9 @@
       const cx = tx + Math.round(Math.sin(t * 2.2) * 9);
       rect(g, cx - half, y, half * 2, 1, bark);
       rect(g, cx - half + 2, y, Math.max(1, Math.round(half * 0.7)), 1, bark2);
-      if (y % 7 === 0) rect(g, cx + Math.round(half * 0.3), y, Math.max(1, half - 3), 1, bark3);
-      if (y % 13 === 0) rect(g, cx - half + 1, y, 1, 1, bark3);
+      if (y % 9 === 0) rect(g, cx + half - 3, y, 2, 1, bark3);
+      if (y % 17 === 0) rect(g, cx - 2, y, 1, 1, '#1c1310');
+      if (y % 23 === 0) rect(g, cx - half + 2, y, 1, 1, bark3);
       if (t > 0.9) rect(g, cx - half, y, 1, 1, '#1c1310');
     }
     // 뿌리
