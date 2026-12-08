@@ -1163,15 +1163,17 @@
       const pine = img('assets/tree_pine.png'), oak = img('assets/tree_oak.png'),
         broad = img('assets/tree_broad.png'), dead = img('assets/tree_dead.png');
       const layers = good
-        ? [{ h: 84, rgb: '60,110,80', a: 0.45, n: 16, step: 26 },
-           { h: 132, rgb: '38,80,52', a: 0.32, n: 11, step: 38 },
-           { h: 200, rgb: '26,58,38', a: 0.2, n: 6, step: 72 }]
-        : [{ h: 84, rgb: '26,22,38', a: 0.55, n: 16, step: 26 },
-           { h: 132, rgb: '20,17,30', a: 0.4, n: 11, step: 38 },
-           { h: 200, rgb: '14,12,22', a: 0.3, n: 6, step: 72 }];
+        ? [{ h: 84, rgb: '52,96,70', a: 0.42, n: 13, step: 34 },
+           { h: 132, rgb: '34,72,48', a: 0.30, n: 8, step: 58 },
+           { h: 200, rgb: '22,52,34', a: 0.22, n: 4, step: 112 }]
+        : [{ h: 82, rgb: '32,27,46', a: 0.52, n: 13, step: 34 },
+           { h: 128, rgb: '24,20,36', a: 0.42, n: 8, step: 58 },
+           { h: 196, rgb: '14,12,24', a: 0.34, n: 4, step: 112 }];
       layers.forEach((L, li) => {
         for (let i = 0; i < L.n; i++) {
-          const src = good ? [pine, oak, broad, oak][(i + li) % 4] : dead;
+          let src;
+          if (good) src = [pine, oak, broad, oak][(i + li) % 4];
+          else src = (i % 5 === 2) ? dead : [pine, oak, broad][(i + li) % 3];
           const w = L.h * (src.width / src.height);
           const x = -20 + i * L.step + r() * 18;
           const y = horizon + 6 - (li === 2 ? 10 : 0);
