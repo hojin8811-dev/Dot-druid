@@ -570,9 +570,9 @@
     const capDk = ['#7d3126', '#732c24', '#68281f'][S - 1];
     const stem = ['#f2e0b8', '#ecd6a8', '#e4c894'][S - 1];
     const stemDk = ['#d4bc8c', '#ccb280', '#c0a672'][S - 1];
-    const cy = [33, 31, 30][S - 1];
-    const capR = [16, 21, 27][S - 1];
-    const capRy = [10, 13, 16][S - 1];
+    const cy = [31, 28, 26][S - 1];
+    const capR = [16, 21, 26][S - 1];
+    const capRy = [10, 13, 15][S - 1];
     // 그림자
     ell(g, 32, 60, S === 1 ? 12 : 16, 3, 'rgba(20,20,20,.22)');
     // 발
@@ -597,17 +597,17 @@
     // 무늬
     const spots = [[32, cy - 4, 3], [22, cy + 1, 3], [43, cy + 2, 2], [26, cy - 8, 2], [40, cy - 7, 2]];
     for (const [x, y, r] of spots) { ell(g, x, y, r + 1, r + 1, '#f8e8cc'); ell(g, x, y, r, r - 1, '#fff6e0'); }
-    // 얼굴
-    const ey = cy + 11;
+    // 얼굴 (갓 아래 몸통에)
+    const ey = cy + capRy + 3;
     ell(g, 27, ey, 3, 4, '#2a1c12'); ell(g, 37, ey, 3, 4, '#2a1c12');
     px(g, 26, ey - 1, '#fff'); px(g, 36, ey - 1, '#fff');
     px(g, 27, ey - 2, '#fff'); px(g, 37, ey - 2, '#fff');
     px(g, 22, ey + 4, 'rgba(220,110,110,.55)'); px(g, 42, ey + 4, 'rgba(220,110,110,.55)');
-    rect(g, 30, ey + 6, 5, 1, '#8a4a3a'); px(g, 30, ey + 6, '#8a4a3a');
+    rect(g, 30, ey + 6, 5, 1, '#8a4a3a');
     if (S >= 2) {
       // 팔
-      ell(g, 18, cy + 16, 4, 6, stem); ell(g, 46, cy + 16, 4, 6, stem);
-      ell(g, 18, cy + 21, 4, 3, stemDk); ell(g, 46, cy + 21, 4, 3, stemDk);
+      ell(g, 18, ey + 5, 4, 6, stem); ell(g, 46, ey + 5, 4, 6, stem);
+      ell(g, 18, ey + 10, 4, 3, stemDk); ell(g, 46, ey + 10, 4, 3, stemDk);
     }
     if (S === 3) {
       // 작은 버섯 왕관
@@ -627,72 +627,69 @@
     const c = cv(64, 64), g = ctxOf(c);
     const S = stage;
     const A = '#4c8438', B = '#5fa04a', D = '#2f5c2c', L = '#86cc60';
-    ell(g, 32, 60, S === 1 ? 12 : 16, 3, 'rgba(20,24,16,.25)');
+    ell(g, 32, 60, S === 1 ? 11 : 16, 3, 'rgba(20,24,16,.25)');
+    const face = (hx, hy, r) => {
+      ell(g, hx - 4, hy, 3, 4, '#2a1c12'); ell(g, hx + 4, hy, 3, 4, '#2a1c12');
+      px(g, hx - 4, hy - 2, '#fff'); px(g, hx + 4, hy - 2, '#fff');
+      px(g, hx - 1, hy + 5, '#8a4a3a'); px(g, hx + 1, hy + 5, '#8a4a3a');
+      px(g, hx - 8, hy + 3, 'rgba(224,120,140,.55)'); px(g, hx + 8, hy + 3, 'rgba(224,120,140,.55)');
+    };
     if (S === 1) {
-      // 통통한 새싹 몸통
-      ell(g, 32, 40, 14, 14, D);
-      ell(g, 32, 39, 13, 13, A);
-      ell(g, 29, 35, 9, 8, B);
-      ell(g, 26, 31, 4, 3, L);
-      // 머리 위 새싹
-      rect(g, 31, 20, 2, 8, D);
-      ell(g, 26, 18, 6, 4, A); ell(g, 38, 18, 6, 4, A);
-      ell(g, 26, 17, 4, 2, L); ell(g, 38, 17, 4, 2, L);
-      // 덩굴 팔 (몸에 붙어 뻗는다)
-      line(g, 20, 41, 14, 47, D); line(g, 44, 41, 50, 47, D);
-      ell(g, 14, 48, 4, 3, A); ell(g, 50, 48, 4, 3, A);
-      ell(g, 13, 47, 2, 2, L); ell(g, 51, 47, 2, 2, L);
+      // 몸통
+      ell(g, 32, 44, 12, 11, D);
+      ell(g, 32, 43, 11, 10, A);
+      ell(g, 29, 40, 7, 6, B);
+      // 머리
+      ell(g, 32, 27, 10, 9, D);
+      ell(g, 32, 26, 8, 7, A);
+      ell(g, 30, 23, 5, 3, B);
+      face(32, 26, 8);
+      // 잎 크레스트
+      ell(g, 23, 18, 5, 3, A); ell(g, 41, 18, 5, 3, A);
+      ell(g, 22, 16, 3, 2, L); ell(g, 42, 16, 3, 2, L);
+      rect(g, 31, 17, 2, 5, D);
+      // 덩굴 팔 (몸에서 이어짐)
+      line(g, 21, 42, 14, 47, D); line(g, 43, 42, 50, 47, D);
+      ell(g, 13, 48, 4, 3, A); ell(g, 51, 48, 4, 3, A);
+      px(g, 12, 46, L); px(g, 52, 46, L);
       // 발
-      ell(g, 26, 54, 5, 3, D); ell(g, 38, 54, 5, 3, D);
-      // 몸통 덩굴 결
-      px(g, 24, 34, D); px(g, 25, 33, D); px(g, 39, 41, D); px(g, 40, 42, D);
-      // 얼굴
-      ell(g, 27, 39, 3, 4, '#2a1c12'); ell(g, 37, 39, 3, 4, '#2a1c12');
-      px(g, 26, 38, '#fff'); px(g, 36, 38, '#fff');
-      rect(g, 30, 46, 4, 1, '#8a4a3a');
-      ell(g, 23, 45, 2, 1, 'rgba(220,110,110,.5)'); ell(g, 41, 45, 2, 1, 'rgba(220,110,110,.5)');
+      ell(g, 26, 55, 5, 3, D); ell(g, 38, 55, 5, 3, D);
     } else if (S === 2) {
       // S자 몸통
-      const pts = [[30, 54], [25, 48], [27, 41], [33, 36], [35, 30]];
-      for (const [x, y] of pts) ell(g, x, y, 10, 9, D);
+      const pts = [[30, 54], [25, 48], [27, 41], [33, 37], [35, 32]];
+      for (const [x, y] of pts) ell(g, x, y, 9, 8, D);
       for (const [x, y] of pts) ell(g, x, y - 1, 8, 7, A);
-      for (const [x, y] of pts) ell(g, x - 3, y - 3, 4, 3, B);
+      for (const [x, y] of pts) ell(g, x - 3, y - 3, 3, 2, B);
       // 머리
-      ell(g, 34, 25, 12, 11, D);
-      ell(g, 34, 24, 10, 9, A);
-      ell(g, 31, 20, 6, 5, B);
+      ell(g, 35, 24, 12, 10, D);
+      ell(g, 35, 23, 10, 8, A);
+      ell(g, 32, 19, 6, 4, B);
+      face(35, 23, 10);
       // 잎 크레스트
-      ell(g, 45, 15, 7, 4, A); ell(g, 47, 11, 5, 3, L);
-      ell(g, 22, 13, 6, 4, A); ell(g, 20, 9, 4, 3, L);
-      // 눈
-      ell(g, 29, 24, 3, 4, '#2a1c12'); ell(g, 39, 24, 3, 4, '#2a1c12');
-      px(g, 28, 22, '#fff'); px(g, 38, 22, '#fff');
-      rect(g, 32, 31, 5, 1, '#8a4a3a');
+      ell(g, 46, 15, 6, 3, A); ell(g, 48, 12, 4, 2, L);
+      ell(g, 25, 14, 5, 3, A); ell(g, 23, 11, 3, 2, L);
       // 팔
-      line(g, 24, 34, 16, 40, D); line(g, 44, 32, 51, 38, D);
-      ell(g, 15, 41, 3, 3, B); ell(g, 52, 39, 3, 3, B);
+      line(g, 25, 36, 17, 42, D); line(g, 45, 34, 51, 40, D);
+      ell(g, 16, 43, 4, 3, A); ell(g, 52, 41, 4, 3, A);
     } else {
       // 덩굴룡
-      const pts = [[26, 52], [20, 44], [25, 36], [35, 31], [39, 24]];
-      for (const [x, y] of pts) ell(g, x, y, 13, 11, D);
-      for (const [x, y] of pts) ell(g, x, y - 1, 11, 9, A);
-      for (const [x, y] of pts) ell(g, x - 3, y - 3, 5, 3, B);
+      const pts = [[26, 52], [20, 45], [25, 37], [35, 33], [39, 27]];
+      for (const [x, y] of pts) ell(g, x, y, 12, 10, D);
+      for (const [x, y] of pts) ell(g, x, y - 1, 10, 8, A);
+      for (const [x, y] of pts) ell(g, x - 3, y - 3, 4, 3, B);
       // 머리
-      ell(g, 36, 18, 14, 12, D);
-      ell(g, 36, 17, 12, 10, A);
-      ell(g, 33, 13, 7, 5, B);
-      // 뿔 가지
-      line(g, 27, 9, 22, 1, D); line(g, 22, 1, 19, 0, D);
-      line(g, 45, 9, 50, 1, D); line(g, 50, 1, 53, 0, D);
-      ell(g, 30, 16, 3, 3, '#2a1c12'); ell(g, 42, 16, 3, 3, '#2a1c12');
-      px(g, 30, 14, '#fff'); px(g, 42, 14, '#fff');
-      rect(g, 33, 24, 8, 2, '#8a4a3a');
-      // 잎 갈기
-      ell(g, 21, 22, 8, 5, B); ell(g, 51, 20, 8, 5, B); ell(g, 22, 14, 5, 4, L); ell(g, 50, 13, 5, 4, L);
-      // 꽃
-      ell(g, 49, 38, 5, 5, '#d86a9a'); ell(g, 48, 37, 3, 3, '#f4a8c4'); px(g, 49, 38, '#e8c14a');
-      // 발
-      ell(g, 22, 58, 6, 3, D); ell(g, 34, 58, 6, 3, D);
+      ell(g, 37, 20, 14, 11, D);
+      ell(g, 37, 19, 12, 9, A);
+      ell(g, 34, 15, 7, 4, B);
+      face(37, 19, 12);
+      // 뿔
+      line(g, 28, 11, 23, 3, D); line(g, 23, 3, 20, 2, D);
+      line(g, 46, 11, 51, 3, D); line(g, 51, 3, 54, 2, D);
+      // 잎 갈기 + 꽃
+      ell(g, 22, 24, 7, 4, B); ell(g, 52, 22, 7, 4, B);
+      ell(g, 23, 17, 4, 3, L); ell(g, 51, 16, 4, 3, L);
+      ell(g, 49, 37, 5, 5, '#d86a9a'); ell(g, 48, 36, 3, 3, '#f4a8c4'); px(g, 49, 37, '#e8c14a');
+      ell(g, 22, 57, 6, 3, D); ell(g, 34, 57, 6, 3, D);
     }
     return outline(c, '#20301c');
   }
@@ -700,39 +697,57 @@
   function dandelionArt(stage) {
     const c = cv(64, 64), g = ctxOf(c);
     const S = stage;
-    const stem = '#6f9c52', leaf = '#5c9e45';
-    const by = [32, 28, 24][S - 1], pr = [13, 17, 21][S - 1];
-    ell(g, 32, 60, S === 3 ? 18 : 10, 3, 'rgba(20,24,16,.25)');
+    const stem = '#6f9c52', leaf = '#4c8438', leafL = '#7fc45a';
+    const by = [33, 29, 25][S - 1], pr = [13, 17, 20][S - 1];
+    ell(g, 32, 60, S === 3 ? 17 : 10, 3, 'rgba(20,24,16,.25)');
     // 줄기
-    rect(g, 31, by + pr - 2, 3, 62 - by - pr, stem);
-    rect(g, 31, by + pr - 2, 1, 62 - by - pr, '#8cb86a');
-    // 잎
-    ell(g, 23, by + pr + 12, 9, 3, leaf); ell(g, 41, by + pr + 8, 9, 3, leaf);
-    ell(g, 23, by + pr + 11, 6, 2, '#6cb04e');
-    if (S === 3) { ell(g, 32, 58, 17, 4, '#4c8438'); ell(g, 32, 57, 12, 3, '#5c9e45'); }
-    // 솜 뭉치
-    for (let i = 0; i < 28; i++) {
-      const a = i / 28 * Math.PI * 2;
-      const r1 = pr * (0.72 + (i % 4) * 0.1);
-      const x = 32 + Math.cos(a) * r1, y = by + Math.sin(a) * r1;
-      px(g, x, y, '#e8e4d4');
-      px(g, x + Math.cos(a) * 2, y + Math.sin(a) * 2, '#fbfaf2');
-    }
-    ell(g, 32, by, pr, pr, '#dcd8c8');
-    ell(g, 32, by, pr - 2, pr - 2, '#f2efe2');
-    ell(g, 30, by - 2, pr - 6, pr - 6, '#fbfaf2');
-    // 얼굴
-    ell(g, 27, by - 1, 2, 3, '#2a1c12'); ell(g, 37, by - 1, 2, 3, '#2a1c12');
-    px(g, 26, by - 3, '#fff'); px(g, 36, by - 3, '#fff');
-    rect(g, 30, by + 5, 5, 1, '#8a4a3a');
-    px(g, 24, by + 3, 'rgba(220,140,140,.6)'); px(g, 40, by + 3, 'rgba(220,140,140,.6)');
-    // 눈썹 잎
-    ell(g, 24, by - 9, 5, 3, '#8ec46a'); ell(g, 41, by - 9, 5, 3, '#8ec46a');
+    rect(g, 31, by + pr - 3, 3, 60 - by - pr + 3, stem);
+    rect(g, 31, by + pr - 3, 1, 60 - by - pr + 3, '#8cb86a');
+    // 잎 (뾰족한 잎사귀 3장)
+    const leafShape = (x, y, dx, dy, len, wid) => {
+      const steps = len;
+      for (let i = 0; i < steps; i++) {
+        const t = i / steps;
+        const cx = x + dx * i, cy = y + dy * i;
+        const w = Math.max(1, Math.round(wid * Math.sin(Math.PI * t)));
+        g.fillStyle = leaf;
+        g.fillRect(cx - w, cy, w * 2, 1);
+      }
+      g.fillStyle = leafL;
+      for (let i = 2; i < steps - 2; i += 3) g.fillRect(x + dx * i, y + dy * i - 1, 2, 1);
+    };
+    leafShape(31, by + pr + 4, -1, 1, 10, 3);
+    leafShape(33, by + pr + 7, 1, 1, 9, 3);
+    if (S >= 2) leafShape(31, by + pr + 12, -1, 0, 11, 2);
     if (S === 3) {
-      // 왕관 솜씨
+      for (let i = 0; i < 6; i++) ell(g, 32 + (i - 3) * 5, 58, 4, 2, i % 2 ? leaf : '#3f7a33');
+    }
+    // 솜 (방사형 씨앗)
+    for (let i = 0; i < 22; i++) {
+      const a = i / 22 * Math.PI * 2;
+      const r1 = pr * (0.85 + (i % 3) * 0.1);
+      const x1 = 32 + Math.cos(a) * (pr * 0.5), y1 = by + Math.sin(a) * (pr * 0.5);
+      const x2 = 32 + Math.cos(a) * r1, y2 = by + Math.sin(a) * r1;
+      g.strokeStyle = '#cfcbbb'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      px(g, x2, y2, '#fbfaf2');
+      px(g, x2 + Math.cos(a) * 1.5, y2 + Math.sin(a) * 1.5, '#ffffff');
+    }
+    ell(g, 32, by, pr * 0.82, pr * 0.82, '#e8e4d4');
+    ell(g, 32, by - 1, pr * 0.72, pr * 0.7, '#f6f3e6');
+    ell(g, 30, by - 3, pr * 0.45, pr * 0.4, '#fdfcf4');
+    // 얼굴
+    rect(g, 27, by - 2, 2, 4, '#2a1c12'); rect(g, 36, by - 2, 2, 4, '#2a1c12');
+    px(g, 27, by - 3, '#fff'); px(g, 36, by - 3, '#fff');
+    rect(g, 30, by + 5, 4, 1, '#8a4a3a');
+    px(g, 25, by + 3, 'rgba(224,120,140,.6)'); px(g, 39, by + 3, 'rgba(224,120,140,.6)');
+    // 눈썹 잎
+    ell(g, 23, by - 10, 5, 3, '#8ec46a'); ell(g, 41, by - 10, 5, 3, '#8ec46a');
+    if (S === 3) {
+      // 왕관 솜
       for (let i = 0; i < 7; i++) {
         const a = -Math.PI + i / 6 * Math.PI;
-        const x = 32 + Math.cos(a) * 16, y = by - 8 + Math.sin(a) * 8;
+        const x = 32 + Math.cos(a) * 15, y = by - 9 + Math.sin(a) * 7;
         px(g, x, y, '#fbfaf2'); px(g, x, y - 2, '#e8e4d4');
       }
     }
@@ -772,12 +787,15 @@
       line(g, cx + bodyW / 2 - 1, top + 12, cx + bodyW / 2 + 8, top + 5, T[2]);
       line(g, cx + bodyW / 2 + 8, top + 5, cx + bodyW / 2 + 12, top + 8, T[2]);
     }
-    // 얼굴
-    const fy = top + 12;
-    rect(g, cx - 5, fy, 3, 4, '#241a12'); rect(g, cx + 3, fy, 3, 4, '#241a12');
-    if (S === 3) { px(g, cx - 4, fy + 1, '#8cf07a'); px(g, cx + 4, fy + 1, '#8cf07a'); }
-    else { px(g, cx - 4, fy + 1, '#fff6d8'); px(g, cx + 4, fy + 1, '#fff6d8'); }
-    rect(g, cx - 3, fy + 7, 6, 1, '#3a2418');
+    // 얼굴 (밝은 판 위에)
+    const fy = top + 11;
+    ell(g, cx, fy + 3, 9, 8, T[3]);
+    ell(g, cx, fy + 4, 7, 6, '#c8a068');
+    rect(g, cx - 5, fy, 4, 5, '#241a12'); rect(g, cx + 2, fy, 4, 5, '#241a12');
+    if (S === 3) { px(g, cx - 4, fy + 1, '#8cf07a'); px(g, cx + 3, fy + 1, '#8cf07a'); px(g, cx - 3, fy + 2, '#d8ffc8'); px(g, cx + 4, fy + 2, '#d8ffc8'); }
+    else { px(g, cx - 4, fy + 1, '#ffffff'); px(g, cx + 3, fy + 1, '#ffffff'); px(g, cx - 5, fy + 2, '#f6e6c8'); px(g, cx + 2, fy + 2, '#f6e6c8'); }
+    rect(g, cx - 3, fy + 8, 7, 1, '#3a2418');
+    px(g, cx - 1, fy + 6, '#8a5a40'); px(g, cx + 1, fy + 6, '#8a5a40');
     if (S === 1) { // 도토리 왕자: 볼
       px(g, cx - 8, fy + 5, 'rgba(220,120,110,.5)'); px(g, cx + 8, fy + 5, 'rgba(220,120,110,.5)');
     }
