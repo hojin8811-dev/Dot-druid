@@ -470,8 +470,8 @@
         case 'stump': dx = (T - iw) / 2; dy = -ih + 6; break;
         case 'mushroom': dx = (T - iw) / 2; dy = -ih + 5; break;
         case 'flower': dx = (T - iw) / 2; dy = -ih + 2; break;
-        case 'sign': dx = 2; dy = -ih + 2; break;
-        case 'lamp': dx = 5; dy = -ih + 4; break;
+        case 'sign': dx = (T - iw) / 2; dy = -ih + 2; break;
+        case 'lamp': dx = (T - iw) / 2; dy = -ih + 4; break;
         case 'fence': dx = 0; dy = -ih + 2; break;
         case 'well': dx = (footW - iw) / 2; dy = -ih + 10; break;
         case 'house': case 'house2': dx = (footW - iw) / 2; dy = -ih + 10; break;

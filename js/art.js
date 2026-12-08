@@ -1508,7 +1508,9 @@
     house: 'assets/house_thatch.png',
     house2: 'assets/house_green.png',
     altar: 'assets/altar.png',
-    bridge: 'assets/bridge.png'
+    bridge: 'assets/bridge.png',
+    sign: 'assets/sign.png',
+    lamp: 'assets/lamp.png'
   };
 
   // 시든 상태: 탈색 + 보랏빛 그을림
