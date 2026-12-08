@@ -33,7 +33,7 @@ python3 -m http.server 8000   # druid_fantasy/ 안에서
 | `js/ui.js` | 파티/도감/가방/지도 시트, 대사창(`UI.say`), 확인창, 토스트, HUD 동기화. **도감은 속성별 그룹 + 발견/전체 보기 토글** |
 | `js/main.js` | 진행 흐름·조우/보스/정화 시퀀스·저장(localStorage)·WebAudio 효과음 |
 | `assets/` | 도트 PNG 65장: 스타터 9 · 야생 12 · **1단계 23(`assets/dex/`)** · 드루이드 6 · 소품 15 (모두 투명 배경) |
-| `preview/` | `v2_*.png` 대표 스크린샷 4장(타이틀·마을·전투·정화 후), 이전 `p1_*`/`live_*` |
+| `preview/` | `dex_batch1_gfw.png`(1단계 23종 모아보기) · `v3_dex_gfw/fire/water.png`(인게임 도감) · `v2_*.png` 대표 4장 · 이전 `p1_*`/`live_*` |
 
 ### 좌표·상수
 
