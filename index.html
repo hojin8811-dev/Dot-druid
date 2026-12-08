@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b140c">
+<title>드루이드 판타지 — 시든 숲</title>
+<style>
+:root{
+  --ink:#1b140c; --ink2:#120b06;
+  --wood:#2b1d12; --wood2:#3a2718; --wood3:#6b4526; --wood4:#8a5f38;
+  --parch:#e8d7a8; --parch2:#d8c28f; --cream:#f4e8c8;
+  --green:#6cc24a; --green2:#3f8a2f;
+  --red:#c8483c; --blue:#5fb6d8; --gold:#e8c14a;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;}
+html,body{height:100%; margin:0; overflow:hidden; background:#0d0906;}
+body{
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  color:var(--cream); font-size:14px; letter-spacing:-0.2px;
+  overscroll-behavior:none; touch-action:none;
+}
+#app{position:fixed; inset:0; overflow:hidden; background:#0d0906;}
+.screen{position:absolute; inset:0; display:none; flex-direction:column; overflow:hidden;}
+.screen.on{display:flex;}
+button{font-family:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer;}
+canvas{display:block; image-rendering:pixelated; image-rendering:crisp-edges;}
+
+/* ── 공통 패널/버튼 ─────────────────────────── */
+.frame{background:var(--wood); border:2px solid var(--ink2); box-shadow:inset 0 2px 0 var(--wood2), inset 0 -2px 0 #1a1108;}
+.plaque{
+  background:linear-gradient(180deg,#4a3018 0%,#3a2718 45%,#2b1d12 100%);
+  border:2px solid #150d07; box-shadow:inset 0 1px 0 #7a5430, inset 0 -2px 0 #1a1108, 0 2px 0 #0a0603;
+  color:#f4e8c8;
+}
+.btn{
+  background:linear-gradient(180deg,#6b4526 0%,#573621 50%,#432817 100%);
+  border:2px solid #170e07;
+  box-shadow:inset 0 1px 0 #a97b4c, inset 0 -2px 0 #2a1a0d, 0 2px 0 #0a0603;
+  padding:8px 10px; color:#f8ecca; font-weight:700; font-size:14px;
+  text-shadow:0 1px 0 #2a1a0d;
+}
+.btn:active{transform:translateY(2px); box-shadow:inset 0 1px 0 #a97b4c, inset 0 -1px 0 #2a1a0d, 0 0 0 #000;}
+.btn.green{background:linear-gradient(180deg,#5c9e45 0%,#478235 50%,#336025 100%); box-shadow:inset 0 1px 0 #9ee07a, inset 0 -2px 0 #23421a, 0 2px 0 #0a0603;}
+.btn.dim{opacity:.55;}
+.btn.small{font-size:12px; padding:6px 8px;}
+.tag{display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#cbb98c;}
+.pixel-label{font-size:11px; color:#c6b184; letter-spacing:.5px;}
+
+/* ── 타이틀 ─────────────────────────────────── */
+#title{align-items:center; justify-content:flex-end; background:#101a22;}
+#titleArt{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+#titleInner{position:relative; width:100%; padding:0 22px 74px; display:flex; flex-direction:column; gap:12px; align-items:center;}
+.logo{text-align:center; margin-bottom:6px; filter:drop-shadow(0 3px 0 #101a10);}
+.logo .k{font-size:12px; letter-spacing:3px; color:#9fd0a8;}
+.logo .t{font-size:34px; font-weight:900; letter-spacing:1px; color:#f8f0c8; text-shadow:3px 3px 0 #244a2c, 6px 6px 0 rgba(0,0,0,.35); margin-top:2px;}
+.logo .s{font-size:12px; color:#c8ddc0; margin-top:6px; letter-spacing:1px;}
+#title .btn{width:100%; max-width:280px; text-align:center; font-size:15px; padding:12px;}
+#title .hint{font-size:11px; color:#8fa89a;}
+
+/* ── 오프닝 ─────────────────────────────────── */
+#opening{background:#0d0a14; justify-content:flex-end;}
+#openingArt{position:absolute; inset:0; width:100%; height:100%;}
+#openingBox{padding:14px 16px 26px; background:#1a1420; border-top:2px solid #3a3048;}
+#openingText{min-height:88px; font-size:15px; line-height:1.65; color:#efe6d0;}
+#openingNext{margin-top:10px; text-align:right;}
+
+/* ── 스타터 선택 ────────────────────────────── */
+#select{background:#1a2418; overflow:hidden;}
+#selectHead{padding:16px 16px 6px; text-align:center;}
+#selectHead h2{margin:0; font-size:17px; letter-spacing:.5px; color:#f0e8c8;}
+#selectHead p{margin:6px 0 0; font-size:12px; color:#a8b89a;}
+#cards{flex:1; display:flex; flex-direction:column; gap:8px; padding:8px 12px 6px; overflow:auto; justify-content:center;}
+.card{
+  display:flex; gap:10px; align-items:center; padding:8px 10px;
+  background:linear-gradient(180deg,#32432a,#243320); border:2px solid #101a10;
+  box-shadow:inset 0 1px 0 #5d7a4a, 0 2px 0 #0a120a; text-align:left; position:relative;
+}
+.card.sel{background:linear-gradient(180deg,#4a6a34,#2f4a26); border-color:#e8c14a; box-shadow:0 0 0 2px #8a6a10 inset,0 2px 0 #0a120a;}
+.card .art{width:74px; height:74px; display:flex; align-items:flex-end; justify-content:center; background:#1a2517; border:1px solid #0d140c;}
+.card .art img{max-width:70px; max-height:72px; image-rendering:pixelated;}
+.card .meta{flex:1; min-width:0;}
+.card .nm{font-size:15px; font-weight:800; color:#f8f0c8;}
+.card .role{font-size:11px; color:#cfe0b8; margin-top:2px;}
+.card .spec{font-size:11px; color:#a8c090; margin-top:1px;}
+.card .type{position:absolute; top:8px; right:8px;}
+#selectFoot{padding:8px 14px 22px; display:flex; flex-direction:column; gap:8px;}
+#selectDesc{font-size:12px; color:#c8d8b8; min-height:34px; text-align:center; line-height:1.5;}
+
+/* ── 필드 ───────────────────────────────────── */
+#field{background:#0d120c;}
+#hud{height:60px; flex:0 0 auto; display:flex; align-items:center; gap:7px; padding:5px 7px; background:linear-gradient(180deg,#3a2718,#241609); border-bottom:2px solid #0f0904; box-shadow:inset 0 2px 0 #5e3d20; z-index:5;}
+#portrait{width:44px; height:44px; background:#1c2a18; border:2px solid #120b06; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+#portrait canvas{width:46px; height:60px; margin-top:6px;}
+.bars{flex:1; display:flex; flex-direction:column; gap:3px; min-width:0;}
+.bar{position:relative; height:13px; background:#1a0f08; border:2px solid #0d0704; box-shadow:inset 0 1px 0 #000; overflow:hidden;}
+.bar > i{position:absolute; left:0; top:0; bottom:0; width:50%; background:#6cc24a; box-shadow:inset 0 2px 0 rgba(255,255,255,.28); transition:width .25s;}
+.bar.mp > i{background:#4a9fd0;}
+.bar > span{position:absolute; right:3px; top:-1px; font-size:10px; color:#fff; text-shadow:1px 1px 0 #000,0 0 3px #000; font-weight:700;}
+#purifyBox{display:flex; flex-direction:column; align-items:flex-end; gap:2px; padding-right:2px;}
+#purifyTop{display:flex; align-items:center; gap:4px; font-size:11px; color:#d8e8b8;}
+#purifyTop canvas{width:14px; height:14px;}
+#pips{display:flex; gap:2px;}
+#pips i{width:7px; height:7px; background:#241a12; border:1px solid #0d0704; display:block;}
+#pips i.on{background:#8cf07a; box-shadow:0 0 4px #8cf07a;}
+
+#mapWrap{position:relative; flex:1; overflow:hidden; background:#101a12;}
+#map{width:100%; height:100%;}
+#mapHint{position:absolute; left:0; right:0; bottom:8px; text-align:center; font-size:11px; color:#e8e0c0; text-shadow:1px 1px 0 #000; pointer-events:none; opacity:.9; transition:opacity .5s;}
+#toastWrap{position:absolute; left:0; right:0; top:64px; display:flex; flex-direction:column; gap:4px; align-items:center; pointer-events:none; z-index:30;}
+.toast{background:rgba(24,16,10,.94); border:1px solid #6b4526; color:#f4e8c8; font-size:12px; padding:5px 10px; box-shadow:0 2px 0 rgba(0,0,0,.4); animation:tin .25s ease-out;}
+@keyframes tin{from{transform:translateY(-6px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+#dock{height:64px; flex:0 0 auto; display:flex; background:linear-gradient(180deg,#3a2718,#1e1409); border-top:2px solid #6b4526; box-shadow:inset 0 2px 0 #5e3d20; padding:4px 5px calc(4px + env(safe-area-inset-bottom)); gap:4px; z-index:6;}
+.dbtn{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; background:linear-gradient(180deg,#4a3018,#2b1d12); border:2px solid #150d07; box-shadow:inset 0 1px 0 #7a5430; color:#e8d7a8;}
+.dbtn:active{transform:translateY(1px); background:#241609;}
+.dbtn canvas{width:24px; height:24px;}
+.dbtn span{font-size:10px; color:#d8c49a;}
+
+/* ── 모달 시트 ──────────────────────────────── */
+#sheet{position:absolute; inset:0; display:none; z-index:60;}
+#sheet.on{display:block;}
+#scrim{position:absolute; inset:0; background:rgba(6,4,3,.72);}
+#sheetPanel{position:absolute; left:0; right:0; bottom:0; max-height:82%; display:flex; flex-direction:column; background:#241609; border-top:3px solid #6b4526; box-shadow:0 -4px 0 rgba(0,0,0,.5); animation:up .18s ease-out;}
+@keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+#sheetHead{display:flex; align-items:center; gap:8px; padding:8px 10px; background:linear-gradient(180deg,#4a3018,#2f1e10); border-bottom:2px solid #150d07;}
+#sheetTitle{flex:1; font-size:15px; font-weight:800; color:#f4e8c8;}
+#sheetSub{font-size:11px; color:#bda87c; margin-top:1px;}
+#sheetClose{width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:#3a2718; border:2px solid #150d07;}
+#sheetClose canvas{width:18px; height:18px;}
+#sheetBody{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px; touch-action:pan-y;}
+.rowline{display:flex; gap:8px; align-items:center; padding:8px; background:#2b1d12; border:1px solid #150d07; margin-bottom:6px;}
+.rowline.sel{border-color:#e8c14a;}
+.mini{width:44px; height:44px; background:#1a2418; border:1px solid #0d120c; display:flex; align-items:center; justify-content:center; overflow:hidden; flex:0 0 auto;}
+.mini img{max-width:42px; max-height:42px; image-rendering:pixelated;}
+.mini canvas{width:40px; height:40px;}
+.name{font-size:13px; font-weight:700; color:#f4e8c8;}
+.sub{font-size:11px; color:#b8a67c;}
+.hpbar{height:6px; background:#1a0f08; border:1px solid #0d0704; margin-top:3px; position:relative;}
+.hpbar i{position:absolute; left:0; top:0; bottom:0; background:#6cc24a;}
+.hpbar.low i{background:#d8a03c;}
+.hpbar.crit i{background:#c8483c;}
+.dexchain{display:flex; align-items:flex-end; gap:2px;}
+.dexchain .slot{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 2px; background:#20150c; border:1px solid #120b06;}
+.dexchain canvas,.dexchain img{width:42px; height:42px; object-fit:contain; image-rendering:pixelated;}
+.dexchain .slot.locked canvas{filter:brightness(0) opacity(.55);}
+.dexchain .slot .cn{font-size:9px; color:#b8a67c; text-align:center; line-height:1.1;}
+.bagitem{display:flex; align-items:center; gap:10px; padding:9px; background:#2b1d12; border:1px solid #150d07; margin-bottom:6px;}
+.bagitem .ic{width:30px; height:30px; display:flex; align-items:center; justify-content:center;}
+.bagitem .ic canvas{width:26px; height:26px;}
+.bagitem .cnt{margin-left:auto; font-weight:800; color:#f0d890;}
+.mapbox{position:relative; width:100%; aspect-ratio:3/4; background:#121a12; border:2px solid #150d07; overflow:hidden;}
+.mapbox canvas{width:100%; height:100%;}
+
+/* ── 전투 ──────────────────────────────────── */
+#battle{background:#0a0810; overflow:hidden;}
+#battleSceneWrap{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#12101a;}
+#battleScene{position:absolute; inset:0; width:100%; height:100%;}
+#enemyPlate{position:absolute; left:8px; top:8px; right:8px; display:flex; align-items:center; gap:6px; padding:4px 6px; background:rgba(20,14,10,.86); border:2px solid #0d0704; box-shadow:inset 0 1px 0 #4a3018;}
+#enemyPlate .nm{font-size:12px; font-weight:800;}
+#enemyPlate .bar{flex:1; height:11px;}
+#enemyPlate .hptxt{font-size:9.5px;color:#e8f0d8;min-width:42px;text-align:right;text-shadow:1px 1px 0 #000;}
+#playerPlate .hptxt{font-size:9.5px;color:#e8f0d8;min-width:40px;text-align:right;text-shadow:1px 1px 0 #000;}
+#heartWrap{position:absolute; left:8px; right:8px; top:42px; display:flex; align-items:center; gap:5px; padding:2px 6px; background:rgba(20,14,10,.75); border:1px solid #3a2718;}
+#heartWrap canvas{width:14px; height:14px;}
+#heartBar{flex:1; height:8px; background:#1a0f14; border:1px solid #0d0704; position:relative;}
+#heartBar i{position:absolute; left:0; top:0; bottom:0; background:#e05a7a; transition:width .3s;}
+#heartVal{font-size:10px; color:#f8c0d0; width:26px; text-align:right;}
+#playerPlate{position:absolute; left:8px; right:8px; bottom:62px; display:flex; align-items:center; gap:6px; padding:4px 6px; background:rgba(20,14,10,.82); border:2px solid #0d0704; box-shadow:inset 0 1px 0 #4a3018;}
+#playerPlate .nm{font-size:11.5px; font-weight:800; max-width:104px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+#playerPlate .bar{flex:1; height:11px;}
+#battleLog{position:absolute; left:8px; right:8px; bottom:6px; min-height:48px; padding:6px 8px; background:rgba(14,10,8,.92); border:2px solid #0d0704; box-shadow:inset 0 1px 0 #4a3018; font-size:12.5px; line-height:1.45; color:#f0e4c8;}
+#battleLog .l2{color:#a8b8a0;}
+#cmdPanel{flex:0 0 auto; padding:6px 7px calc(6px + env(safe-area-inset-bottom)); background:linear-gradient(180deg,#241609,#150d07); border-top:2px solid #6b4526;}
+#cmdGrid{display:grid; grid-template-columns:1fr 1fr; gap:5px;}
+.cmd{display:flex; align-items:center; gap:7px; padding:9px 8px; text-align:left; min-height:52px;}
+.cmd .em{width:26px; height:26px; display:flex; align-items:center; justify-content:center; background:#1e1409; border:1px solid #150d07;}
+.cmd .em canvas{width:22px; height:22px;}
+.cmd .tx{display:flex; flex-direction:column; gap:1px;}
+.cmd .tx b{font-size:13.5px; color:#f8f0d0;}
+.cmd .tx i{font-style:normal; font-size:10px; color:#bda87c;}
+#subPanel{display:none; flex-direction:column; gap:4px;}
+#subPanel.on{display:flex;}
+.subrow{display:flex; align-items:center; gap:6px; padding:7px 9px; background:linear-gradient(180deg,#4a3018,#2b1d12); border:2px solid #150d07; box-shadow:inset 0 1px 0 #7a5430; font-size:12.5px; text-align:left;}
+.subrow:active{transform:translateY(1px);}
+.subrow .pw{margin-left:auto; font-size:11px; color:#c8b48a;}
+.subrow .mx{color:#e05a5a; font-weight:700;}
+#subBack{margin-top:2px; text-align:center; font-size:11px; color:#d8c49a; padding:6px; border:1px solid #3a2718; background:#1e1409;}
+
+/* 전투 컷인 */
+#cutin{position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:rgba(8,6,10,.55); z-index:5;}
+#cutin.on{display:flex;}
+#cutinBox{background:#1a1420; border:2px solid #e8c14a; color:#f8f0c8; padding:14px 22px; font-size:16px; font-weight:800; letter-spacing:1px; transform:skewX(-4deg);}
+
+/* 진화 연출 */
+#evo{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; background:rgba(8,14,8,.94); z-index:40; gap:10px;}
+#evo.on{display:flex;}
+#evoCanvas{width:180px; height:180px;}
+#evoText{font-size:15px; color:#d8ffc8; text-align:center; line-height:1.6;}
+#evoName{font-size:20px; font-weight:900; color:#f8f0c8; text-shadow:2px 2px 0 #244a2c;}
+
+/* 정화 연출 */
+#cinematic{position:absolute; inset:0; display:none; z-index:50; background:#0d1a10;}
+#cinematic.on{display:block;}
+#cineCanvas{width:100%; height:100%;}
+#cineText{position:absolute; left:0; right:0; top:16%; text-align:center; font-size:16px; font-weight:800; color:#eaffd8; text-shadow:2px 2px 0 #123a12; opacity:0; transition:opacity .6s; line-height:1.7;}
+#cineText.on{opacity:1;}
+#cineSkip{position:absolute; right:10px; top:10px; font-size:11px; color:#cfe0c0; border:1px solid #3a5a3a; padding:5px 8px; background:rgba(10,20,10,.7);}
+
+/* 배너 */
+#banner{position:absolute; left:0; right:0; top:38%; text-align:center; pointer-events:none; z-index:45;}
+#banner .b1{display:inline-block; background:rgba(16,10,6,.9); border-top:2px solid #e8c14a; border-bottom:2px solid #e8c14a; padding:10px 18px; font-size:18px; font-weight:900; color:#f8ecc0; letter-spacing:1px; opacity:0; transform:scale(.96); transition:all .35s;}
+#banner.on .b1{opacity:1; transform:scale(1);}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 타이틀 -->
+  <div id="title" class="screen on">
+    <canvas id="titleArt"></canvas>
+    <div id="titleInner">
+      <div class="logo">
+        <div class="k">어머니나무 사가</div>
+        <div class="t">드루이드 판타지</div>
+        <div class="s">시든 숲 · 그루터기 골짜기</div>
+      </div>
+      <button class="btn green" id="btnStart">새로 시작</button>
+      <button class="btn" id="btnContinue" style="display:none">이어서 하기</button>
+      <div class="hint">탭해서 땅을 눌러 걸어가고, 풀숲에서 소환수를 만나요</div>
+    </div>
+  </div>
+
+  <!-- 오프닝 -->
+  <div id="opening" class="screen">
+    <canvas id="openingArt"></canvas>
+    <div id="openingBox">
+      <div id="openingText"></div>
+      
+    </div>
+  </div>
+
+  <!-- 스타터 선택 -->
+  <div id="select" class="screen">
+    <div id="selectHead">
+      <h2>어머니나무의 씨앗을 받으세요</h2>
+      <p>셋 다 귀여우니, 한 마리만</p>
+    </div>
+    <div id="cards"></div>
+    <div id="selectFoot">
+      <div id="selectDesc">카드를 눌러 소환수를 골라 주세요.</div>
+      <button class="btn green" id="btnPick" disabled>이 아이와 함께 떠난다</button>
+    </div>
+  </div>
+
+  <!-- 필드 -->
+  <div id="field" class="screen">
+    <div id="hud">
+      <div id="portrait"></div>
+      <div class="bars">
+        <div class="bar hp"><i id="hpFill"></i><span id="hpText">32/32</span></div>
+        <div class="bar mp"><i id="mpFill"></i><span id="mpText">100/100</span></div>
+      </div>
+      <div id="purifyBox">
+        <div id="purifyTop"><canvas id="purifyLeaf"></canvas><span>정화도</span><b id="purifyNum">0/10</b></div>
+        <div id="pips"></div>
+      </div>
+    </div>
+    <div id="mapWrap">
+      <canvas id="map"></canvas>
+      <div id="mapHint">탭 = 걸어가기 · 드래그 = 따라 걷기</div>
+      <div id="toastWrap"></div>
+    </div>
+    <div id="dock">
+      <button class="dbtn" data-sheet="party"><canvas data-icon="party"></canvas><span>파티</span></button>
+      <button class="dbtn" data-sheet="dex"><canvas data-icon="dex"></canvas><span>도감</span></button>
+      <button class="dbtn" data-sheet="bag"><canvas data-icon="bag"></canvas><span>가방</span></button>
+      <button class="dbtn" data-sheet="map"><canvas data-icon="map"></canvas><span>지도</span></button>
+    </div>
+  </div>
+
+  <!-- 전투 -->
+  <div id="battle" class="screen">
+    <div id="battleSceneWrap">
+      <canvas id="battleScene"></canvas>
+      <div id="enemyPlate">
+        <canvas id="enemyType" style="width:14px;height:14px"></canvas>
+        <div class="nm" id="enemyName">야생 버섯콩</div>
+        <div class="bar"><i id="enemyHpFill"></i></div>
+        <div class="hptxt" id="enemyHpText">86/86</div>
+        <div class="tag" id="enemyLv">Lv.2</div>
+      </div>
+      <div id="heartWrap">
+        <canvas data-icon="heart" style="width:16px;height:16px"></canvas>
+        <div id="heartBar"><i id="heartFill"></i></div>
+        <div id="heartVal">0</div>
+      </div>
+      <div id="playerPlate">
+        <div class="nm" id="playerName">도토리콩</div>
+        <div class="bar"><i id="pHpFill"></i></div>
+        <div class="hptxt" id="pHpText">118/118</div>
+        <div class="tag" id="playerLv">Lv.1</div>
+      </div>
+      <div id="battleLog"></div>
+      <div id="cutin"><div id="cutinBox"></div></div>
+      <div id="evo">
+        <canvas id="evoCanvas"></canvas>
+        <div id="evoText"></div>
+        <div id="evoName"></div>
+        <button class="btn small" id="evoOk" style="margin-top:6px">좋아!</button>
+      </div>
+    </div>
+    <div id="cmdPanel">
+      <div id="cmdGrid">
+        <button class="cmd btn" data-cmd="attack"><span class="em"><canvas data-cmdicon="attack"></canvas></span><span class="tx"><b>공격</b><i>소환수 기술</i></span></button>
+        <button class="cmd btn" data-cmd="magic"><span class="em"><canvas data-cmdicon="magic"></canvas></span><span class="tx"><b>자연마법</b><i>드루이드 지원</i></span></button>
+        <button class="cmd btn" data-cmd="bond"><span class="em"><canvas data-cmdicon="bond"></canvas></span><span class="tx"><b>교감</b><i>하트를 채워 계약</i></span></button>
+        <button class="cmd btn" data-cmd="swap"><span class="em"><canvas data-cmdicon="swap"></canvas></span><span class="tx"><b>교체</b><i>다른 소환수</i></span></button>
+      </div>
+      <div id="subPanel"></div>
+    </div>
+  </div>
+
+  <!-- 모달 -->
+  <div id="sheet">
+    <div id="scrim"></div>
+    <div id="sheetPanel">
+      <div id="sheetHead">
+        <div style="flex:1"><div id="sheetTitle">파티</div><div id="sheetSub"></div></div>
+        <button id="sheetClose"><canvas data-icon="close"></canvas></button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <!-- 정화 연출 -->
+  <div id="cinematic">
+    <canvas id="cineCanvas"></canvas>
+    <div id="cineText"></div>
+    <button id="cineSkip">건너뛰기</button>
+  </div>
+
+  <div id="banner"><div class="b1" id="bannerText"></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/mapdata.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
