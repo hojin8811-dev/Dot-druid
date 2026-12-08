@@ -125,7 +125,7 @@
       dex: ['놀라면 포자를 뿜는 버섯. 숲에서 제일 잘 놀란다.',
             '포자 주머니가 커진 버섯. 걸음마다 먼지가 퐁퐁 난다.',
             '골짜기의 포자를 다스리는 버섯 대왕. 숲이 아프면 잠을 못 잔다.'],
-      art: 'mushroom',
+      img: ['assets/g03_1.png', 'assets/g03_2.png', 'assets/g03_3.png'],
       skills: [['spore', 'mushroomBash'], ['spore', 'mushroomBash', 'leafcut'], ['spore', 'leafcut', 'worldWrath']],
       wild: true
     },
@@ -136,7 +136,7 @@
       dex: ['덩굴인지 새싹인지 모르는 것. 손을 내밀면 같이 감긴다.',
             '덩굴 몸통이 길어진 뱀. 채찍처럼 늘어난다.',
             '천 년을 골짜기에서 자란 덩굴룡. 숲의 길을 스스로 만든다.'],
-      art: 'vine',
+      img: ['assets/g04_1.png', 'assets/g04_2.png', 'assets/g04_3.png'],
       skills: [['vineWhip', 'bind'], ['vineWhip', 'bind', 'mushroomBash'], ['vineWhip', 'branchSwing', 'worldWrath']],
       wild: true
     },
@@ -147,7 +147,7 @@
       dex: ['바람을 타고 떠도는 솜씨앗. 잡으려 하면 늘 한 뼘 앞에 있다.',
             '가지에 솜을 달고 다니는 민들레. 숲의 소식을 옮긴다.',
             '바람을 머리에 얹은 나무. 부드럽지만 숲의 길을 알고 있다.'],
-      art: 'dandelion',
+      img: ['assets/g07_1.png', 'assets/g07_2.png', 'assets/g07_3.png'],
       skills: [['seedShot', 'windPunch'], ['seedShot', 'windPunch', 'bind'], ['windPunch', 'bind', 'branchSwing']],
       wild: true
     },
@@ -158,7 +158,7 @@
       dex: ['폭주에서 돌아온 어린 왕자. 아직 뿔이 작다.',
             '골짜기 가장 오래된 나무. 가지를 크게 펼친다.',
             '한때 검은 씨앗을 삼켰던 골짜기의 수호 정령. 이제는 숲의 아버지다.'],
-      art: 'treeking',
+      img: ['assets/g10_1.png', 'assets/g10_2.png', 'assets/g10_3.png'],
       skills: [['rootHeal', 'branchSwing'], ['rootHeal', 'branchSwing', 'acornShield'], ['branchSwing', 'rootHeal', 'worldWrath']],
       guardian: true
     }

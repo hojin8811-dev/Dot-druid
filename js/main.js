@@ -95,7 +95,7 @@
       pcanvas.width = 46; pcanvas.height = 60;
       const pg = pcanvas.getContext('2d');
       pg.imageSmoothingEnabled = false;
-      const hero = Art.heroSprite('down', 0);
+      const hero = Art.portraitHero();
       pg.drawImage(hero, 0, 0, hero.width, hero.height, 1, 2, 44, 57);
       pc.appendChild(pcanvas);
 

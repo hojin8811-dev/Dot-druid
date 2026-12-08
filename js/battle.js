@@ -635,7 +635,10 @@
     g.imageSmoothingEnabled = false;
     const s = { w: r.width, h: r.height };
     const key = B.mode + ':' + Math.round(s.w) + 'x' + Math.round(s.h);
-    if (!bgCache[key]) bgCache[key] = Art.battleBg(B.mode);
+    if (!bgCache[key] || (!bgCache[key + '_r'] && Art.ready(['tree_pine', 'tree_oak', 'tree_broad', 'tree_dead']))) {
+      bgCache[key] = Art.battleBg(B.mode);
+      bgCache[key + '_r'] = Art.ready(['tree_pine', 'tree_oak', 'tree_broad', 'tree_dead']);
+    }
     g.drawImage(bgCache[key], 0, 0, s.w, s.h);
 
     // 흔들림
@@ -653,11 +656,11 @@
     const pimg = spriteImage(a.line, a.stage);
     drawBattler(g, pimg, { x: pp.x + B.lungeP * 26, y: pp.y, h: pp.h }, {});
     // 드루이드
-    const hero = Art.heroSprite('down', 0);
-    const hs = 2.4;
-    g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 26, hero.width * hs, hero.height * hs);
+    const hero = Art.battleHero();
+    const hs = Math.min(110, s.h * 0.17) / hero.height;
+    g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 18, hero.width * hs, hero.height * hs);
     g.fillStyle = 'rgba(20,30,15,.3)';
-    g.beginPath(); g.ellipse(s.w * 0.83, pp.y - 22, 22, 5, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(s.w * 0.83, pp.y - 14, 22, 5, 0, 0, Math.PI * 2); g.fill();
 
     // 피격 플래시
     if (B.hurtE > 0) {
