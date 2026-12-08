@@ -1102,9 +1102,11 @@
   }
 
   // ── 배경(전투·타이틀) ─────────────────────────────────────
-  function tintedCanvas(im, w, h, rgb, alpha, dark) {
+  function tintedCanvas(im, w, h, rgb, alpha, desat) {
     const c = cv(w, h), g = ctxOf(c);
+    if (desat) g.filter = 'saturate(' + desat + ') brightness(0.86)';
     g.drawImage(im, 0, 0, w, h);
+    g.filter = 'none';
     g.globalCompositeOperation = 'source-atop';
     g.fillStyle = 'rgba(' + rgb + ',' + alpha + ')';
     g.fillRect(0, 0, w, h);
@@ -1177,7 +1179,7 @@
           const w = L.h * (src.width / src.height);
           const x = -20 + i * L.step + r() * 18;
           const y = horizon + 6 - (li === 2 ? 10 : 0);
-          const tc = tintedCanvas(src, w, L.h, L.rgb, L.a);
+          const tc = tintedCanvas(src, w, L.h, L.rgb, L.a, good ? 0 : 0.35);
           g.drawImage(tc, Math.round(x), Math.round(y - L.h), Math.round(w), L.h);
         }
       });
