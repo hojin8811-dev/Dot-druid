@@ -489,7 +489,7 @@
       pushLog(`${DATA.species(c.line, c.stage).name}이(가) Lv.${c.lv}이(가) 되었다!`);
       await wait(600);
       const want = DATA.EVOLVE_LV[c.stage];
-      if (c.stage < 3 && c.lv >= want) {
+      if (c.stage < DATA.stagesOf(c.line) && c.lv >= want) {
         const from = DATA.species(c.line, c.stage);
         c.stage++;
         recalc(c);

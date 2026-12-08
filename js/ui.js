@@ -197,50 +197,103 @@
 
     renderDex() {
       const s = this.state;
-      const total = Object.keys(DATA.LINES).length * 3;
-      const caught = Object.keys(s.dex).length;
+      const all = !!this._dexAll;
+      const lines = Object.keys(DATA.LINES);
+      const foundLines = lines.filter(line => {
+        const n = DATA.stagesOf(line);
+        for (let st = 1; st <= n; st++) if (s.dex[DATA.speciesId(line, st)]) return true;
+        return false;
+      }).length;
       $('#sheetTitle').textContent = '도감';
-      $('#sheetSub').textContent = `${caught} / ${total}종 발견`;
+      $('#sheetSub').textContent = `${foundLines} / ${lines.length}계열 발견` + (all ? ' · 전체 미리보기' : '');
       const body = $('#sheetBody'); body.innerHTML = '';
-      Object.keys(DATA.LINES).forEach(line => {
-        const L = DATA.LINES[line];
-        const card = el('div');
-        card.style.cssText = 'background:#2b1d12;border:1px solid #150d07;padding:7px;margin-bottom:7px;';
+
+      // 보기 전환 : 발견한 것만 / 전체 미리보기
+      const bar = el('div');
+      bar.style.cssText = 'display:flex;gap:6px;margin-bottom:9px;';
+      const viewBtn = (label, active, fn) => {
+        const b = el('button', 'btn small', label);
+        b.style.cssText = 'flex:1;text-align:center;' + (active ? 'border-color:#8cf07a;color:#f4ffd8;' : 'opacity:.72;');
+        b.onclick = fn;
+        return b;
+      };
+      bar.appendChild(viewBtn('발견한 것만', !all, () => { this._dexAll = false; this.renderDex(); }));
+      bar.appendChild(viewBtn('전체 보기', all, () => { this._dexAll = true; this.renderDex(); }));
+      body.appendChild(bar);
+
+      const single = lines.filter(l => DATA.stagesOf(l) === 1).length;
+
+      // 속성별 구룹
+      DATA.TYPE_ORDER.forEach(type => {
+        const group = lines.filter(l => DATA.LINES[l].type === type);
+        if (!group.length) return;
         const head = el('div');
-        head.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:5px;';
-        const badge = document.createElement('canvas'); badge.width = 14; badge.height = 14;
-        badge.style.cssText = 'width:14px;height:14px';
-        badge.getContext('2d').drawImage(Art.badge(L.type, 14), 0, 0);
+        head.style.cssText = 'display:flex;align-items:center;gap:6px;margin:10px 0 6px;padding-bottom:3px;border-bottom:1px solid #3a2718;';
+        const badge = document.createElement('canvas'); badge.width = 12; badge.height = 12;
+        badge.style.cssText = 'width:12px;height:12px';
+        badge.getContext('2d').drawImage(Art.badge(type, 12), 0, 0);
         head.appendChild(badge);
-        head.appendChild(el('span', 'sub', `${L.no} · ${DATA.TYPES[L.type].name} · ${DATA.ROLE_INFO[L.role].name}${L.guardian ? ' · 수호 계열' : ''}`));
-        card.appendChild(head);
-        const chain = el('div', 'dexchain');
-        for (let st = 1; st <= 3; st++) {
-          const sp = DATA.species(line, st);
-          const locked = !s.dex[sp.id];
-          const slot = el('div', 'slot' + (locked ? ' locked' : ''));
-          slot.style.flex = '1';
-          this.spriteInto(slot, line, st, locked);
-          const nm = el('div', 'cn');
-          nm.textContent = locked ? '???' : sp.name;
-          slot.appendChild(nm);
-          if (locked) slot.style.filter = 'brightness(.6)';
-          chain.appendChild(slot);
-          if (st < 3) {
-            const ar = el('div');
-            ar.style.cssText = 'align-self:center;color:#6b5a3a;font-size:10px;padding:0 1px;';
-            ar.textContent = '▶';
-            chain.appendChild(ar);
+        head.appendChild(el('span', '', `${DATA.TYPES[type].name} · ${group.length}계열`));
+        head.lastChild.style.cssText = 'font-size:11px;font-weight:800;color:#e8d7a8;';
+        body.appendChild(head);
+
+        group.forEach(line => {
+          const L = DATA.LINES[line];
+          const nStages = DATA.stagesOf(line);
+          const card = el('div');
+          card.style.cssText = 'background:#2b1d12;border:1px solid #150d07;padding:7px;margin-bottom:7px;';
+          const head2 = el('div');
+          head2.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:5px;';
+          head2.appendChild(el('span', 'sub', `${L.no} · ${DATA.TYPES[L.type].name} · ${DATA.ROLE_INFO[L.role].name}${L.guardian ? ' · 수호 계열' : ''}`));
+          if (nStages === 1) {
+            const tag = el('span', '', '1단계');
+            tag.style.cssText = 'margin-left:auto;font-size:9px;color:#9fb87a;border:1px solid #3f5230;padding:0 4px;line-height:1.5;';
+            head2.appendChild(tag);
           }
-        }
-        card.appendChild(chain);
-        const first = DATA.species(line, 1);
-        const desc = el('div', 'sub');
-        desc.style.cssText = 'margin-top:5px;line-height:1.45;';
-        desc.textContent = s.dex[first.id] ? first.dex : '아직 만나지 못한 계열. 시든 숲 어딘가에 있을지도.';
-        card.appendChild(desc);
-        body.appendChild(card);
+          card.appendChild(head2);
+          const chain = el('div', 'dexchain');
+          for (let st = 1; st <= nStages; st++) {
+            const sp = DATA.species(line, st);
+            const seen = !!s.dex[sp.id];
+            const hidden = !seen && !all;
+            const slot = el('div', 'slot' + (hidden ? ' locked' : '') + (nStages === 1 ? ' big' : ''));
+            slot.style.flex = '1';
+            this.spriteInto(slot, line, st, hidden);
+            const nm = el('div', 'cn');
+            if (hidden) nm.textContent = '???';
+            else if (seen) nm.textContent = sp.name;
+            else { nm.textContent = sp.name; nm.style.color = '#8f7f5a'; }
+            slot.appendChild(nm);
+            if (seen) {
+              const ct = el('div');
+              ct.textContent = '발견';
+              ct.style.cssText = 'font-size:8px;color:#8cf07a;line-height:1.2';
+              slot.appendChild(ct);
+            }
+            chain.appendChild(slot);
+            if (st < nStages) {
+              const ar = el('div');
+              ar.style.cssText = 'align-self:center;color:#6b5a3a;font-size:10px;padding:0 1px;';
+              ar.textContent = '▶';
+              chain.appendChild(ar);
+            }
+          }
+          card.appendChild(chain);
+          const first = DATA.species(line, 1);
+          const desc = el('div', 'sub');
+          desc.style.cssText = 'margin-top:5px;line-height:1.45;';
+          desc.textContent = s.dex[first.id] ? first.dex
+            : (all ? first.dex : '아직 만나지 못한 계열. 이 땅이 아니면 다른 땅 어딘가에 있을지도.');
+          if (all && !s.dex[first.id]) desc.style.color = '#8f7f5a';
+          card.appendChild(desc);
+          body.appendChild(card);
+        });
       });
+
+      const tie = el('div', 'sub');
+      tie.style.cssText = 'font-size:10.5px;line-height:1.5;padding:2px 3px 10px;color:#8f7f5a;';
+      tie.textContent = `30계열 · 1단계 ${lines.length}종 수록. ${single}계열은 아직 1단계만 있고, 2·3단계는 다음 업데이트에서 채웁니다.`;
+      body.appendChild(tie);
     },
 
     renderBag() {

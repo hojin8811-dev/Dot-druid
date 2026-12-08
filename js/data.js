@@ -79,7 +79,35 @@
     splash:       { name: '물갈퀴 찌르기', type: 'water', pow: 34, cost: 0, kind: 'phys', desc: '물갈퀴로 할퀸다' },
     aquaJet:      { name: '물대포',     type: 'water', pow: 46, cost: 6,  kind: 'mag', desc: '굵은 물줄기를 쏜다' },
     waveWash:     { name: '물결 씻기',  type: 'water', pow: 0,  cost: 7,  kind: 'heal', heal: 0.28, desc: '물결로 상처를 씻는다' },
-    tidalSurge:   { name: '해일',       type: 'water', pow: 94, cost: 14, kind: 'mag', desc: '큰 물결을 일으킨다' }
+    tidalSurge:   { name: '해일',       type: 'water', pow: 94, cost: 14, kind: 'mag', desc: '큰 물결을 일으킨다' },
+
+    // ── 1단계 23종 전용 (v3 추가) ──
+    // 풀
+    bushPounce:   { name: '수풀 덮치기', type: 'grass', pow: 40, cost: 0,  kind: 'phys', desc: '이끼 덩어리째 덮친다' },
+    petalGuard:   { name: '꽃잎 가호',  type: 'grass', pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '꽃잎 갑옷으로 방어 +30% (3턴)' },
+    hornRush:     { name: '뿔 돌진',    type: 'grass', pow: 44, cost: 4,  kind: 'phys', desc: '새순 돋은 뿔로 들이받는다' },
+    slowGuard:    { name: '느림보 방벽',type: 'grass', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '늘어져서 버틴다, 방어 +35% (3턴)' },
+    spineShot:    { name: '철가시 발사',type: 'grass', pow: 48, cost: 6,  kind: 'phys', desc: '단단한 가시를 쏘아 댄다' },
+    // 불
+    ashCombo:     { name: '잿불 연격',  type: 'fire',  pow: 22, cost: 4,  kind: 'phys', hits: 2, desc: '재를 흩으며 두 번 할퀸다' },
+    waxMend:      { name: '촛농 봉합',  type: 'fire',  pow: 0,  cost: 7,  kind: 'heal', heal: 0.24, desc: '녹은 촛농으로 상처를 덮는다' },
+    lavaArmor:    { name: '용암 장갑',  type: 'fire',  pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '식은 용암 갑옷, 방어 +30% (3턴)' },
+    hatchBlaze:   { name: '부화 폭염',  type: 'fire',  pow: 50, cost: 8,  kind: 'mag',  desc: '껍질을 깨고 불꽃이 터진다' },
+    hearthRush:   { name: '화덕 덤벼들기',type:'fire',  pow: 42, cost: 0,  kind: 'phys', desc: '화덕에서 튀어나와 덤빈다' },
+    popBang:      { name: '딱총 소란',  type: 'fire',  pow: 24, cost: 5,  kind: 'status', status: 'burn', chance: 0.55, desc: '딱 소리와 함께 불똥을 흩뿌린다' },
+    ondolWall:    { name: '온돌 방벽',  type: 'fire',  pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '뜨거운 돌을 세워 막는다, 방어 +35%' },
+    ashBite:      { name: '재밭 물어뜯기',type:'fire',  pow: 20, cost: 3,  kind: 'phys', hits: 2, desc: '재를 파헤치며 물어뜯는다' },
+    volcanoWrath: { name: '화산의 노여움',type:'fire',  pow: 62, cost: 11, kind: 'mag',  desc: '잔불이 화산의 열을 끌어올린다' },
+    // 물
+    pearlShell:   { name: '진주 껍질',  type: 'water', pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '단단한 껍질을 닫는다, 방어 +35% (3턴)' },
+    waveRush:     { name: '파도 돌격',  type: 'water', pow: 42, cost: 0,  kind: 'phys', desc: '파도를 타고 들이받는다' },
+    inkTrouble:   { name: '먹물 소란',  type: 'water', pow: 20, cost: 5,  kind: 'status', status: 'bind', chance: 0.5, desc: '먹물을 뿌려 1턴 묶는다' },
+    moonPalsy:    { name: '달빛 마비',  type: 'water', pow: 22, cost: 6,  kind: 'status', status: 'bind', chance: 0.6, desc: '달빛을 비춰 움직임을 묶는다' },
+    paddleCombo:  { name: '물장구 연타',type: 'water', pow: 20, cost: 4,  kind: 'phys', hits: 2, desc: '물장구를 치며 잇달아 찬다' },
+    umbrellaWall: { name: '우산 방벽',  type: 'water', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '잎 우산을 펼친다, 방어 +35%' },
+    risePillar:   { name: '승천 물기둥',type: 'water', pow: 52, cost: 8,  kind: 'mag',  desc: '물기둥을 세워 끌어올린다' },
+    fallTears:    { name: '폭포 눈물',  type: 'water', pow: 50, cost: 8,  kind: 'mag',  desc: '눈물이 폭포가 되어 쏟아진다' },
+    seaEmbrace:   { name: '바다의 품',  type: 'water', pow: 0,  cost: 8,  kind: 'heal', heal: 0.26, desc: '바닷물로 감싸 상처를 씻는다' }
   };
 
   // ── 계열 7종 × 3단계 = 21종 ────────────────────────────────
@@ -161,6 +189,194 @@
       img: ['assets/g10_1.png', 'assets/g10_2.png', 'assets/g10_3.png'],
       skills: [['rootHeal', 'branchSwing'], ['rootHeal', 'branchSwing', 'acornShield'], ['branchSwing', 'rootHeal', 'worldWrath']],
       guardian: true
+    },
+
+    // ── v3: 풀·불·물 1단계 23종 (2·3단계는 후속 작업) ────────────
+    G02: {
+      no: 'G-02', type: 'grass', role: 'vanguard', fruit: '도토리', stages: 1,
+      names: ['이끼곰'],
+      specialty: '수풀 덮치기', trait: '피해를 받을 때마다 공격 +5% (최대 3회)',
+      dex: ['이끼가 수염처럼 자란 곰. 바위에 앉아 있으면 돌인지 곰인지 모른다.'],
+      img: ['assets/dex/g02_1.png'],
+      skills: [['tackle', 'bushPounce']]
+    },
+    G05: {
+      no: 'G-05', type: 'grass', role: 'healer', fruit: '도토리', stages: 1,
+      names: ['꽃봉오리'],
+      specialty: '꽃잎 가호', trait: '회복 기술을 쓸 때 아군 전체 HP 3% 추가 회복',
+      dex: ['아직 꽃잎을 다 펼치지 못한 봉오리 요정. 위험하면 꽃잎 갑옷을 닫아 버린다.'],
+      img: ['assets/dex/g05_1.png'],
+      skills: [['seedShot', 'petalGuard']]
+    },
+    G06: {
+      no: 'G-06', type: 'grass', role: 'vanguard', fruit: '도토리', stages: 1,
+      names: ['아기사슴'],
+      specialty: '뿔 돌진', trait: '처음 마주친 적에게 첫 타격 위력 +25%',
+      dex: ['뿔에 새순이 돋는 아기사슴. 오늘따라 뿔이 간지러운지 자꾸 머리를 흔든다.'],
+      img: ['assets/dex/g06_1.png'],
+      skills: [['tackle', 'hornRush']]
+    },
+    G08: {
+      no: 'G-08', type: 'grass', role: 'bulwark', fruit: '도토리', stages: 1,
+      names: ['잎늘보'],
+      specialty: '느림보 방벽', trait: '방어 기술을 쓴 다음 턴 받는 피해 -15%',
+      dex: ['하루 스무 시간을 자는 나무늘보. 잠결에도 곁에 있는 이를 꼭 붙들고 있다.'],
+      img: ['assets/dex/g08_1.png'],
+      skills: [['slowGuard', 'tackle']]
+    },
+    G09: {
+      no: 'G-09', type: 'grass', role: 'burst', fruit: '도토리', stages: 1,
+      names: ['가시콩'],
+      specialty: '철가시 발사', trait: '적 HP가 절반 이하일 때 위력 +15%',
+      dex: ['가시가 철처럼 단단한 고슴도치. 다정하게 안으려다 손을 다치기 일쑤다.'],
+      img: ['assets/dex/g09_1.png'],
+      skills: [['spineShot', 'leafcut']]
+    },
+    F02: {
+      no: 'F-02', type: 'fire', role: 'combo', fruit: '매운고추', stages: 1,
+      names: ['잿구리'],
+      specialty: '잿불 연격', trait: '두 번째 공격마다 잿불이 터져 추가 피해 4',
+      dex: ['재를 휘날리며 도망다니는 장난꾸러기. 발자국이 잿가루로 남아 금방 들킨다.'],
+      img: ['assets/dex/f02_1.png'],
+      skills: [['emberRush', 'ashCombo']]
+    },
+    F03: {
+      no: 'F-03', type: 'fire', role: 'healer', fruit: '매운고추', stages: 1,
+      names: ['촛방울'],
+      specialty: '촛농 봉합', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['녹았다 굳었다를 반복하는 촛농 정령. 다정한 말을 들으면 몸이 살짝 녹는다.'],
+      img: ['assets/dex/f03_1.png'],
+      skills: [['waxMend', 'emberRush']]
+    },
+    F04: {
+      no: 'F-04', type: 'fire', role: 'bulwark', fruit: '매운고추', stages: 1,
+      names: ['자갈불'],
+      specialty: '용암 장갑', trait: '불 속성 기술을 받으면 피해 -20%',
+      dex: ['식은 용암 덩어리가 툭툭 걷는다. 앉은 자리만 조용히 따뜻해진다.'],
+      img: ['assets/dex/f04_1.png'],
+      skills: [['lavaArmor', 'emberRush']]
+    },
+    F05: {
+      no: 'F-05', type: 'fire', role: 'burst', fruit: '매운고추', stages: 1,
+      names: ['불씨알'],
+      specialty: '부화 폭염', trait: '전투 시작 후 2턴간 위력 +20%',
+      dex: ['아직 껍질 속 불씨인 병아리. 부화하면 불꽃이 된다고 한다.'],
+      img: ['assets/dex/f05_1.png'],
+      skills: [['emberRush', 'hatchBlaze']]
+    },
+    F06: {
+      no: 'F-06', type: 'fire', role: 'vanguard', fruit: '매운고추', stages: 1,
+      names: ['화롯냥'],
+      specialty: '화덕 덤벼들기', trait: '적을 처음 공격할 때 선제 피해 +15%',
+      dex: ['화덕 속에서 잠드는 고양이. 밖에 나오면 발끝이 늘 따뜻하다.'],
+      img: ['assets/dex/f06_1.png'],
+      skills: [['hearthRush', 'emberRush']]
+    },
+    F07: {
+      no: 'F-07', type: 'fire', role: 'disruptor', fruit: '매운고추', stages: 1,
+      names: ['딱총불레'],
+      specialty: '딱총 소란', trait: '놀란 적에게 20% 확률로 화상 추가',
+      dex: ['놀라면 딱 하고 터지는 벌레. 숲에서 제일 잘 놀라면서 제일 시끄럽다.'],
+      img: ['assets/dex/f07_1.png'],
+      skills: [['popBang', 'emberRush']]
+    },
+    F08: {
+      no: 'F-08', type: 'fire', role: 'bulwark', fruit: '매운고추', stages: 1,
+      names: ['온돌개구리'],
+      specialty: '온돌 방벽', trait: '턴 종료 시 HP 3% 회복',
+      dex: ['배에 따뜻한 돌을 깐 두꺼비. 겨울잠 자는 이를 엉덩이로 덥혀 준다.'],
+      img: ['assets/dex/f08_1.png'],
+      skills: [['ondolWall', 'emberRush']]
+    },
+    F09: {
+      no: 'F-09', type: 'fire', role: 'combo', fruit: '매운고추', stages: 1,
+      names: ['잿멍이'],
+      specialty: '재밭 물어뜯기', trait: '물리 기술을 2회 연속 쓰면 위력 +12%',
+      dex: ['재밭을 파헤치는 강아지. 코끝이 늘 새까맣다.'],
+      img: ['assets/dex/f09_1.png'],
+      skills: [['ashBite', 'emberRush']]
+    },
+    F10: {
+      no: 'F-10', type: 'fire', role: 'burst', fruit: '매운고추', stages: 1,
+      names: ['잔불이'],
+      specialty: '화산의 노여움', trait: 'HP가 낮을수록 불 위력 상승 (최대 +25%)',
+      dex: ['화산의 옛 화로에 남은 잔불. 지팡이를 짚고 골짜기를 천천히 걷는다.'],
+      img: ['assets/dex/f10_1.png'],
+      skills: [['volcanoWrath', 'emberRush']],
+      guardian: true
+    },
+    W02: {
+      no: 'W-02', type: 'water', role: 'bulwark', fruit: '물열매', stages: 1,
+      names: ['조개똑'],
+      specialty: '진주 껍질', trait: '방어 중 받은 피해의 10%를 기력으로 돌려받는다',
+      dex: ['입을 열면 진주가 톡 떨어지는 조개. 떨어진 진주는 아무에게나 주지 않는다.'],
+      img: ['assets/dex/w02_1.png'],
+      skills: [['pearlShell', 'splash']]
+    },
+    W03: {
+      no: 'W-03', type: 'water', role: 'vanguard', fruit: '물열매', stages: 1,
+      names: ['물개콩'],
+      specialty: '파도 돌격', trait: '전투 첫 턴 기력 +5',
+      dex: ['파도 타기 선수인 물개. 파도가 없으면 혼자 몸으로 만든다.'],
+      img: ['assets/dex/w03_1.png'],
+      skills: [['waveRush', 'splash']]
+    },
+    W04: {
+      no: 'W-04', type: 'water', role: 'disruptor', fruit: '물열매', stages: 1,
+      names: ['촉수콩'],
+      specialty: '먹물 소란', trait: '상태이상을 건 적의 방어 -10%',
+      dex: ['발 여덟 개로 뭐든 집어 드는 꼬마 문어. 인사인지 붙잡는 건지 모르겠다.'],
+      img: ['assets/dex/w04_1.png'],
+      skills: [['inkTrouble', 'splash']]
+    },
+    W05: {
+      no: 'W-05', type: 'water', role: 'disruptor', fruit: '물열매', stages: 1,
+      names: ['말랑 해파리'],
+      specialty: '달빛 마비', trait: '상태이상 지속 +1턴',
+      dex: ['밤에만 빛나는 해파리. 달빛을 받으면 종 모양 몸이 은은하게 빛난다.'],
+      img: ['assets/dex/w05_1.png'],
+      skills: [['moonPalsy', 'splash']]
+    },
+    W06: {
+      no: 'W-06', type: 'water', role: 'combo', fruit: '물열매', stages: 1,
+      names: ['물장구 오리'],
+      specialty: '물장구 연타', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['물장구의 달인인 청둥오리. 물소리만 나도 어디선가 나타난다.'],
+      img: ['assets/dex/w06_1.png'],
+      skills: [['paddleCombo', 'splash']]
+    },
+    W07: {
+      no: 'W-07', type: 'water', role: 'bulwark', fruit: '물열매', stages: 1,
+      names: ['우산 두꺼비'],
+      specialty: '우산 방벽', trait: '물 속성 공격을 받으면 피해 -20%',
+      dex: ['우산을 쓰고 다니는 두꺼비. 비가 오는 날이 제일 신난다.'],
+      img: ['assets/dex/w07_1.png'],
+      skills: [['umbrellaWall', 'splash']]
+    },
+    W08: {
+      no: 'W-08', type: 'water', role: 'burst', fruit: '물열매', stages: 1,
+      names: ['미꾸리'],
+      specialty: '승천 물기둥', trait: '기력이 가득할 때 위력 +15%',
+      dex: ['물길을 따라 용이 된다는 비단잉어. 아직은 미꾸리처럼 부지런하다.'],
+      img: ['assets/dex/w08_1.png'],
+      skills: [['risePillar', 'splash']]
+    },
+    W09: {
+      no: 'W-09', type: 'water', role: 'burst', fruit: '물열매', stages: 1,
+      names: ['훌쩍이'],
+      specialty: '폭포 눈물', trait: '적이 상태이상일 때 위력 +20%',
+      dex: ['슬픔을 먹고 자라는 눈물 요정. 위로받으면 눈물이 반짝반짝 빛난다.'],
+      img: ['assets/dex/w09_1.png'],
+      skills: [['fallTears', 'splash']]
+    },
+    W10: {
+      no: 'W-10', type: 'water', role: 'bulwark', fruit: '물열매', stages: 1,
+      names: ['물보라'],
+      specialty: '바다의 품', trait: '파티가 2마리 이상일 때 방어 +10%',
+      dex: ['바다의 고대 어미의 첫 모습. 물보라가 뭉쳐 아기처럼 굴러다닌다.'],
+      img: ['assets/dex/w10_1.png'],
+      skills: [['seaEmbrace', 'splash']],
+      guardian: true
     }
   };
 
@@ -186,6 +402,11 @@
   };
 
   function speciesId(line, stage) { return line + '-' + stage; }
+  function stagesOf(line) {
+    const L = LINES[line];
+    if (!L || !L.names) return 0;
+    return L.stages || L.names.length;
+  }
   function species(line, stage) {
     const L = LINES[line];
     const st = ROLE_STATS[L.role][stage - 1];
@@ -207,6 +428,6 @@
   global.DATA = {
     TYPES, TYPE_ORDER, CHART, typeMult, ROLE_STATS, ROLE_INFO, SKILLS, LINES,
     EVOLVE_LV, XP_TABLE, SPELLS, WILD, DRUID,
-    species, speciesId, statTotal
+    species, speciesId, statTotal, stagesOf
   };
 })(window);
