@@ -140,7 +140,48 @@
     woolSpark:    { name: '뭉치면 찌릿',type: 'bolt',  pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '털을 뭉쳐 방패로 만든다, 방어 +30%' },
     flashDaze:    { name: '섬광 눈부심',type: 'bolt',  pow: 14, cost: 5,  kind: 'status', status: 'bind', chance: 0.55, desc: '전구를 터뜨려 눈을 멀게 한다' },
     thunderDrum:  { name: '우레 고동',  type: 'bolt',  pow: 46, cost: 8,  kind: 'mag', desc: '북을 쳐 우레를 부른다' },
-    judgementBolt:{ name: '뇌정의 일격',type: 'bolt',  pow: 66, cost: 12, kind: 'mag', desc: '하늘에서 벼락을 한 줄로 내린다' }
+    judgementBolt:{ name: '뇌정의 일격',type: 'bolt',  pow: 66, cost: 12, kind: 'mag', desc: '하늘에서 벼락을 한 줄로 내린다' },
+    // ── v5: 얼음(I)·독(P)·빛(H)·어둠(D) 40계열 1단계 전용 ──
+    snowballBody:   { name: '눈뭉치 몸', type: 'ice', pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '눈을 뭉쳐 몸을 감싼다, 방어 +30% (3턴)' },
+    waddleRush:     { name: '뒤뚱 돌진', type: 'ice', pow: 44, cost: 3,  kind: 'phys', desc: '뒤뚱뒤뚱 들이받는다' },
+    snowAmbush:     { name: '눈 속 연격', type: 'ice', pow: 23, cost: 5,  kind: 'phys', hits: 2, desc: '눈 속에서 튀어나와 두 번 할퀸다' },
+    iceFishSmash:   { name: '얼음 낚시 강타', type: 'ice', pow: 54, cost: 8,  kind: 'phys', desc: '앞발로 얼음을 내리친다' },
+    icicleDrop:     { name: '고드름 낙하', type: 'ice', pow: 52, cost: 8,  kind: 'mag', desc: '머리 위로 고드름을 떨어뜨린다' },
+    snowBurrow:     { name: '눈굴 연타', type: 'ice', pow: 22, cost: 4,  kind: 'phys', hits: 2, desc: '눈굴에서 나와 잇달아 찬다' },
+    coldCompress:   { name: '얼음물 냉찜질', type: 'ice', pow: 0,  cost: 7,  kind: 'heal', heal: 0.24, desc: '차가운 물로 상처를 식힌다' },
+    snowPetalFlurry: { name: '눈꽃 뿌리기', type: 'ice', pow: 18, cost: 6,  kind: 'status', status: 'bind', chance: 0.6, desc: '눈꽃을 뿌려 시야를 가린다' },
+    furWarmth:      { name: '털 속 온기', type: 'ice', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '털에 온기를 모아 버틴다, 방어 +35% (3턴)' },
+    blizzardCrown:  { name: '눈보라 왕관', type: 'ice', pow: 24, cost: 8,  kind: 'status', status: 'bind', chance: 0.65, desc: '왕관에서 눈보라가 쏟아진다' },
+    poisonRush:     { name: '독 돌진', type: 'poison', pow: 42, cost: 3,  kind: 'phys', status: 'poison', chance: 0.35, desc: '독을 흘리며 들이받는다' },
+    venomFang:      { name: '맹독 이빨', type: 'poison', pow: 30, cost: 6,  kind: 'phys', status: 'poison', chance: 0.6, desc: '맹독을 묻힌 이빨로 문다' },
+    pincerBash:     { name: '집게 강타', type: 'poison', pow: 52, cost: 8,  kind: 'phys', desc: '큰 집게로 내리친다' },
+    webTrap:        { name: '거미줄 덫', type: 'poison', pow: 16, cost: 6,  kind: 'status', status: 'bind', chance: 0.65, desc: '거미줄로 발을 묶는다' },
+    mildMold:       { name: '약곰팡이', type: 'poison', pow: 0,  cost: 7,  kind: 'heal', heal: 0.22, desc: '곰팡이 약을 발라 상처를 덮는다' },
+    bloodSip:       { name: '흡혈 연타', type: 'poison', pow: 20, cost: 4,  kind: 'phys', hits: 2, desc: '앵앵거리며 두 번 빨아댄다' },
+    toxicPollen:    { name: '독꽃가루', type: 'poison', pow: 14, cost: 5,  kind: 'status', status: 'poison', chance: 0.7, desc: '독꽃가루를 흩뿌린다' },
+    hundredLegs:    { name: '백발 연격', type: 'poison', pow: 19, cost: 5,  kind: 'phys', hits: 2, desc: '백 개의 발로 잇달아 찬다' },
+    spikePuff:      { name: '가시 부풀리기', type: 'poison', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '가시를 세워 부풀어 오른다, 방어 +35% (3턴)' },
+    swampMud:       { name: '늪의 진흙', type: 'poison', pow: 10, cost: 5,  kind: 'status', status: 'bind', chance: 0.5, desc: '늪 진흙을 끌어와 발을 붙인다' },
+    fireflyFlurry:  { name: '반딧불 연타', type: 'light', pow: 22, cost: 4,  kind: 'phys', hits: 2, desc: '등불을 흔들며 두 번 부딪친다' },
+    lightFeather:   { name: '빛깃 회복', type: 'light', pow: 0,  cost: 7,  kind: 'heal', heal: 0.25, desc: '빛깃을 덮어 상처를 감싼다' },
+    sunflowerShield: { name: '해바라기 방패', type: 'light', pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '꽃판을 펼쳐 막는다, 방어 +35% (3턴)' },
+    sunbeamRush:    { name: '햇빛 돌진', type: 'light', pow: 45, cost: 3,  kind: 'phys', desc: '햇빛을 두르고 돌진한다' },
+    prismBeam:      { name: '프리즘 굴절광', type: 'light', pow: 55, cost: 9,  kind: 'mag', desc: '무지개 빛을 한 줄기로 쏜다' },
+    healingHorn:    { name: '치유의 뿔', type: 'light', pow: 0,  cost: 8,  kind: 'heal', heal: 0.26, desc: '뿔에 맺힌 빛을 나눠 준다' },
+    starDust:       { name: '별가루 눈부심', type: 'light', pow: 16, cost: 6,  kind: 'status', status: 'bind', chance: 0.6, desc: '별가루를 뿌려 눈을 멀게 한다' },
+    waveWing:       { name: '물결 날갯짓', type: 'light', pow: 22, cost: 4,  kind: 'phys', hits: 2, desc: '날개로 물결을 두 번 친다' },
+    hornBlast:      { name: '나팔 굉음', type: 'light', pow: 34, cost: 7,  kind: 'mag', status: 'bind', chance: 0.5, desc: '나팔 소리로 빛을 터뜨린다' },
+    mirrorDevour:   { name: '빛을 삼킨 거울', type: 'light', pow: 28, cost: 9,  kind: 'status', status: 'bind', chance: 0.7, desc: '빛을 빨아들여 시야를 앗는다' },
+    shadowFlurry:   { name: '그림자 연격', type: 'dark', pow: 22, cost: 4,  kind: 'phys', hits: 2, desc: '그림자에서 나와 두 번 할퀸다' },
+    nightRaid:      { name: '밤하늘 강습', type: 'dark', pow: 46, cost: 4,  kind: 'phys', desc: '밤하늘에서 급강하한다' },
+    shinySnatch:    { name: '반짝이 훔치기', type: 'dark', pow: 18, cost: 6,  kind: 'status', status: 'bind', chance: 0.6, desc: '반짝이를 훔쳐 눈을 돌린다' },
+    moonNap:        { name: '달빛 잠', type: 'dark', pow: 0,  cost: 7,  kind: 'heal', heal: 0.25, desc: '달빛 아래에서 잠깐 쉰다' },
+    hexCurse:       { name: '저주 걸기', type: 'dark', pow: 20, cost: 6,  kind: 'status', status: 'poison', chance: 0.55, desc: '인형에 바늘을 꽂아 저주를 건다' },
+    packHunt:       { name: '무리 사냥', type: 'dark', pow: 24, cost: 5,  kind: 'phys', hits: 2, desc: '무리와 함께 두 번 물어뜯는다' },
+    scytheSlash:    { name: '낫 베기', type: 'dark', pow: 56, cost: 9,  kind: 'phys', desc: '작은 낫으로 크게 벤다' },
+    shadowBite:     { name: '그림자 물기', type: 'dark', pow: 21, cost: 4,  kind: 'phys', hits: 2, desc: '그림자 사이로 두 번 물어뜯는다' },
+    mistVeil:       { name: '안개 장막', type: 'dark', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '안개를 드리워 모습을 감춘다, 방어 +35% (3턴)' },
+    moonEaterFang:  { name: '달을 삼킨 이빨', type: 'dark', pow: 62, cost: 10, kind: 'phys', desc: '달을 삼킬 만큼 크게 입을 벌린다' },
   };
 
   // ── 계열 7종 × 3단계 = 21종 ────────────────────────────────
@@ -656,6 +697,331 @@
       dex: ['협곡을 감싼 번개 용의 아기. 꼬리를 흔들면 협곡이 잠깐 반짝인다.'],
       img: ['assets/dex/t10_1.png'],
       skills: [['judgementBolt', 'shockDischarge']],
+      guardian: true
+    },
+    // ── v5: 얼음(I) · 독(P) · 빛(H) · 어둠(D) 1단계 40종 (2·3단계는 후속 작업) ──
+    I01: {
+      no: 'I-01', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 1,
+      names: ['눈뭉치'],
+      specialty: '눈뭉치 몸', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
+      dex: ['당근 코가 자랑인 눈사람. 코가 길어서 문틈에 자주 끼인다.'],
+      img: ['assets/dex/i01_1.png'],
+      skills: [['tackle', 'snowballBody']]
+    },
+    I02: {
+      no: 'I-02', type: 'ice', role: 'vanguard', fruit: '눈열매', stages: 1,
+      names: ['뒤뚱이'],
+      specialty: '뒤뚱 돌진', trait: '전투 첫 턴 선제 공격 위력 +20%',
+      dex: ['뒤뚱뒤뚱 걷는 아기펭귄. 넘어져도 일어나서 다시 뒤뚱인다.'],
+      img: ['assets/dex/i02_1.png'],
+      skills: [['tackle', 'waddleRush']]
+    },
+    I03: {
+      no: 'I-03', type: 'ice', role: 'combo', fruit: '눈열매', stages: 1,
+      names: ['눈여우'],
+      specialty: '눈 속 연격', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['눈 속에 엎드리면 꼬리 끝만 보인다. 그 꼬리도 사실 눈처럼 하얗다.'],
+      img: ['assets/dex/i03_1.png'],
+      skills: [['tackle', 'snowAmbush']]
+    },
+    I04: {
+      no: 'I-04', type: 'ice', role: 'burst', fruit: '눈열매', stages: 1,
+      names: ['꼬마 북극곰'],
+      specialty: '얼음 낚시 강타', trait: '얼음 위에서 공격 위력 +15%',
+      dex: ['구멍 뚫린 얼음 위에서 물고기를 기다리는 북극곰. 아직 한 마리도 못 잡았다.'],
+      img: ['assets/dex/i04_1.png'],
+      skills: [['tackle', 'iceFishSmash']]
+    },
+    I05: {
+      no: 'I-05', type: 'ice', role: 'burst', fruit: '눈열매', stages: 1,
+      names: ['고드름콩'],
+      specialty: '고드름 낙하', trait: 'HP가 낮을수록 얼음 위력 상승 (최대 +25%)',
+      dex: ['처마 끝에 매달려 자는 고드름 정령. 봄이 오면 조금 슬프다.'],
+      img: ['assets/dex/i05_1.png'],
+      skills: [['tackle', 'icicleDrop']]
+    },
+    I06: {
+      no: 'I-06', type: 'ice', role: 'combo', fruit: '눈열매', stages: 1,
+      names: ['눈토끼'],
+      specialty: '눈굴 연타', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['눈을 파서 집을 만드는 토끼. 집이 열두 개라 어디 사는지 본인도 헷갈린다.'],
+      img: ['assets/dex/i06_1.png'],
+      skills: [['tackle', 'snowBurrow']]
+    },
+    I07: {
+      no: 'I-07', type: 'ice', role: 'healer', fruit: '눈열매', stages: 1,
+      names: ['얼음붕어'],
+      specialty: '얼음물 냉찜질', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['얼음 밑에서도 헤엄치는 붕어. 차가운 물이 제일 편하다고 한다.'],
+      img: ['assets/dex/i07_1.png'],
+      skills: [['tackle', 'coldCompress']]
+    },
+    I08: {
+      no: 'I-08', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 1,
+      names: ['눈송이'],
+      specialty: '눈꽃 뿌리기', trait: '상태이상 지속 +1턴',
+      dex: ['눈송이를 엮어 만든 요정. 손끝이 닿은 곳엔 눈꽃이 하나씩 핀다.'],
+      img: ['assets/dex/i08_1.png'],
+      skills: [['tackle', 'snowPetalFlurry']]
+    },
+    I09: {
+      no: 'I-09', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 1,
+      names: ['솜털 맘모스'],
+      specialty: '털 속 온기', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
+      dex: ['털 속에 온기를 품은 아기 매머드. 추운 날엔 꼬리 끝이 제일 따뜻하다.'],
+      img: ['assets/dex/i09_1.png'],
+      skills: [['tackle', 'furWarmth']]
+    },
+    I10: {
+      no: 'I-10', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 1,
+      names: ['서리 송이'],
+      specialty: '눈보라 왕관', trait: '눈보라가 이어지는 동안 민첩 -20%',
+      dex: ['겨울의 어머니가 잠든 자리에 남은 서리 송이. 아직 눈보라를 부르진 못한다.'],
+      img: ['assets/dex/i10_1.png'],
+      skills: [['tackle', 'blizzardCrown']],
+      guardian: true
+    },
+    P01: {
+      no: 'P-01', type: 'poison', role: 'vanguard', fruit: '독열매', stages: 1,
+      names: ['독알'],
+      specialty: '독 돌진', trait: '전투 첫 턴 공격 위력 +15%',
+      dex: ['만지면 따끔한 독개구리 알. 손대지 않아도 자꾸 굴러온다.'],
+      img: ['assets/dex/p01_1.png'],
+      skills: [['tackle', 'poisonRush']]
+    },
+    P02: {
+      no: 'P-02', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
+      names: ['꼬물이'],
+      specialty: '맹독 이빨', trait: '상태이상 지속 +1턴',
+      dex: ['혀끝이 갈라진 아기 독사. 갈라진 혀로 인사하는 게 버릇이다.'],
+      img: ['assets/dex/p02_1.png'],
+      skills: [['tackle', 'venomFang']]
+    },
+    P03: {
+      no: 'P-03', type: 'poison', role: 'burst', fruit: '독열매', stages: 1,
+      names: ['집게콩'],
+      specialty: '집게 강타', trait: '방어를 무시하고 20% 추가 피해',
+      dex: ['집게와 꼬리를 함께 쓰는 아기 전갈. 아직 둘 다 잘 못 다룬다.'],
+      img: ['assets/dex/p03_1.png'],
+      skills: [['tackle', 'pincerBash']]
+    },
+    P04: {
+      no: 'P-04', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
+      names: ['실콩'],
+      specialty: '거미줄 덫', trait: '상태이상 지속 +1턴',
+      dex: ['실을 뽑아 공을 만드는 거미. 덫을 놓다가 자기가 걸려 잠든다.'],
+      img: ['assets/dex/p04_1.png'],
+      skills: [['tackle', 'webTrap']]
+    },
+    P05: {
+      no: 'P-05', type: 'poison', role: 'healer', fruit: '독열매', stages: 1,
+      names: ['곰팡이콩'],
+      specialty: '약곰팡이', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['축축한 곳에 사는 곰팡이 정령. 눅눅한 날에만 기분이 좋다.'],
+      img: ['assets/dex/p05_1.png'],
+      skills: [['tackle', 'mildMold']]
+    },
+    P06: {
+      no: 'P-06', type: 'poison', role: 'combo', fruit: '독열매', stages: 1,
+      names: ['모기콩'],
+      specialty: '흡혈 연타', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['어디서나 귀에 앵앵거리는 모기 정령. 밤에만 부르면 대답한다.'],
+      img: ['assets/dex/p06_1.png'],
+      skills: [['tackle', 'bloodSip']]
+    },
+    P07: {
+      no: 'P-07', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
+      names: ['독꽃봉오리'],
+      specialty: '독꽃가루', trait: '상태이상 지속 +1턴',
+      dex: ['예쁜 꽃에 맹독을 품은 봉오리. 향을 맡으면 하루가 아른아른하다.'],
+      img: ['assets/dex/p07_1.png'],
+      skills: [['tackle', 'toxicPollen']]
+    },
+    P08: {
+      no: 'P-08', type: 'poison', role: 'combo', fruit: '독열매', stages: 1,
+      names: ['꼬리콩'],
+      specialty: '백발 연격', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['발이 백 개인 아기 지네. 신발은 아직 두 짝뿐이다.'],
+      img: ['assets/dex/p08_1.png'],
+      skills: [['tackle', 'hundredLegs']]
+    },
+    P09: {
+      no: 'P-09', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 1,
+      names: ['복어콩'],
+      specialty: '가시 부풀리기', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
+      dex: ['부풀면 가시가 돋는 복어. 화가 나면 먼저 자기가 둥글어진다.'],
+      img: ['assets/dex/p09_1.png'],
+      skills: [['tackle', 'spikePuff']]
+    },
+    P10: {
+      no: 'P-10', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 1,
+      names: ['늪방울'],
+      specialty: '늪의 진흙', trait: '방어 기술을 쓴 턴 받는 피해 -25%',
+      dex: ['늪의 고대 어미가 잠든 자리에 맺힌 방울. 아직 말을 걸면 웅얼거린다.'],
+      img: ['assets/dex/p10_1.png'],
+      skills: [['tackle', 'swampMud']],
+      guardian: true
+    },
+    H01: {
+      no: 'H-01', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 1,
+      names: ['반딧이'],
+      specialty: '반딧불 연타', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['꽁무니가 등불인 반딧불 정령. 졸리면 불빛이 자꾸 깜빡인다.'],
+      img: ['assets/dex/s01_1.png'],
+      skills: [['tackle', 'fireflyFlurry']]
+    },
+    H02: {
+      no: 'H-02', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 1,
+      names: ['깃콩'],
+      specialty: '빛깃 회복', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['날개가 빛으로 된 요정. 깃털이 하나 빠지면 그 자리에 햇살이 남는다.'],
+      img: ['assets/dex/s02_1.png'],
+      skills: [['tackle', 'lightFeather']]
+    },
+    H03: {
+      no: 'H-03', type: 'light', role: 'bulwark', fruit: '햇빛열매', stages: 1,
+      names: ['해바라기콩'],
+      specialty: '해바라기 방패', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
+      dex: ['해를 따라 고개를 돌리는 해바라기 정령. 흐린 날엔 조금 시무룩하다.'],
+      img: ['assets/dex/s03_1.png'],
+      skills: [['tackle', 'sunflowerShield']]
+    },
+    H04: {
+      no: 'H-04', type: 'light', role: 'vanguard', fruit: '햇빛열매', stages: 1,
+      names: ['햇빛 고양이'],
+      specialty: '햇빛 돌진', trait: '전투 첫 턴 선제 공격 위력 +20%',
+      dex: ['갈기에 햇빛을 머금은 아기 사자. 볕 좋은 자리를 늘 먼저 차지한다.'],
+      img: ['assets/dex/s04_1.png'],
+      skills: [['tackle', 'sunbeamRush']]
+    },
+    H05: {
+      no: 'H-05', type: 'light', role: 'burst', fruit: '햇빛열매', stages: 1,
+      names: ['유리콩'],
+      specialty: '프리즘 굴절광', trait: '기력이 가득할 때 위력 +15%',
+      dex: ['빛을 쪼개 무지개를 만드는 유리 정령. 유리에 비친 제 얼굴을 좋아한다.'],
+      img: ['assets/dex/s05_1.png'],
+      skills: [['tackle', 'prismBeam']]
+    },
+    H06: {
+      no: 'H-06', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 1,
+      names: ['꼬마 유니콘'],
+      specialty: '치유의 뿔', trait: '회복 기술 사용 시 아군 전체 HP 3% 추가 회복',
+      dex: ['뿔에 치유의 빛이 맺히는 아기 유니콘. 아직 뿔이 짧아 조금 자란다.'],
+      img: ['assets/dex/s06_1.png'],
+      skills: [['tackle', 'healingHorn']]
+    },
+    H07: {
+      no: 'H-07', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
+      names: ['별콩'],
+      specialty: '별가루 눈부심', trait: '상태이상 지속 +1턴',
+      dex: ['별가루를 흩뿌리는 정령. 재채기하면 그 자리에 별이 내린다.'],
+      img: ['assets/dex/s07_1.png'],
+      skills: [['tackle', 'starDust']]
+    },
+    H08: {
+      no: 'H-08', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 1,
+      names: ['꼬마 백조'],
+      specialty: '물결 날갯짓', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['물 위에 빛의 길을 남기는 아기 백조. 아직은 조금 미끄러진다.'],
+      img: ['assets/dex/s08_1.png'],
+      skills: [['tackle', 'waveWing']]
+    },
+    H09: {
+      no: 'H-09', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
+      names: ['나팔콩'],
+      specialty: '나팔 굉음', trait: '상태이상 지속 +1턴',
+      dex: ['소리로 빛을 만드는 나팔 정령. 아침마다 아주 작게 불어 대며 깨운다.'],
+      img: ['assets/dex/s09_1.png'],
+      skills: [['tackle', 'hornBlast']]
+    },
+    H10: {
+      no: 'H-10', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
+      names: ['회색 망울'],
+      specialty: '빛을 삼킨 거울', trait: '상태이상 지속 +1턴',
+      dex: ['성지의 빛을 삼켜 버린 거울이 굳어 버린 망울. 아직 아무것도 비추지 못한다.'],
+      img: ['assets/dex/s10_1.png'],
+      skills: [['tackle', 'mirrorDevour']],
+      guardian: true
+    },
+    D01: {
+      no: 'D-01', type: 'dark', role: 'combo', fruit: '달열매', stages: 1,
+      names: ['그림자콩'],
+      specialty: '그림자 연격', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['발소리가 없는 그림자 고양이. 어디서 나타났는지 아무도 모른다.'],
+      img: ['assets/dex/d01_1.png'],
+      skills: [['tackle', 'shadowFlurry']]
+    },
+    D02: {
+      no: 'D-02', type: 'dark', role: 'vanguard', fruit: '달열매', stages: 1,
+      names: ['꼬마박쥐'],
+      specialty: '밤하늘 강습', trait: '전투 첫 턴 선제 공격 위력 +20%',
+      dex: ['밤하늘의 조각 같은 박쥐. 낮에는 지붕 밑에서 대롱대롱 잔다.'],
+      img: ['assets/dex/d02_1.png'],
+      skills: [['tackle', 'nightRaid']]
+    },
+    D03: {
+      no: 'D-03', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 1,
+      names: ['까망이'],
+      specialty: '반짝이 훔치기', trait: '상태이상 지속 +1턴',
+      dex: ['반짝이는 것만 모으는 아기 까마귀. 주머니엔 유리 조각이 가득하다.'],
+      img: ['assets/dex/d03_1.png'],
+      skills: [['tackle', 'shinySnatch']]
+    },
+    D04: {
+      no: 'D-04', type: 'dark', role: 'healer', fruit: '달열매', stages: 1,
+      names: ['달그림자 토끼'],
+      specialty: '달빛 잠', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['달빛을 따라 폴짝이는 초승달 토끼. 이마의 달은 밤마다 조금씩 찬다.'],
+      img: ['assets/dex/d04_1.png'],
+      skills: [['tackle', 'moonNap']]
+    },
+    D05: {
+      no: 'D-05', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 1,
+      names: ['인형콩'],
+      specialty: '저주 걸기', trait: '상태이상 지속 +1턴',
+      dex: ['버려진 인형에 깃든 영혼. 꿰맨 눈이지만 웃는 건 진짜다.'],
+      img: ['assets/dex/d05_1.png'],
+      skills: [['tackle', 'hexCurse']]
+    },
+    D06: {
+      no: 'D-06', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
+      names: ['그림자 새끼늑대'],
+      specialty: '무리 사냥', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['무리로 사냥하는 어둠 늑대의 새끼. 아직 혼자서는 사냥을 못 한다.'],
+      img: ['assets/dex/d06_1.png'],
+      skills: [['tackle', 'packHunt']]
+    },
+    D07: {
+      no: 'D-07', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
+      names: ['낫콩'],
+      specialty: '낫 베기', trait: '방어를 무시하고 20% 추가 피해',
+      dex: ['낫을 든 그림자 사신. 낫이 몸보다 커서 자꾸 발에 걸린다.'],
+      img: ['assets/dex/d07_1.png'],
+      skills: [['tackle', 'scytheSlash']]
+    },
+    D08: {
+      no: 'D-08', type: 'dark', role: 'combo', fruit: '달열매', stages: 1,
+      names: ['흑꼬물이'],
+      specialty: '그림자 물기', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['그림자 사이를 헤엄치는 뱀. 불빛 아래에서만 잠깐 보인다.'],
+      img: ['assets/dex/d08_1.png'],
+      skills: [['tackle', 'shadowBite']]
+    },
+    D09: {
+      no: 'D-09', type: 'dark', role: 'bulwark', fruit: '달열매', stages: 1,
+      names: ['안개콩'],
+      specialty: '안개 장막', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
+      dex: ['밤안개가 뭉친 정령. 안개 속에선 누구도 이 아이를 찾지 못한다.'],
+      img: ['assets/dex/d09_1.png'],
+      skills: [['tackle', 'mistVeil']]
+    },
+    D10: {
+      no: 'D-10', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
+      names: ['달먹이'],
+      specialty: '달을 삼킨 이빨', trait: 'HP가 낮을수록 어둠 위력 상승 (최대 +25%)',
+      dex: ['달을 삼킨 용의 아기. 아직은 초승달 한 조각밖에 못 먹는다.'],
+      img: ['assets/dex/d10_1.png'],
+      skills: [['tackle', 'moonEaterFang']],
       guardian: true
     }
   };
