@@ -292,7 +292,7 @@
 
       const tie = el('div', 'sub');
       tie.style.cssText = 'font-size:10.5px;line-height:1.5;padding:2px 3px 10px;color:#8f7f5a;';
-      tie.textContent = `30계열 · 1단계 ${lines.length}종 수록. ${single}계열은 아직 1단계만 있고, 2·3단계는 다음 업데이트에서 채웁니다.`;
+      tie.textContent = `전체 ${lines.length}계열 · 1단계 ${single}종 수록. 1단계만 있는 ${single}계열은 2·3단계를 다음 업데이트에서 채웁니다.`;
       body.appendChild(tie);
     },
 

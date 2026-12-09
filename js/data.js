@@ -107,7 +107,40 @@
     umbrellaWall: { name: '우산 방벽',  type: 'water', pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '잎 우산을 펼친다, 방어 +35%' },
     risePillar:   { name: '승천 물기둥',type: 'water', pow: 52, cost: 8,  kind: 'mag',  desc: '물기둥을 세워 끌어올린다' },
     fallTears:    { name: '폭포 눈물',  type: 'water', pow: 50, cost: 8,  kind: 'mag',  desc: '눈물이 폭포가 되어 쏟아진다' },
-    seaEmbrace:   { name: '바다의 품',  type: 'water', pow: 0,  cost: 8,  kind: 'heal', heal: 0.26, desc: '바닷물로 감싸 상처를 씻는다' }
+    seaEmbrace:   { name: '바다의 품',  type: 'water', pow: 0,  cost: 8,  kind: 'heal', heal: 0.26, desc: '바닷물로 감싸 상처를 씻는다' },
+    // ── 땅 (E) ──
+    peanutDig:    { name: '땅콩 파기',  type: 'earth', pow: 40, cost: 0,  kind: 'phys', desc: '앞발로 땅콩을 캐어 던진다' },
+    brickGuard:   { name: '벽돌 몸',    type: 'earth', pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '벽돌을 몸에 두른다, 방어 +30% (3턴)' },
+    sandScatter:  { name: '모래 뿌리기',type: 'earth', pow: 18, cost: 5,  kind: 'status', status: 'bind', chance: 0.55, desc: '모래를 뿌려 눈을 묶는다' },
+    crystalShine: { name: '수정 광채',  type: 'earth', pow: 0,  cost: 8,  kind: 'heal', heal: 0.2, desc: '수정 빛으로 상처를 덮는다' },
+    mudCling:     { name: '진흙 묻히기',type: 'earth', pow: 16, cost: 5,  kind: 'status', status: 'bind', chance: 0.6, desc: '진흙을 발라 움직임을 늦춘다' },
+    stoneFlurry:  { name: '돌발 연격',  type: 'earth', pow: 22, cost: 5,  kind: 'phys', hits: 2, desc: '돌조각을 두 번 내리친다' },
+    rootDraw:     { name: '뿌리 물내기',type: 'earth', pow: 0,  cost: 7,  kind: 'heal', heal: 0.19, desc: '뿌리로 물을 끌어올린다' },
+    batSwarm:     { name: '박쥐떼 습격',type: 'earth', pow: 20, cost: 6,  kind: 'phys', hits: 2, desc: '박쥐떼가 몰려와 두 번 문다' },
+    owlHammer:    { name: '돌부리 내리치기', type: 'earth', pow: 52, cost: 8, kind: 'mag', desc: '돌부리로 머리를 내리친다' },
+    mountainFist: { name: '산을 든 주먹',type: 'earth', pow: 64, cost: 12, kind: 'phys', desc: '산을 들어 그대로 내려친다' },
+    // ── 바람 (V) ──
+    cottonCushion:{ name: '솜 방석',    type: 'wind',  pow: 0,  cost: 5,  kind: 'buff', buff: 'def', desc: '솜 방석을 깐다, 방어 +30% (3턴)' },
+    spinCombo:    { name: '회전 연격',  type: 'wind',  pow: 21, cost: 5,  kind: 'phys', hits: 2, desc: '바람개비처럼 돌며 두 번 친다' },
+    swallowDive:  { name: '제비 강습',  type: 'wind',  pow: 42, cost: 0,  kind: 'phys', desc: '제비처럼 곧장 내리꽂힌다' },
+    kiteTangle:   { name: '연줄 휘감기',type: 'wind',  pow: 16, cost: 5,  kind: 'status', status: 'bind', chance: 0.6, desc: '연줄로 칭칭 감아 묶는다' },
+    whirlGrab:    { name: '회오리 붙잡기', type: 'wind', pow: 20, cost: 6, kind: 'status', status: 'bind', chance: 0.6, desc: '회오리로 붙잡아 둔다' },
+    glideCombo:   { name: '활공 연타',  type: 'wind',  pow: 20, cost: 5,  kind: 'phys', hits: 2, desc: '활공하며 두 번 찬다' },
+    breathIn:     { name: '숨 불어넣기',type: 'wind',  pow: 0,  cost: 8,  kind: 'heal', heal: 0.23, desc: '숨을 불어넣어 부풀게 하고 낫게 한다' },
+    skyStoop:     { name: '급강하',     type: 'wind',  pow: 54, cost: 8,  kind: 'phys', desc: '하늘에서 곧장 내리친다' },
+    wingFlutter:  { name: '날갯바람 혼란', type: 'wind', pow: 14, cost: 6, kind: 'status', status: 'bind', chance: 0.55, desc: '날갯바람으로 정신을 어지럽힌다' },
+    stormSpear:   { name: '폭풍의 창',  type: 'wind',  pow: 62, cost: 12, kind: 'mag', desc: '폭풍을 창처럼 던진다' },
+    // ── 번개 (L) ──
+    staticBeat:   { name: '찌릿 연타',  type: 'bolt',  pow: 20, cost: 4,  kind: 'phys', hits: 2, desc: '정전기를 묻혀 두 번 때린다' },
+    shockDischarge:{ name: '감전 방전', type: 'bolt',  pow: 24, cost: 7,  kind: 'status', status: 'bind', chance: 0.55, desc: '전류를 흘려 몸을 굳힌다' },
+    chargeShare:  { name: '충전 나눔',  type: 'bolt',  pow: 0,  cost: 8,  kind: 'heal', heal: 0.22, desc: '전기를 나눠 상처를 덮는다' },
+    thunderCharge:{ name: '뇌명 돌진',  type: 'bolt',  pow: 44, cost: 0,  kind: 'phys', desc: '천둥 소리를 내며 돌진한다' },
+    sparkCombo:   { name: '스파크 연격',type: 'bolt',  pow: 21, cost: 5,  kind: 'phys', hits: 2, desc: '불꽃을 튀기며 두 번 할퀸다' },
+    pincerBolt:   { name: '집게 방전',  type: 'bolt',  pow: 50, cost: 8,  kind: 'mag', desc: '집게로 잡고 그대로 방전한다' },
+    woolSpark:    { name: '뭉치면 찌릿',type: 'bolt',  pow: 0,  cost: 6,  kind: 'buff', buff: 'def', desc: '털을 뭉쳐 방패로 만든다, 방어 +30%' },
+    flashDaze:    { name: '섬광 눈부심',type: 'bolt',  pow: 14, cost: 5,  kind: 'status', status: 'bind', chance: 0.55, desc: '전구를 터뜨려 눈을 멀게 한다' },
+    thunderDrum:  { name: '우레 고동',  type: 'bolt',  pow: 46, cost: 8,  kind: 'mag', desc: '북을 쳐 우레를 부른다' },
+    judgementBolt:{ name: '뇌정의 일격',type: 'bolt',  pow: 66, cost: 12, kind: 'mag', desc: '하늘에서 벼락을 한 줄로 내린다' }
   };
 
   // ── 계열 7종 × 3단계 = 21종 ────────────────────────────────
@@ -376,6 +409,253 @@
       dex: ['바다의 고대 어미의 첫 모습. 물보라가 뭉쳐 아기처럼 굴러다닌다.'],
       img: ['assets/dex/w10_1.png'],
       skills: [['seaEmbrace', 'splash']],
+      guardian: true
+    },
+
+    // ── v3: 땅(E) 10계열 1단계 ────────────────────────────────
+    E01: {
+      no: 'E-01', type: 'earth', role: 'vanguard', fruit: '흙열매', stages: 1,
+      names: ['땅콩두더지'],
+      specialty: '땅콩 파기', trait: '전투 첫 턴 공격 위력 +15%',
+      dex: ['땅콩을 캐서 볼주머니에 넣고 다니는 두더지. 한 번 캐면 세 개는 넣어 둔다.'],
+      img: ['assets/dex/e01_1.png'],
+      skills: [['peanutDig', 'stoneFlurry']]
+    },
+    E02: {
+      no: 'E-02', type: 'earth', role: 'bulwark', fruit: '흙열매', stages: 1,
+      names: ['흙덩이'],
+      specialty: '벽돌 몸', trait: '방어 기술을 쓴 턴에 받는 피해 -20%',
+      dex: ['마을 담벼락에서 톡 떨어져 나온 흙 벽돌. 아직 이가 나지 않아 이빨로는 못 문다.'],
+      img: ['assets/dex/e02_1.png'],
+      skills: [['brickGuard', 'peanutDig']]
+    },
+    E03: {
+      no: 'E-03', type: 'earth', role: 'disruptor', fruit: '흙열매', stages: 1,
+      names: ['모래알'],
+      specialty: '모래 뿌리기', trait: '상태이상을 건 적의 민첩 -10%',
+      dex: ['모래 속에서 눈만 빼꼼 내미는 두꺼비. 밟히기 전에 먼저 웃어 보인다.'],
+      img: ['assets/dex/e03_1.png'],
+      skills: [['sandScatter', 'peanutDig']]
+    },
+    E04: {
+      no: 'E-04', type: 'earth', role: 'healer', fruit: '흙열매', stages: 1,
+      names: ['수정알'],
+      specialty: '수정 광채', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['등껍질에 수정이 자라는 거북. 수정이 반짝이면 기분이 좋다는 뜻이다.'],
+      img: ['assets/dex/e04_1.png'],
+      skills: [['crystalShine', 'peanutDig']]
+    },
+    E05: {
+      no: 'E-05', type: 'earth', role: 'disruptor', fruit: '흙열매', stages: 1,
+      names: ['꿈틀이'],
+      specialty: '진흙 묻히기', trait: '상태이상 지속 +1턴',
+      dex: ['비가 오면 길게 나오는 흙지렁이. 몸을 한 번 꿈틀하면 비가 그친다는 말이 있다.'],
+      img: ['assets/dex/e05_1.png'],
+      skills: [['mudCling', 'peanutDig']]
+    },
+    E06: {
+      no: 'E-06', type: 'earth', role: 'combo', fruit: '흙열매', stages: 1,
+      names: ['돌냥'],
+      specialty: '돌발 연격', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['돌 조각인 줄 알았는데 움직이는 고양이. 무릎에 올라오면 꽤 무겁다.'],
+      img: ['assets/dex/e06_1.png'],
+      skills: [['stoneFlurry', 'peanutDig']]
+    },
+    E07: {
+      no: 'E-07', type: 'earth', role: 'healer', fruit: '흙열매', stages: 1,
+      names: ['뿌리콩'],
+      specialty: '뿌리 물내기', trait: '턴 종료 시 HP 3% 회복',
+      dex: ['뿌리로 물을 찾아내는 정령. 목이 마른 친구를 만나면 먼저 뛰어간다.'],
+      img: ['assets/dex/e07_1.png'],
+      skills: [['rootDraw', 'peanutDig']]
+    },
+    E08: {
+      no: 'E-08', type: 'earth', role: 'combo', fruit: '흙열매', stages: 1,
+      names: ['동굴박쥐'],
+      specialty: '박쥐떼 습격', trait: '두 번째 공격마다 추가 피해 4',
+      dex: ['광산 등불을 훔쳐 가는 박쥐. 사실은 자기 등불이 하나 필요했을 뿐이다.'],
+      img: ['assets/dex/e08_1.png'],
+      skills: [['batSwarm', 'peanutDig']]
+    },
+    E09: {
+      no: 'E-09', type: 'earth', role: 'burst', fruit: '흙열매', stages: 1,
+      names: ['돌부엉이'],
+      specialty: '돌부리 내리치기', trait: '적 HP가 절반 이하일 때 위력 +15%',
+      dex: ['광부들의 길잡이 부엉이. 고개는 잘 안 돌아가지만 마음은 잘 돌아간다.'],
+      img: ['assets/dex/e09_1.png'],
+      skills: [['owlHammer', 'peanutDig']]
+    },
+    E10: {
+      no: 'E-10', type: 'earth', role: 'vanguard', fruit: '흙열매', stages: 1,
+      names: ['고인돌콩'],
+      specialty: '산을 든 주먹', trait: '방어가 높은 적에게 주는 피해 +10%',
+      dex: ['광산 밑에 잠든 옛 거인의 아기. 돌탁자 모자를 쓰고 느릿느릿 걷는다.'],
+      img: ['assets/dex/e10_1.png'],
+      skills: [['mountainFist', 'brickGuard']],
+      guardian: true
+    },
+    // ── v3: 바람(V) 10계열 1단계 ───────────────────────────────
+    V01: {
+      no: 'V-01', type: 'wind', role: 'bulwark', fruit: '솜열매', stages: 1,
+      names: ['솜뭉치'],
+      specialty: '솜 방석', trait: '교체로 나온 1턴 받는 피해 -20%',
+      dex: ['솜사탕처럼 몽글몽글한 양. 한 번 안으면 하루 종일 기분이 좋다.'],
+      img: ['assets/dex/a01_1.png'],
+      skills: [['cottonCushion', 'spinCombo']]
+    },
+    V02: {
+      no: 'V-02', type: 'wind', role: 'combo', fruit: '솜열매', stages: 1,
+      names: ['바람개비콩'],
+      specialty: '회전 연격', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
+      dex: ['등에 바람개비가 달린 정령. 한 번 돌기 시작하면 좀처럼 멈추지 않는다.'],
+      img: ['assets/dex/a02_1.png'],
+      skills: [['spinCombo', 'swallowDive']]
+    },
+    V03: {
+      no: 'V-03', type: 'wind', role: 'vanguard', fruit: '솜열매', stages: 1,
+      names: ['아기제비'],
+      specialty: '제비 강습', trait: '전투 첫 턴 선제 공격 위력 +20%',
+      dex: ['봄을 물고 오는 아기 제비. 어디서든 꼭 우리 집 처마를 찾아온다.'],
+      img: ['assets/dex/a03_1.png'],
+      skills: [['swallowDive', 'glideCombo']]
+    },
+    V04: {
+      no: 'V-04', type: 'wind', role: 'disruptor', fruit: '솜열매', stages: 1,
+      names: ['종이연'],
+      specialty: '연줄 휘감기', trait: '적이 교체할 때 혼란 30%',
+      dex: ['실이 끊기면 하늘 끝까지 가 버리는 종이연. 오늘은 아직 줄이 붙어 있다.'],
+      img: ['assets/dex/a04_1.png'],
+      skills: [['kiteTangle', 'skyStoop']]
+    },
+    V05: {
+      no: 'V-05', type: 'wind', role: 'disruptor', fruit: '솜열매', stages: 1,
+      names: ['몽글이'],
+      specialty: '회오리 붙잡기', trait: '상태이상을 건 적의 방어 -10%',
+      dex: ['작은 소용돌이 정령. 하품을 하면 곁에 있던 낙엽이 빙글 돈다.'],
+      img: ['assets/dex/a05_1.png'],
+      skills: [['whirlGrab', 'spinCombo']]
+    },
+    V06: {
+      no: 'V-06', type: 'wind', role: 'combo', fruit: '솜열매', stages: 1,
+      names: ['날개콩'],
+      specialty: '활공 연타', trait: '두 번째 공격마다 추가 피해 4',
+      dex: ['막을 펼쳐 활공하는 날다람쥐. 착지가 서툴러서 늘 굴러 도착한다.'],
+      img: ['assets/dex/a06_1.png'],
+      skills: [['glideCombo', 'skyStoop']]
+    },
+    V07: {
+      no: 'V-07', type: 'wind', role: 'healer', fruit: '솜열매', stages: 1,
+      names: ['풍선콩'],
+      specialty: '숨 불어넣기', trait: '회복 기술 사용 시 아군 전체 HP 3% 추가 회복',
+      dex: ['놓치면 하늘 끝까지 올라가는 풍선 정령. 줄은 꼭 두 손으로 잡아 두자.'],
+      img: ['assets/dex/a07_1.png'],
+      skills: [['breathIn', 'cottonCushion']]
+    },
+    V08: {
+      no: 'V-08', type: 'wind', role: 'burst', fruit: '솜열매', stages: 1,
+      names: ['솜깃 매'],
+      specialty: '급강하', trait: '기력이 가득할 때 위력 +15%',
+      dex: ['솜 같은 깃에 날카로운 눈. 부드러운 척하다가 정확히 내리찍는다.'],
+      img: ['assets/dex/a08_1.png'],
+      skills: [['skyStoop', 'swallowDive']]
+    },
+    V09: {
+      no: 'V-09', type: 'wind', role: 'disruptor', fruit: '솜열매', stages: 1,
+      names: ['팔랑이'],
+      specialty: '날갯바람 혼란', trait: '상태이상 지속 +1턴',
+      dex: ['날갯짓마다 바람이 일어나는 나비. 한 번 팔랑이면 꽃이 다 흔들린다.'],
+      img: ['assets/dex/a09_1.png'],
+      skills: [['wingFlutter', 'spinCombo']]
+    },
+    V10: {
+      no: 'V-10', type: 'wind', role: 'burst', fruit: '솜열매', stages: 1,
+      names: ['산들바람'],
+      specialty: '폭풍의 창', trait: 'HP가 낮을수록 바람 위력 상승 (최대 +25%)',
+      dex: ['하늘을 감싼 거대한 바람의 눈의 아기. 아직은 산들바람 정도만 분다.'],
+      img: ['assets/dex/a10_1.png'],
+      skills: [['stormSpear', 'breathIn']],
+      guardian: true
+    },
+    // ── v3: 번개(L) 10계열 1단계 ───────────────────────────────
+    L01: {
+      no: 'L-01', type: 'bolt', role: 'combo', fruit: '찌릿열매', stages: 1,
+      names: ['찌릿이'],
+      specialty: '찌릿 연타', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
+      dex: ['볼주머니에 전기를 저장하는 다람쥐. 인사하려다 손끝이 자꾸 찌릿하다.'],
+      img: ['assets/dex/t01_1.png'],
+      skills: [['staticBeat', 'sparkCombo']]
+    },
+    L02: {
+      no: 'L-02', type: 'bolt', role: 'burst', fruit: '찌릿열매', stages: 1,
+      names: ['전지 구슬'],
+      specialty: '감전 방전', trait: '기력이 가득할 때 위력 +15%',
+      dex: ['물 밖에서도 감전되는 장어의 아기. 둥글게 말면 건전지처럼 딱 맞는다.'],
+      img: ['assets/dex/t02_1.png'],
+      skills: [['shockDischarge', 'thunderDrum']]
+    },
+    L03: {
+      no: 'L-03', type: 'bolt', role: 'healer', fruit: '찌릿열매', stages: 1,
+      names: ['건전지콩'],
+      specialty: '충전 나눔', trait: '회복 기술 사용 시 상태이상 1개 해제',
+      dex: ['다 쓰면 방전돼 눕는 축전 정령. 충전해 주면 하루 만에 다시 선다.'],
+      img: ['assets/dex/t03_1.png'],
+      skills: [['chargeShare', 'staticBeat']]
+    },
+    L04: {
+      no: 'L-04', type: 'bolt', role: 'vanguard', fruit: '찌릿열매', stages: 1,
+      names: ['구름병아리'],
+      specialty: '뇌명 돌진', trait: '전투 첫 턴 기력 +5',
+      dex: ['울면 그 자리에 벼락이 떨어지는 천둥 닭의 아기. 아직 목소리가 작다.'],
+      img: ['assets/dex/t04_1.png'],
+      skills: [['thunderCharge', 'staticBeat']]
+    },
+    L05: {
+      no: 'L-05', type: 'bolt', role: 'combo', fruit: '찌릿열매', stages: 1,
+      names: ['스파크냥'],
+      specialty: '스파크 연격', trait: '두 번째 공격마다 추가 피해 4',
+      dex: ['털이 곤두서면 위험한 고양이. 기분이 좋아도 털은 자꾸 서 버린다.'],
+      img: ['assets/dex/t05_1.png'],
+      skills: [['sparkCombo', 'thunderCharge']]
+    },
+    L06: {
+      no: 'L-06', type: 'bolt', role: 'burst', fruit: '찌릿열매', stages: 1,
+      names: ['찌릿벌레'],
+      specialty: '집게 방전', trait: '적 HP가 절반 이하일 때 위력 +15%',
+      dex: ['집게에 전류가 흐르는 사슴벌레. 나무를 집을 때도 손이 찌릿하다.'],
+      img: ['assets/dex/t06_1.png'],
+      skills: [['pincerBolt', 'thunderCharge']]
+    },
+    L07: {
+      no: 'L-07', type: 'bolt', role: 'bulwark', fruit: '찌릿열매', stages: 1,
+      names: ['보송이'],
+      specialty: '뭉치면 찌릿', trait: '물리 기술을 받으면 피해 -15%',
+      dex: ['털을 쓰다듬으면 찌릿한 정전기 양. 그 찌릿함은 쓰다듬은 사람만 안다.'],
+      img: ['assets/dex/t07_1.png'],
+      skills: [['woolSpark', 'staticBeat']]
+    },
+    L08: {
+      no: 'L-08', type: 'bolt', role: 'disruptor', fruit: '찌릿열매', stages: 1,
+      names: ['전구콩'],
+      specialty: '섬광 눈부심', trait: '상태이상을 건 직후 그 적의 민첩 -10%',
+      dex: ['밤길을 밝혀 주는 전등 정령. 졸리면 빛이 자꾸 깜빡거린다.'],
+      img: ['assets/dex/t08_1.png'],
+      skills: [['flashDaze', 'chargeShare']]
+    },
+    L09: {
+      no: 'L-09', type: 'bolt', role: 'disruptor', fruit: '찌릿열매', stages: 1,
+      names: ['둥둥이'],
+      specialty: '우레 고동', trait: '상태이상 지속 +1턴',
+      dex: ['두드리면 우레가 오는 천둥북 정령. 지금은 아주 작게 둥둥거린다.'],
+      img: ['assets/dex/t09_1.png'],
+      skills: [['thunderDrum', 'flashDaze']]
+    },
+    L10: {
+      no: 'L-10', type: 'bolt', role: 'burst', fruit: '찌릿열매', stages: 1,
+      names: ['찌릿 도마뱀'],
+      specialty: '뇌정의 일격', trait: 'HP가 낮을수록 번개 위력 상승 (최대 +25%)',
+      dex: ['협곡을 감싼 번개 용의 아기. 꼬리를 흔들면 협곡이 잠깐 반짝인다.'],
+      img: ['assets/dex/t10_1.png'],
+      skills: [['judgementBolt', 'shockDischarge']],
       guardian: true
     }
   };
