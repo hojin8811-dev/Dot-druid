@@ -295,6 +295,70 @@
     scaleSpark:    { name: '비늘 스파크', type: 'bolt',  pow: 60, cost: 9,  kind: 'mag', desc: '비늘을 서로 부딪쳐 불꽃을 튀긴다' },
     dragonJudgement: { name: '뇌룡의 심판', type: 'bolt', pow: 98, cost: 14, kind: 'mag', desc: '협곡을 감싼 번개가 한 줄로 내리친다' },
 
+    // ── v9: 빛(s)·어둠(d) 20계열 2·3단계 진화 기술 40종 ──
+    // 빛
+    fireflyBeam:   { name: '등불 빛줄기', type: 'light', pow: 56, cost: 8,  kind: 'mag',  desc: '꽁무니 등불을 한 줄기 빛으로 뻗는다' },
+    kingFlyFlurry: { name: '성광 반딧불 연타', type: 'light', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '성광을 두른 등불로 두 번 부딪친다' },
+    coronaHalo:    { name: '반딧불 왕관', type: 'light', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '수백 개의 등불이 둘러싸 길을 잃게 한다' },
+    featherWrap:   { name: '빛깃 감싸기', type: 'light', pow: 0,  cost: 9,  kind: 'heal', heal: 0.30, desc: '빛깃을 여러 겹 덮어 HP 30% 회복' },
+    archangelLight:{ name: '대천사의 빛', type: 'light', pow: 0,  cost: 15, kind: 'heal', heal: 0.38, desc: '하늘에서 내려온 빛이 HP 38% 회복, 상태이상 1개 해제' },
+    featherAegis:  { name: '빛깃 방패', type: 'light', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '깃털을 겹쳐 방패로 세운다, 방어 +50% (3턴)' },
+    petalGuard:    { name: '꽃판 방패', type: 'light', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '꽃판을 크게 펼쳐 막는다, 방어 +35% (3턴)' },
+    sunPetalWall:  { name: '태양 꽃판', type: 'light', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '해를 닮은 꽃판이 벽이 된다, 방어 +50% (3턴)' },
+    seedBurst:     { name: '씨앗 폭발', type: 'light', pow: 46, cost: 13, kind: 'mag',  desc: '꽃판에서 익은 씨앗을 한꺼번에 튕긴다' },
+    lionPounce:    { name: '사자 도약', type: 'light', pow: 62, cost: 9,  kind: 'phys', desc: '햇빛을 밟고 크게 뛰어 덮친다' },
+    sunLionCharge: { name: '태양 사자 돌격', type: 'light', pow: 96, cost: 14, kind: 'phys', desc: '갈기에 해를 담고 그대로 들이받는다' },
+    maneFlare:     { name: '갈기 불꽃', type: 'light', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '갈기가 타오르며 상대의 발을 붙잡는다' },
+    prismShard:    { name: '프리즘 파편', type: 'light', pow: 64, cost: 9,  kind: 'mag',  desc: '몸에서 떼어 낸 유리 파편을 쏜다' },
+    guardianPrism: { name: '수호신의 굴절광', type: 'light', pow: 98, cost: 14, kind: 'mag',  desc: '빛을 일곱 갈래로 쪼개 한 번에 꽂는다' },
+    rainbowSplit:  { name: '무지개 분광', type: 'light', pow: 46, cost: 13, kind: 'status', status: 'bind', chance: 0.82, desc: '무지갯빛이 사방을 갈라 길을 막는다' },
+    silverHorn:    { name: '은빛 뿔', type: 'light', pow: 0,  cost: 9,  kind: 'heal', heal: 0.30, desc: '은빛 뿔에 맺힌 빛을 나눠 HP 30% 회복' },
+    kingHornLight: { name: '성광 유니콘의 뿔', type: 'light', pow: 0, cost: 15, kind: 'heal', heal: 0.38, desc: '왕의 뿔에서 빛이 흘러 HP 38% 회복, 상태이상 1개 해제' },
+    hornAegis:     { name: '뿔의 광휘', type: 'light', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '뿔의 빛이 갑옷이 된다, 방어 +50% (3턴)' },
+    starShower:    { name: '별똥별 세례', type: 'light', pow: 56, cost: 9,  kind: 'mag',  desc: '별가루를 굳혀 하나씩 떨어뜨린다' },
+    constellationBolt:{ name: '별자리 속박', type: 'light', pow: 46, cost: 14, kind: 'status', status: 'bind', chance: 0.85, desc: '별을 이어 그 자리에 별자리를 그려 넣는다' },
+    starGaze:      { name: '별빛 응시', type: 'light', pow: 40, cost: 13, kind: 'status', status: 'bind', chance: 0.78, desc: '별빛이 눈을 붙잡아 움직이지 못한다' },
+    swanWing:      { name: '백조 날갯짓', type: 'light', pow: 32, cost: 8,  kind: 'phys', hits: 2, desc: '물빛을 일으키며 두 번 친다' },
+    kingSwanWing:  { name: '성천 백조 날갯짓', type: 'light', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '성천의 물결을 두 번 크게 친다' },
+    calmWaterWay:  { name: '물빛 길', type: 'light', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '물 위에 빛의 길을 그려 발을 묶는다' },
+    lightFanfare:  { name: '빛의 팡파르', type: 'light', pow: 58, cost: 9,  kind: 'mag',  status: 'bind', chance: 0.55, desc: '나팔 소리가 빛이 되어 터진다' },
+    judgementHorn: { name: '심판의 나팔', type: 'light', pow: 46, cost: 14, kind: 'status', status: 'bind', chance: 0.85, desc: '하루의 끝을 알리는 소리가 하늘을 닫는다' },
+    hornResonance: { name: '나팔 공명', type: 'light', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '소리로 벽을 세운다, 방어 +50% (3턴)' },
+    mirrorStare:   { name: '거울 응시', type: 'light', pow: 38, cost: 9,  kind: 'status', status: 'bind', chance: 0.72, desc: '비추지 않는 거울이 오히려 시선을 붙잡는다' },
+    voidMirror:    { name: '무광 거울', type: 'light', pow: 46, cost: 14, kind: 'status', status: 'bind', chance: 0.85, desc: '빛이 사라진 거울면에 상대가 비친다' },
+    mirrorCage:    { name: '거울 감옥', type: 'light', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '거울면을 세워 방을 만든다, 방어 +50% (3턴)' },
+    // 어둠
+    shadowPounce:  { name: '그림자 도약', type: 'dark', pow: 60, cost: 9,  kind: 'phys', desc: '그림자에서 튀어나와 덮친다' },
+    leopardFlurry: { name: '흑월 표범 연격', type: 'dark', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '흑월을 등에 두고 두 번 할퀸다' },
+    crescentClaw:  { name: '초승달 발톱', type: 'dark', pow: 44, cost: 13, kind: 'phys', desc: '초승달 모양으로 크게 긁는다' },
+    wingDive:      { name: '날개 급강하', type: 'dark', pow: 62, cost: 9,  kind: 'phys', desc: '밤하늘에서 곧장 내려꽂힌다' },
+    lordNightRaid: { name: '흑익 군주의 강습', type: 'dark', pow: 96, cost: 14, kind: 'phys', desc: '날개를 한 번에 접고 내리찍는다' },
+    wingGale:      { name: '날개 바람', type: 'dark', pow: 42, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '날갯짓으로 밀어붙여 발을 묶는다' },
+    featherStorm:  { name: '깃털 폭풍', type: 'dark', pow: 56, cost: 9,  kind: 'mag',  desc: '모아 둔 깃털을 한꺼번에 흩뿌린다' },
+    ravenKingSnatch:{ name: '까마귀왕의 훔치기', type: 'dark', pow: 46, cost: 14, kind: 'status', status: 'bind', chance: 0.85, desc: '반짝이는 것과 함께 시야를 가져간다' },
+    beakFlurry:    { name: '부리 연격', type: 'dark', pow: 44, cost: 13, kind: 'phys', hits: 2, desc: '부리로 두 번 쪼아 댄다' },
+    moonHop:       { name: '달빛 폴짝', type: 'dark', pow: 58, cost: 9,  kind: 'phys', desc: '달빛을 짚고 세 번 튀어 차다' },
+    rabbitNap:     { name: '흑월 토끼의 잠', type: 'dark', pow: 0,  cost: 15, kind: 'heal', heal: 0.38, desc: '달빛 아래에서 잠들어 HP 38% 회복, 상태이상 1개 해제' },
+    crescentBless: { name: '초승달 축복', type: 'dark', pow: 0,  cost: 9,  kind: 'heal', heal: 0.30, desc: '이마의 달이 빛나 HP 30% 회복' },
+    dollStitch:    { name: '꿰매기', type: 'dark', pow: 42, cost: 9,  kind: 'status', status: 'poison', chance: 0.70, desc: '상대의 그림자에 바늘을 꽂는다' },
+    ghostDollCurse:{ name: '망령 인형의 저주', type: 'dark', pow: 46, cost: 14, kind: 'status', status: 'poison', chance: 0.85, desc: '인형에 이름이 적히면 하루를 앓는다' },
+    dollCapeGuard: { name: '인형의 망토', type: 'dark', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '망토를 둘러 몸을 감춘다, 방어 +50% (3턴)' },
+    wolfBite:      { name: '늑대 이빨', type: 'dark', pow: 64, cost: 9,  kind: 'phys', desc: '무리의 이빨이 한꺼번에 들어간다' },
+    kingWolfPack:  { name: '흑월 늑대왕의 사냥', type: 'dark', pow: 48, cost: 14, kind: 'phys', hits: 2, desc: '왕의 울음에 무리가 두 번 몰아친다' },
+    moonHowl:      { name: '달에 울부짖기', type: 'dark', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.82, desc: '울음소리에 다리가 굳는다' },
+    reaperSlash:   { name: '사신의 낫', type: 'dark', pow: 66, cost: 9,  kind: 'phys', desc: '낫을 크게 휘둘러 벤다' },
+    kingReaperScythe:{ name: '흑월 사신왕의 대낫', type: 'dark', pow: 100, cost: 14, kind: 'phys', desc: '달을 가르는 크기로 한 번 벤다' },
+    soulBind:      { name: '영혼 묶기', type: 'dark', pow: 46, cost: 13, kind: 'status', status: 'bind', chance: 0.85, desc: '그림자에 발목을 붙여 둔다' },
+    shadowCoil:    { name: '그림자 휘감기', type: 'dark', pow: 40, cost: 8,  kind: 'status', status: 'bind', chance: 0.72, desc: '그림자가 몸을 감아 움직임을 막는다' },
+    kingSnakeBite: { name: '흑월 뱀왕의 이빨', type: 'dark', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '왕관을 세우고 두 번 물어뜯는다' },
+    serpentStrike: { name: '뱀의 일격', type: 'dark', pow: 44, cost: 13, kind: 'phys', desc: '그림자 사이에서 머리를 내밀어 문다' },
+    mistWall:      { name: '안개 벽', type: 'dark', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '밤안개를 벽처럼 세운다, 방어 +35% (3턴)' },
+    darkFogVeil:   { name: '흑안개 장막', type: 'dark', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '온 산을 안개로 덮는다, 방어 +50% (3턴)' },
+    fogChill:      { name: '안개 한기', type: 'dark', pow: 42, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '안개가 발목을 붙잡아 얼리듯 묶는다' },
+    eclipseBreath: { name: '월식의 숨결', type: 'dark', pow: 66, cost: 9,  kind: 'mag',  desc: '달이 가려질 때의 어둠을 내뿜는다' },
+    eclipseJudgement:{ name: '월식신의 심판', type: 'dark', pow: 100, cost: 14, kind: 'phys', desc: '달을 삼킨 이빨로 한 번에 물어뜯는다' },
+    eclipseCrush:  { name: '월식 강타', type: 'dark', pow: 46, cost: 13, kind: 'phys', hits: 2, desc: '가려진 달을 두 번 내리친다' },
+
     // ── v8: 얼음(I)·독(P) 20계열 2·3단계 진화 기술 40종 ──
     // 얼음
     snowPileWall:  { name: '눈더미 성벽', type: 'ice', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '눈을 차곡차곡 쌓아 성벽을 세운다, 방어 +35% (3턴)' },
@@ -1125,165 +1189,165 @@
       guardian: true
     },
     H01: {
-      no: 'H-01', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 1,
-      names: ['반딧이'],
+      no: 'H-01', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 3,
+      names: ['반딧이', '반딧불 정령', '성광 반딧불왕'],
       specialty: '반딧불 연타', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
-      dex: ['꽁무니가 등불인 반딧불 정령. 졸리면 불빛이 자꾸 깜빡인다.'],
-      img: ['assets/dex/s01_1.png'],
-      skills: [['tackle', 'fireflyFlurry']]
+      dex: ['꽁무니가 등불인 반딧불 정령. 졸리면 불빛이 자꾸 깜빡인다.', '등불이 한 뼘은 커진 반딧불 정령. 밤길을 걷는 이를 만나면 앞장서서 데려다준다.', '성지의 밤을 맡은 반딧불왕. 등불에 이름을 적어 두면 다음 날 아침 그 걸음이 가벼워진다고 한다.'],
+      img: ['assets/dex/s01_1.png', 'assets/dex/s01_2.png', 'assets/dex/s01_3.png'],
+      skills: [['tackle', 'fireflyFlurry'], ['fireflyFlurry', 'fireflyBeam'], ['fireflyBeam', 'kingFlyFlurry', 'coronaHalo']]
     },
     H02: {
-      no: 'H-02', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 1,
-      names: ['깃콩'],
+      no: 'H-02', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 3,
+      names: ['깃콩', '빛깃 요정', '성광 대천사'],
       specialty: '빛깃 회복', trait: '회복 기술 사용 시 상태이상 1개 해제',
-      dex: ['날개가 빛으로 된 요정. 깃털이 하나 빠지면 그 자리에 햇살이 남는다.'],
-      img: ['assets/dex/s02_1.png'],
-      skills: [['tackle', 'lightFeather']]
+      dex: ['날개가 빛으로 된 요정. 깃털이 하나 빠지면 그 자리에 햇살이 남는다.', '날개가 두 겹으로 자란 빛깃 요정. 깃털을 하나 나눠 주면 그 사람의 하루가 가벼워진다.', '회색 대성당의 종이 울리면 내려오는 대천사. 다친 이를 보면 먼저 날개를 덮어 준다.'],
+      img: ['assets/dex/s02_1.png', 'assets/dex/s02_2.png', 'assets/dex/s02_3.png'],
+      skills: [['tackle', 'lightFeather'], ['lightFeather', 'featherWrap'], ['featherWrap', 'archangelLight', 'featherAegis']]
     },
     H03: {
-      no: 'H-03', type: 'light', role: 'bulwark', fruit: '햇빛열매', stages: 1,
-      names: ['해바라기콩'],
+      no: 'H-03', type: 'light', role: 'bulwark', fruit: '햇빛열매', stages: 3,
+      names: ['해바라기콩', '해바라기 정령', '태양 해바라기왕'],
       specialty: '해바라기 방패', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
-      dex: ['해를 따라 고개를 돌리는 해바라기 정령. 흐린 날엔 조금 시무룩하다.'],
-      img: ['assets/dex/s03_1.png'],
-      skills: [['tackle', 'sunflowerShield']]
+      dex: ['해를 따라 고개를 돌리는 해바라기 정령. 흐린 날엔 조금 시무룩하다.', '줄기가 단단해져 걸어 다니는 해바라기 정령. 고개를 돌릴 때마다 꽃판이 커진다.', '해를 등에 진 해바라기왕. 그 앞에 서면 누구든 그림자 하나만큼은 따뜻해진다.'],
+      img: ['assets/dex/s03_1.png', 'assets/dex/s03_2.png', 'assets/dex/s03_3.png'],
+      skills: [['tackle', 'sunflowerShield'], ['sunflowerShield', 'petalGuard'], ['petalGuard', 'sunPetalWall', 'seedBurst']]
     },
     H04: {
-      no: 'H-04', type: 'light', role: 'vanguard', fruit: '햇빛열매', stages: 1,
-      names: ['햇빛 고양이'],
+      no: 'H-04', type: 'light', role: 'vanguard', fruit: '햇빛열매', stages: 3,
+      names: ['햇빛 고양이', '백사자', '태양 사자왕'],
       specialty: '햇빛 돌진', trait: '전투 첫 턴 선제 공격 위력 +20%',
-      dex: ['갈기에 햇빛을 머금은 아기 사자. 볕 좋은 자리를 늘 먼저 차지한다.'],
-      img: ['assets/dex/s04_1.png'],
-      skills: [['tackle', 'sunbeamRush']]
+      dex: ['갈기에 햇빛을 머금은 아기 사자. 볕 좋은 자리를 늘 먼저 차지한다.', '갈기가 자라 목덜미를 덮은 백사자. 볕이 드는 자리를 늘 먼저 차지한다.', '해가 지지 않는 언덕의 사자왕. 갈기 한 번 흔들면 그 자리에 여름이 하루 더 머문다.'],
+      img: ['assets/dex/s04_1.png', 'assets/dex/s04_2.png', 'assets/dex/s04_3.png'],
+      skills: [['tackle', 'sunbeamRush'], ['sunbeamRush', 'lionPounce'], ['lionPounce', 'sunLionCharge', 'maneFlare']]
     },
     H05: {
-      no: 'H-05', type: 'light', role: 'burst', fruit: '햇빛열매', stages: 1,
-      names: ['유리콩'],
+      no: 'H-05', type: 'light', role: 'burst', fruit: '햇빛열매', stages: 3,
+      names: ['유리콩', '프리즘 정령', '프리즘 수호신'],
       specialty: '프리즘 굴절광', trait: '기력이 가득할 때 위력 +15%',
-      dex: ['빛을 쪼개 무지개를 만드는 유리 정령. 유리에 비친 제 얼굴을 좋아한다.'],
-      img: ['assets/dex/s05_1.png'],
-      skills: [['tackle', 'prismBeam']]
+      dex: ['빛을 쪼개 무지개를 만드는 유리 정령. 유리에 비친 제 얼굴을 좋아한다.', '각이 여섯으로 늘어난 프리즘 정령. 손을 흔들면 주변에 무지개 조각이 잠깐 맺힌다.', '성지의 빛을 일곱 갈래로 나눠 지키는 수호신. 그 몸에 비친 것은 숨길 수 없다.'],
+      img: ['assets/dex/s05_1.png', 'assets/dex/s05_2.png', 'assets/dex/s05_3.png'],
+      skills: [['tackle', 'prismBeam'], ['prismBeam', 'prismShard'], ['prismShard', 'guardianPrism', 'rainbowSplit']]
     },
     H06: {
-      no: 'H-06', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 1,
-      names: ['꼬마 유니콘'],
+      no: 'H-06', type: 'light', role: 'healer', fruit: '햇빛열매', stages: 3,
+      names: ['꼬마 유니콘', '은빛 유니콘', '성광 유니콘왕'],
       specialty: '치유의 뿔', trait: '회복 기술 사용 시 아군 전체 HP 3% 추가 회복',
-      dex: ['뿔에 치유의 빛이 맺히는 아기 유니콘. 아직 뿔이 짧아 조금 자란다.'],
-      img: ['assets/dex/s06_1.png'],
-      skills: [['tackle', 'healingHorn']]
+      dex: ['뿔에 치유의 빛이 맺히는 아기 유니콘. 아직 뿔이 짧아 조금 자란다.', '뿔이 은빛으로 자란 유니콘. 달빛 아래에서만 갈기를 빗는다.', '성광이 뿔에 내려앉은 유니콘왕. 지나간 자리에는 은빛 발자국이 사흘 남는다.'],
+      img: ['assets/dex/s06_1.png', 'assets/dex/s06_2.png', 'assets/dex/s06_3.png'],
+      skills: [['tackle', 'healingHorn'], ['healingHorn', 'silverHorn'], ['silverHorn', 'kingHornLight', 'hornAegis']]
     },
     H07: {
-      no: 'H-07', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
-      names: ['별콩'],
+      no: 'H-07', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 3,
+      names: ['별콩', '별빛 정령', '별자리 수호신'],
       specialty: '별가루 눈부심', trait: '상태이상 지속 +1턴',
-      dex: ['별가루를 흩뿌리는 정령. 재채기하면 그 자리에 별이 내린다.'],
-      img: ['assets/dex/s07_1.png'],
-      skills: [['tackle', 'starDust']]
+      dex: ['별가루를 흩뿌리는 정령. 재채기하면 그 자리에 별이 내린다.', '별가루를 몸에 두른 별빛 정령. 재채기를 하면 그 자리에 작은 별이 하나 맺힌다.', '밤하늘의 별을 이어 지도를 그리는 수호신. 그 지팡이 끝에는 늘 별이 하나 걸려 있다.'],
+      img: ['assets/dex/s07_1.png', 'assets/dex/s07_2.png', 'assets/dex/s07_3.png'],
+      skills: [['tackle', 'starDust'], ['starDust', 'starShower'], ['starShower', 'constellationBolt', 'starGaze']]
     },
     H08: {
-      no: 'H-08', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 1,
-      names: ['꼬마 백조'],
+      no: 'H-08', type: 'light', role: 'combo', fruit: '햇빛열매', stages: 3,
+      names: ['꼬마 백조', '빛깃 백조', '성천 백조왕'],
       specialty: '물결 날갯짓', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
-      dex: ['물 위에 빛의 길을 남기는 아기 백조. 아직은 조금 미끄러진다.'],
-      img: ['assets/dex/s08_1.png'],
-      skills: [['tackle', 'waveWing']]
+      dex: ['물 위에 빛의 길을 남기는 아기 백조. 아직은 조금 미끄러진다.', '날개 끝에 빛이 맺힌 백조. 물 위를 지나면 한동안 길이 남는다.', '성천의 물을 거슬러 오르는 백조왕. 왕관을 흔들면 강이 한 번 잔잔해진다.'],
+      img: ['assets/dex/s08_1.png', 'assets/dex/s08_2.png', 'assets/dex/s08_3.png'],
+      skills: [['tackle', 'waveWing'], ['waveWing', 'swanWing'], ['swanWing', 'kingSwanWing', 'calmWaterWay']]
     },
     H09: {
-      no: 'H-09', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
-      names: ['나팔콩'],
+      no: 'H-09', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 3,
+      names: ['나팔콩', '빛나팔 정령', '심판의 나팔'],
       specialty: '나팔 굉음', trait: '상태이상 지속 +1턴',
-      dex: ['소리로 빛을 만드는 나팔 정령. 아침마다 아주 작게 불어 대며 깨운다.'],
-      img: ['assets/dex/s09_1.png'],
-      skills: [['tackle', 'hornBlast']]
+      dex: ['소리로 빛을 만드는 나팔 정령. 아침마다 아주 작게 불어 대며 깨운다.', '나팔이 몸만 해진 빛나팔 정령. 아침마다 조금 더 크게 불어 대며 깨운다.', '하루의 끝을 알리는 심판의 나팔. 소리가 그치면 어제 일은 어제 것으로 돌아간다.'],
+      img: ['assets/dex/s09_1.png', 'assets/dex/s09_2.png', 'assets/dex/s09_3.png'],
+      skills: [['tackle', 'hornBlast'], ['hornBlast', 'lightFanfare'], ['lightFanfare', 'judgementHorn', 'hornResonance']]
     },
     H10: {
-      no: 'H-10', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 1,
-      names: ['회색 망울'],
+      no: 'H-10', type: 'light', role: 'disruptor', fruit: '햇빛열매', stages: 3,
+      names: ['회색 망울', '빛을 삼킨 거울', '무광 거울신'],
       specialty: '빛을 삼킨 거울', trait: '상태이상 지속 +1턴',
-      dex: ['성지의 빛을 삼켜 버린 거울이 굳어 버린 망울. 아직 아무것도 비추지 못한다.'],
-      img: ['assets/dex/s10_1.png'],
-      skills: [['tackle', 'mirrorDevour']],
+      dex: ['성지의 빛을 삼켜 버린 거울이 굳어 버린 망울. 아직 아무것도 비추지 못한다.', '거울면이 천천히 드러난 망울. 무엇을 비추려 해도 끝내 비추지 못한다.', '성지의 빛을 다 삼켜 버린 거울신. 그 앞에 서면 내 얼굴이 아주 잠깐 보였다가 사라진다.'],
+      img: ['assets/dex/s10_1.png', 'assets/dex/s10_2.png', 'assets/dex/s10_3.png'],
+      skills: [['tackle', 'mirrorDevour'], ['mirrorDevour', 'mirrorStare'], ['mirrorStare', 'voidMirror', 'mirrorCage']],
       guardian: true
     },
     D01: {
-      no: 'D-01', type: 'dark', role: 'combo', fruit: '달열매', stages: 1,
-      names: ['그림자콩'],
+      no: 'D-01', type: 'dark', role: 'combo', fruit: '달열매', stages: 3,
+      names: ['그림자콩', '그림자 고양이', '흑월 표범왕'],
       specialty: '그림자 연격', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
-      dex: ['발소리가 없는 그림자 고양이. 어디서 나타났는지 아무도 모른다.'],
-      img: ['assets/dex/d01_1.png'],
-      skills: [['tackle', 'shadowFlurry']]
+      dex: ['발소리가 없는 그림자 고양이. 어디서 나타났는지 아무도 모른다.', '발소리 없이 자란 그림자 고양이. 그림자 사이로 걸으면 발자국도 남지 않는다.', '흑월이 뜨는 밤에만 모습을 보이는 표범왕. 달이 가려지면 그 반대로 커진다.'],
+      img: ['assets/dex/d01_1.png', 'assets/dex/d01_2.png', 'assets/dex/d01_3.png'],
+      skills: [['tackle', 'shadowFlurry'], ['shadowFlurry', 'shadowPounce'], ['shadowPounce', 'leopardFlurry', 'crescentClaw']]
     },
     D02: {
-      no: 'D-02', type: 'dark', role: 'vanguard', fruit: '달열매', stages: 1,
-      names: ['꼬마박쥐'],
+      no: 'D-02', type: 'dark', role: 'vanguard', fruit: '달열매', stages: 3,
+      names: ['꼬마박쥐', '그림자 박쥐', '흑익 군주'],
       specialty: '밤하늘 강습', trait: '전투 첫 턴 선제 공격 위력 +20%',
-      dex: ['밤하늘의 조각 같은 박쥐. 낮에는 지붕 밑에서 대롱대롱 잔다.'],
-      img: ['assets/dex/d02_1.png'],
-      skills: [['tackle', 'nightRaid']]
+      dex: ['밤하늘의 조각 같은 박쥐. 낮에는 지붕 밑에서 대롱대롱 잔다.', '날개가 제법 커진 그림자 박쥐. 밤하늘을 조각처럼 가르고 다닌다.', '밤하늘의 주인 흑익 군주. 날개를 펴면 그 아래가 곧 밤이 된다.'],
+      img: ['assets/dex/d02_1.png', 'assets/dex/d02_2.png', 'assets/dex/d02_3.png'],
+      skills: [['tackle', 'nightRaid'], ['nightRaid', 'wingDive'], ['wingDive', 'lordNightRaid', 'wingGale']]
     },
     D03: {
-      no: 'D-03', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 1,
-      names: ['까망이'],
+      no: 'D-03', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 3,
+      names: ['까망이', '어둠 까마귀', '흑월 까마귀왕'],
       specialty: '반짝이 훔치기', trait: '상태이상 지속 +1턴',
-      dex: ['반짝이는 것만 모으는 아기 까마귀. 주머니엔 유리 조각이 가득하다.'],
-      img: ['assets/dex/d03_1.png'],
-      skills: [['tackle', 'shinySnatch']]
+      dex: ['반짝이는 것만 모으는 아기 까마귀. 주머니엔 유리 조각이 가득하다.', '주머니가 세 개로 늘어난 어둠 까마귀. 반짝이를 훔친 뒤엔 꼭 돌려준다.', '흑월 아래 창고를 지키는 까마귀왕. 잃어버린 물건을 모아 두고 주인을 기다린다.'],
+      img: ['assets/dex/d03_1.png', 'assets/dex/d03_2.png', 'assets/dex/d03_3.png'],
+      skills: [['tackle', 'shinySnatch'], ['shinySnatch', 'featherStorm'], ['featherStorm', 'ravenKingSnatch', 'beakFlurry']]
     },
     D04: {
-      no: 'D-04', type: 'dark', role: 'healer', fruit: '달열매', stages: 1,
-      names: ['달그림자 토끼'],
+      no: 'D-04', type: 'dark', role: 'healer', fruit: '달열매', stages: 3,
+      names: ['달그림자 토끼', '초승달 토끼', '흑월 토끼왕'],
       specialty: '달빛 잠', trait: '회복 기술 사용 시 상태이상 1개 해제',
-      dex: ['달빛을 따라 폴짝이는 초승달 토끼. 이마의 달은 밤마다 조금씩 찬다.'],
-      img: ['assets/dex/d04_1.png'],
-      skills: [['tackle', 'moonNap']]
+      dex: ['달빛을 따라 폴짝이는 초승달 토끼. 이마의 달은 밤마다 조금씩 찬다.', '이마의 달이 반쯤 찬 초승달 토끼. 달빛을 따라 폴짝이면 어디든 하루 만에 닿는다.', '흑월이 뜨면 보름달을 데리고 오는 토끼왕. 그가 잠든 자리의 밤은 유난히 깊다.'],
+      img: ['assets/dex/d04_1.png', 'assets/dex/d04_2.png', 'assets/dex/d04_3.png'],
+      skills: [['tackle', 'moonNap'], ['moonNap', 'crescentBless'], ['crescentBless', 'rabbitNap', 'moonHop']]
     },
     D05: {
-      no: 'D-05', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 1,
-      names: ['인형콩'],
+      no: 'D-05', type: 'dark', role: 'disruptor', fruit: '달열매', stages: 3,
+      names: ['인형콩', '저주 인형', '망령 인형왕'],
       specialty: '저주 걸기', trait: '상태이상 지속 +1턴',
-      dex: ['버려진 인형에 깃든 영혼. 꿰맨 눈이지만 웃는 건 진짜다.'],
-      img: ['assets/dex/d05_1.png'],
-      skills: [['tackle', 'hexCurse']]
+      dex: ['버려진 인형에 깃든 영혼. 꿰맨 눈이지만 웃는 건 진짜다.', '꿰맨 자국이 자라난 저주 인형. 화가 나면 제 옷자락에 바늘을 꽂는다.', '버려진 인형들의 왕. 밤마다 잃어버린 주인을 찾아 문 앞에 서 있다고 한다.'],
+      img: ['assets/dex/d05_1.png', 'assets/dex/d05_2.png', 'assets/dex/d05_3.png'],
+      skills: [['tackle', 'hexCurse'], ['hexCurse', 'dollStitch'], ['dollStitch', 'ghostDollCurse', 'dollCapeGuard']]
     },
     D06: {
-      no: 'D-06', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
-      names: ['그림자 새끼늑대'],
+      no: 'D-06', type: 'dark', role: 'burst', fruit: '달열매', stages: 3,
+      names: ['그림자 새끼늑대', '어둠 늑대', '흑월 늑대왕'],
       specialty: '무리 사냥', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
-      dex: ['무리로 사냥하는 어둠 늑대의 새끼. 아직 혼자서는 사냥을 못 한다.'],
-      img: ['assets/dex/d06_1.png'],
-      skills: [['tackle', 'packHunt']]
+      dex: ['무리로 사냥하는 어둠 늑대의 새끼. 아직 혼자서는 사냥을 못 한다.', '혼자서도 사냥을 나서는 어둠 늑대. 무리보다 한 발 먼저 그림자에 들어간다.', '흑월의 언덕에 오르는 늑대왕. 울음소리가 닿는 곳까지가 그의 사냥터다.'],
+      img: ['assets/dex/d06_1.png', 'assets/dex/d06_2.png', 'assets/dex/d06_3.png'],
+      skills: [['tackle', 'packHunt'], ['packHunt', 'wolfBite'], ['wolfBite', 'kingWolfPack', 'moonHowl']]
     },
     D07: {
-      no: 'D-07', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
-      names: ['낫콩'],
+      no: 'D-07', type: 'dark', role: 'burst', fruit: '달열매', stages: 3,
+      names: ['낫콩', '그림자 사신', '흑월 사신왕'],
       specialty: '낫 베기', trait: '방어를 무시하고 20% 추가 피해',
-      dex: ['낫을 든 그림자 사신. 낫이 몸보다 커서 자꾸 발에 걸린다.'],
-      img: ['assets/dex/d07_1.png'],
-      skills: [['tackle', 'scytheSlash']]
+      dex: ['낫을 든 그림자 사신. 낫이 몸보다 커서 자꾸 발에 걸린다.', '낫을 제법 길게 든 그림자 사신. 아직은 풀만 베지만 어쩐지 위엄이 있다.', '흑월이 기울 때 일을 마치는 사신왕. 그의 낫에 걸린 것은 다만 하루의 피로뿐이다.'],
+      img: ['assets/dex/d07_1.png', 'assets/dex/d07_2.png', 'assets/dex/d07_3.png'],
+      skills: [['tackle', 'scytheSlash'], ['scytheSlash', 'reaperSlash'], ['reaperSlash', 'kingReaperScythe', 'soulBind']]
     },
     D08: {
-      no: 'D-08', type: 'dark', role: 'combo', fruit: '달열매', stages: 1,
-      names: ['흑꼬물이'],
+      no: 'D-08', type: 'dark', role: 'combo', fruit: '달열매', stages: 3,
+      names: ['흑꼬물이', '그림자 뱀', '흑월 뱀왕'],
       specialty: '그림자 물기', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
-      dex: ['그림자 사이를 헤엄치는 뱀. 불빛 아래에서만 잠깐 보인다.'],
-      img: ['assets/dex/d08_1.png'],
-      skills: [['tackle', 'shadowBite']]
+      dex: ['그림자 사이를 헤엄치는 뱀. 불빛 아래에서만 잠깐 보인다.', '몸이 길어진 그림자 뱀. 그림자와 그림자 사이를 헤엄쳐 건넌다.', '흑월의 왕관을 이고 있는 뱀왕. 그이 비늘에 달이 한 조각 걸려 있다.'],
+      img: ['assets/dex/d08_1.png', 'assets/dex/d08_2.png', 'assets/dex/d08_3.png'],
+      skills: [['tackle', 'shadowBite'], ['shadowBite', 'shadowCoil'], ['shadowCoil', 'kingSnakeBite', 'serpentStrike']]
     },
     D09: {
-      no: 'D-09', type: 'dark', role: 'bulwark', fruit: '달열매', stages: 1,
-      names: ['안개콩'],
+      no: 'D-09', type: 'dark', role: 'bulwark', fruit: '달열매', stages: 3,
+      names: ['안개콩', '안개 정령', '흑안개 군주'],
       specialty: '안개 장막', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
-      dex: ['밤안개가 뭉친 정령. 안개 속에선 누구도 이 아이를 찾지 못한다.'],
-      img: ['assets/dex/d09_1.png'],
-      skills: [['tackle', 'mistVeil']]
+      dex: ['밤안개가 뭉친 정령. 안개 속에선 누구도 이 아이를 찾지 못한다.', '몸집을 불린 안개 정령. 밤이 깊어질수록 조금씩 두꺼워진다.', '산 하나를 통째로 안개로 덮는 군주. 그 안에서는 누구도 길을 잃지 않는다—집으로만 돌아간다.'],
+      img: ['assets/dex/d09_1.png', 'assets/dex/d09_2.png', 'assets/dex/d09_3.png'],
+      skills: [['tackle', 'mistVeil'], ['mistVeil', 'mistWall'], ['mistWall', 'darkFogVeil', 'fogChill']]
     },
     D10: {
-      no: 'D-10', type: 'dark', role: 'burst', fruit: '달열매', stages: 1,
-      names: ['달먹이'],
+      no: 'D-10', type: 'dark', role: 'burst', fruit: '달열매', stages: 3,
+      names: ['달먹이', '월식 용', '월식신'],
       specialty: '달을 삼킨 이빨', trait: 'HP가 낮을수록 어둠 위력 상승 (최대 +25%)',
-      dex: ['달을 삼킨 용의 아기. 아직은 초승달 한 조각밖에 못 먹는다.'],
-      img: ['assets/dex/d10_1.png'],
-      skills: [['tackle', 'moonEaterFang']],
+      dex: ['달을 삼킨 용의 아기. 아직은 초승달 한 조각밖에 못 먹는다.', '초승달 한 조각을 다 먹고 자란 월식 용. 가슴팍에 달이 걸려 있고, 한쪽이 가려져 있다.', '달을 통째로 삼킨 월식신. 그가 하품을 하면 세상이 잠깐 어두워졌다가 돌아온다.'],
+      img: ['assets/dex/d10_1.png', 'assets/dex/d10_2.png', 'assets/dex/d10_3.png'],
+      skills: [['tackle', 'moonEaterFang'], ['moonEaterFang', 'eclipseBreath'], ['eclipseBreath', 'eclipseJudgement', 'eclipseCrush']],
       guardian: true
     }
   };

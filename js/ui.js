@@ -294,7 +294,8 @@
       const tie = el('div', 'sub');
       tie.style.cssText = 'font-size:10.5px;line-height:1.5;padding:2px 3px 10px;color:#8f7f5a;';
       tie.textContent = `전체 ${lines.length}계열 · ${speciesCount}종 수록.`
-        + (single ? ` 1단계만 있는 ${single}계열은 2·3단계를 다음 업데이트에서 채웁니다.` : ' 전 계열 3단계 진화 완성.');
+        + (single ? ` 1단계만 있는 ${single}계열은 2·3단계를 다음 업데이트에서 채웁니다.`
+                  : ` 전 계열 3단계 진화 완성 — ${speciesCount}종 도감 완성!`);
       body.appendChild(tie);
     },
 
