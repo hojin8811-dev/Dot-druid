@@ -684,9 +684,9 @@
     if (sk.kind !== 'heal' && Math.random() < 0.1) {
       const dmg = Math.max(2, Math.round(B.druid.maxhp * rnd(0.1, 0.18)));
       B.druid.hp -= dmg;
-      const s = sceneSize();
-      FX.skill(sk.fx || FX.forType(sk.type), s.w * 0.83, s.h * 0.66, { ground: s.h * 0.9, from: bodyPt(enemyPos()) });
-      FX.text(s.w * 0.83, s.h * 0.6, String(dmg), 'dmg');
+      const hp = heroPos();
+      FX.skill(sk.fx || FX.forType(sk.type), hp.x, hp.y - hp.h * 0.52, { ground: hp.y, from: bodyPt(enemyPos()) });
+      FX.text(hp.x, hp.y - hp.h * 0.72, String(dmg), 'dmg');
       FX.flash('#ff6a5a', 0.09, 10);
       FX.shake(4.4);
       sfx('hit');
@@ -968,25 +968,54 @@
     const s = sceneSize();
     const c = activeCreature();
     const h = c.stage === 3 ? Math.min(s.h * 0.46, 175) : c.stage === 2 ? Math.min(s.h * 0.40, 150) : Math.min(s.h * 0.34, 125);
-    return { x: s.w * 0.31, y: s.h * 0.85, h };
+    return { x: s.w * 0.31, y: s.h * 0.82, h };
+  }
+  // 드루이드 — 아군 진영(좌하단) 소환수 뒤에 서서 적(우상단)을 바라본다
+  function heroPos() {
+    const s = sceneSize();
+    const pp = playerPos();
+    const hero = Art.battleHero();
+    const h = Math.min(94, s.h * 0.145);
+    const hw = hero && hero.height ? hero.width / hero.height * h : h * 0.9;
+    return { x: Math.max(hw * 0.5 + 5, s.w * 0.105), y: pp.y - 34, h, w: hw };
+  }
+
+  // 스프라이트 기본 방향 → 전투 대치용 변환값
+  //  want: +1 = 오른쪽(적)을 바라봄, -1 = 왼쪽(아군)을 바라봄
+  //  정면(C) 스프라이트는 상대 쪽으로 기울이고(lean) 가로로 눌러(turn) 3/4처럼 보이게 한다
+  const LOOK = { leanC: 0.095, leanP: 0.03, squashC: 0.85, dash: 0.09 };
+  function faceOpts(base, want, dashK) {
+    const profile = base === 'L' || base === 'R';
+    const flip = want > 0 ? base === 'L' : base === 'R';
+    const lean = (profile ? LOOK.leanP : LOOK.leanC) + (dashK || 0) * LOOK.dash;
+    return { flip, tilt: lean * want, squash: profile ? 1 : LOOK.squashC };
   }
 
   function drawBattler(g, img, pos, opts) {
+    opts = opts || {};
     if (!img || !img.width || !img.height) return;
     const maxH = pos.h;
     const s = Math.min(maxH / img.height, (maxH * 1.1) / img.width);
     const w = img.width * s, h = img.height * s;
-    const x = pos.x - w / 2 + (opts.dx || 0);
-    const y = pos.y - h + (opts.dy || 0);
+    const flip = opts.flip ? -1 : 1;
+    const sq = opts.squash || 1;
     g.fillStyle = 'rgba(10,20,10,.32)';
     g.beginPath(); g.ellipse(pos.x, pos.y + 2, Math.min(60, w * 0.55), 8, 0, 0, Math.PI * 2); g.fill();
+    g.save();
+    g.translate(pos.x + (opts.dx || 0), pos.y + (opts.dy || 0));
+    if (opts.tilt) g.rotate(opts.tilt);
+    if (flip < 0) g.scale(-1, 1);
+    // 가로 눌림은 상대 쪽(보는 쪽) 가장자리를 고정한다 — 실루엣은 줄고 얼굴은 그 쪽으로 붙어 3/4처럼 보인다
+    const ww = w * sq;
+    const x = flip > 0 ? (w / 2 - ww) : (-w / 2);
+    const y = -h;
     if (opts.dark) {
       const tmp = Art.cv(img.width, img.height), tg = tmp.getContext('2d');
       tg.drawImage(img, 0, 0);
       tg.globalCompositeOperation = 'source-in';
       tg.fillStyle = '#12060a'; tg.fillRect(0, 0, img.width, img.height);
-      g.drawImage(tmp, x, y, w, h);
-    } else g.drawImage(img, x, y, w, h);
+      g.drawImage(tmp, x, y, ww, h);
+    } else g.drawImage(img, x, y, ww, h);
     // 피격 흰 깜발임 — 스프라이트 실루엣만 반짝인다
     if (opts.flash > 0) {
       const tmp = Art.cv(img.width, img.height), tg = tmp.getContext('2d');
@@ -994,9 +1023,10 @@
       tg.globalCompositeOperation = 'source-in';
       tg.fillStyle = '#ffffff'; tg.fillRect(0, 0, img.width, img.height);
       g.globalAlpha = Math.min(0.38, opts.flash * 0.7);
-      g.drawImage(tmp, x, y, w, h);
+      g.drawImage(tmp, x, y, ww, h);
       g.globalAlpha = 1;
     }
+    g.restore();
   }
 
   // 상태이상 칩 — 이름과 색으로 표시
@@ -1053,15 +1083,25 @@
     const a = activeCreature();
     const eimg = spriteImage(B.enemy.line, B.enemy.stage);
     const pimg = spriteImage(a.line, a.stage);
-    drawBattler(g, eimg, { x: ep.x + dashOff('dashE') + B.kbE, y: ep.y - dashHop('dashE'), h: ep.h }, { flash: B.hurtE });
-    drawBattler(g, pimg, { x: pp.x + dashOff('dashP') + B.kbP, y: pp.y - dashHop('dashP'), h: pp.h }, { flash: B.hurtP });
+    // 대치 구도 — 아군은 오른쪽(적)을, 적은 왼쪽(아군)을 바라본다
+    const eF = faceOpts(DATA.facingOfUnit(B.enemy.line, B.enemy.stage), -1, dashK('dashE'));
+    const pF = faceOpts(DATA.facingOfUnit(a.line, a.stage), 1, dashK('dashP'));
+    drawBattler(g, eimg, { x: ep.x + dashOff('dashE') + B.kbE, y: ep.y - dashHop('dashE'), h: ep.h }, { flash: B.hurtE, flip: eF.flip, tilt: eF.tilt, squash: eF.squash });
+    // 드루이드는 소환수 뒤(왼쪽)에서 지팡이를 적 쪽으로 치켜든다
     const hero = Art.battleHero();
+    const hpos = heroPos();
     if (hero && hero.width && hero.height) {
-      const hs = Math.min(110, s.h * 0.17) / hero.height;
-      g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 18, hero.width * hs, hero.height * hs);
+      const hw = hpos.w, hh = hpos.h;
+      g.fillStyle = 'rgba(20,30,15,.3)';
+      g.beginPath(); g.ellipse(hpos.x, hpos.y - 2, Math.min(26, hw * 0.32), 5, 0, 0, Math.PI * 2); g.fill();
+      g.save();
+      g.translate(hpos.x, hpos.y);
+      g.rotate(0.06);
+      g.scale(-1, 1);
+      g.drawImage(hero, -hw / 2, -hh, hw, hh);
+      g.restore();
     }
-    g.fillStyle = 'rgba(20,30,15,.3)';
-    g.beginPath(); g.ellipse(s.w * 0.83, pp.y - 14, 22, 5, 0, 0, Math.PI * 2); g.fill();
+    drawBattler(g, pimg, { x: pp.x + dashOff('dashP') + B.kbP, y: pp.y - dashHop('dashP'), h: pp.h }, { flash: B.hurtP, flip: pF.flip, tilt: pF.tilt, squash: pF.squash });
 
     // 보호막 / 반사 링 (살아 있는 동안 은은하게 꿈틀)
     const pulse = 0.55 + 0.22 * Math.sin(B.anim * 6);

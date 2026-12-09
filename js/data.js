@@ -1478,6 +1478,35 @@
     calm: [{ line: 'G10', lv: [1, 1], w: 1 }]
   };
 
+  // ── 스프라이트 기본 시선 방향 (v12) ────────────────────────
+  // 도트 300장을 눈으로 검수해 기본 방향만 적는다. 적지 않은 스프라이트는 정면(C).
+  //   L = 왼쪽을 보고 그려졌다 / R = 오른쪽을 보고 그려졌다 / C = 정면(카메라 쪽)
+  // 전투 장면에서만 쓴다 — 도감·파티·스타터 선택 화면은 원본 방향 그대로.
+  //   아군은 오른쪽(+1)의 적을, 적은 왼쪽(-1)의 아군을 바라보게 좌우 반전한다.
+  const FACING = {
+    a03_1: 'L', a03_2: 'R', a04_3: 'R', a08_2: 'L',
+    d03_2: 'L', d08_2: 'L', d10_2: 'L',
+    e04_2: 'L',
+    g04_2: 'L', g04_3: 'L', g06_2: 'L',
+    i07_3: 'L', i09_1: 'L', i09_2: 'L', i09_3: 'L',
+    p02_1: 'L', p02_2: 'L', p08_1: 'L',
+    s04_2: 'L', s04_3: 'L', s06_2: 'R', s06_3: 'R', s08_1: 'L', s08_2: 'R',
+    t02_2: 'L', t02_3: 'L', t04_2: 'L', t04_3: 'L', t05_3: 'L',
+    t10_2: 'L', t10_3: 'L',
+    w06_1: 'L', w06_2: 'R', w08_2: 'L', w08_3: 'R'
+  };
+  // 'assets/dex/g04_2.png' → 'L' (모르면 'C')
+  function facingOf(imgPath) {
+    if (!imgPath) return 'C';
+    const base = String(imgPath).split('/').pop().replace(/\.png$/i, '');
+    return FACING[base] || 'C';
+  }
+  function facingOfUnit(line, stage) {
+    const L = LINES[line];
+    if (!L || !L.img) return 'C';
+    return facingOf(L.img[stage - 1]);
+  }
+
   function speciesId(line, stage) { return line + '-' + stage; }
   function stagesOf(line) {
     const L = LINES[line];
@@ -1505,6 +1534,7 @@
   global.DATA = {
     TYPES, TYPE_ORDER, CHART, typeMult, ROLE_STATS, ROLE_INFO, SKILLS, STATUS, tagsOf, LINES,
     EVOLVE_LV, XP_TABLE, SPELLS, WILD, DRUID,
-    species, speciesId, statTotal, stagesOf
+    species, speciesId, statTotal, stagesOf,
+    FACING, facingOf, facingOfUnit
   };
 })(window);

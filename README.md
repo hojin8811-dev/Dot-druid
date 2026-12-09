@@ -1,9 +1,9 @@
-# 🌿 드루이드 판타지 — Phase 1 프로토타입 v11 (시든 숲 · 도감 100계열 **300종** · **개성 기술 400종** · **13종 속성 전투 이펙트**)
+# 🌿 드루이드 판타지 — Phase 1 프로토타입 v12 (시든 숲 · 도감 100계열 **300종** · **개성 기술 400종** · **13종 전투 이펙트** · **전투 대치 구도**)
 
 > 전 세계 모두가 자연의 정령을 소환해 싸우는 판타지에서, 오염된 땅을 되살려 세계수를 다시 피우는 게임보이 감성 2D 도트 소환 RPG.
 > **이 저장소는 Phase 1 실플레이 프로토타입입니다.** 폰에서 처음부터 시든 숲 정화까지 15~20분에 완주됩니다.
 
-- **라이브**: https://hojin8811-dev.github.io/Dot-druid/?v=12
+- **라이브**: https://hojin8811-dev.github.io/Dot-druid/?v=13
 - **기획서**: `druid_fantasy/DESIGN_V1.md` (v1.1 — 등급제 없음, 6역할, 3단계 진화)
 - **기준 화면**: 모바일 세로 `390×844` (검수 `390×680` 병행)
 
@@ -18,6 +18,8 @@
    - **도감 기술 칩**: 계열 카드마다 1·2·3단계 대표 기술과 태그를 한 줄로 보여 줍니다.
    - **전투 이펙트·타격 임팩트(v11)**: 기술의 `fx` 13종(잎·불·물·땅·바람·번개·얼음·독·빛·어둠·치유·보호막·연타)마다 전혀 다른 도트 연출이 캔버스에 터집니다. 공격자는 **돌진·도약**하고 피격자는 **흰 깜빡임 + 넉백**, 강타·상성 ×2·치명타·처형에는 **화면 흔들림 + 히트스톱 + 섬광**. 데미지·회복·막음·상태이상이 **플로팅 숫자**로 뜨고(치명타는 크게 + `급소!`), 속성별 **칩튠 효과음**도 붙었습니다. 1회 연출 0.35~0.55초.
      - 검수 이미지: `preview/v12_fx_showcase.png`, `preview/v12_battle_impact.png`
+   - **전투 대치 구도(v12)**: 아군은 오른쪽(적)을, 적은 왼쪽(아군)을 바라본다. 왼쪽/오른쪽을 보고 그려진 소환수 35장은 전투에서만 좌우 반전하고, 정면 소환수는 상대 쪽으로 기울임+가로 눌림으로 3/4 느낌을 준다. 드루이드는 우하단(적 등 뒤)에서 **소환수 뒤 좌하단**으로 옮겨 지팡이를 적 쪽으로 치켜든다. 도감·파티·스타터 화면은 원래 방향 그대로.
+     - 검수 이미지: `preview/v13_battle_facing.png`, `preview/v13_facing_compare.png`
 5. **빠른 3단 진화** — Lv3에서 1→2, Lv6에서 2→3 (데모용 단축). 진화 실루엣 연출 + 이름·스탯 갱신 + 도감 등록.
 6. **보스 정화 루프** — 제단에서 폭주한 수호 정령 **고목 대왕**과 전투 → 승리 시 실시간 정화 연출(파동이 퍼지며 타일이 초록·꽃·햇살로 바뀜) → 정화도 `1/10`, **도토리 왕자(수호 계열 1단계) 합류**.
 7. **저장** — `localStorage` 자동 저장, 타이틀에서 이어서 하기.
@@ -34,16 +36,16 @@
 
 ```
 index.html          화면 골격 + UI CSS
-js/data.js          속성 10종·상성표·역할 6종·100계열 3단계(=300종)·계열별 고유 기술 400종·상태이상 메타·자연마법·야생 테이블
+js/data.js          속성 10종·상성표·역할 6종·100계열 3단계(=300종)·계열별 고유 기술 400종·상태이상 메타·자연마법·야생 테이블·스프라이트 시선 방향(FACING)
 js/art.js           도트 생성기 (타일·소품·아이콘·배경) + PNG 소품/드루이드/전투 배경 합성
 js/mapdata.js       시든 숲 타일맵 40×54
 js/engine.js        타일 렌더·A*·이동·카메라·조우·정화 파동
-js/battle.js        전투 상태머신·개성 기술 메커니즘·속도/선제·교감·진화 연출·돌진/넉백/히트스톱
+js/battle.js        전투 상태머신·개성 기술 메커니즘·속도/선제·교감·진화 연출·돌진/넉백/히트스톱·대치 구도(시선·반전·기울임)
 js/fx.js            13종 속성 이펙트 엔진 (파티클·참격·낙뢰·기둥·결계·플로팅 데미지·셰이크·섬광)
 js/ui.js            파티·도감(속성 그룹·전체 보기)·가방·지도·대사·확인
 js/main.js          진행(타이틀→스타터→필드→보스→정화), 저장, WebAudio 칩튠 효과음(속성별)
 assets/             도트 PNG 321장 — 스타터 9(g/f/w_01~03) · 야생 12(g03/g04/g07/g10_1~3) · 도감 279(assets/dex/, 1단계 93 + 2단계 93 + 3단계 93) · 드루이드 6(hero_*) · 소품 15
-preview/            검수 스크린샷 (evo_batch4_sd.png·v10_dex_evo_sd.png = v9, evo_batch3_ip.png·v9_dex_evo_ip.png = v8, evo_batch2_eat.png·v8_dex_evo_eat.png = v7, evo_batch1_gfw.png·v7_dex_evo_gfw.png = v6, dex_batch3_ipsd.png·v6_dex_ipsd.png = v5, dex_batch2_eat.png·v5_dex_eat.png = v4, v3_dex_gfw.png·dex_batch1_gfw.png = v3, v2_*.png = v2 대표 4장, p1_*/live_* 이전 버전)
+preview/            검수 스크린샷 (v13_battle_facing.png·v13_facing_compare.png = v12 대치 구도, v12_fx_showcase.png·v12_battle_impact.png = v11, evo_batch4_sd.png·v10_dex_evo_sd.png = v9, evo_batch3_ip.png·v9_dex_evo_ip.png = v8, evo_batch2_eat.png·v8_dex_evo_eat.png = v7, evo_batch1_gfw.png·v7_dex_evo_gfw.png = v6, dex_batch3_ipsd.png·v6_dex_ipsd.png = v5, dex_batch2_eat.png·v5_dex_eat.png = v4, v3_dex_gfw.png·dex_batch1_gfw.png = v3, v2_*.png = v2 대표 4장, p1_*/live_* 이전 버전)
 ```
 
 ## 스타터 3종
