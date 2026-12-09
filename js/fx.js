@@ -178,14 +178,15 @@
 
       // ── 땅: 바위 낙하 + 지진 균열 + 흙먼지 ──
       case 'earth': {
-        ring(x, g0, { rx0: 16, rx1: 96 * big, ys: 0.24, col: pal.c, w: 4, layer: 0, max: 0.44 });
-        for (let i = 0; i < 6; i++) {
-          P(x + rnd(-46, 46), g0 - rnd(90, 150), { vx: rnd(-30, 30), vy: rnd(260, 380), g: 1200,
+        ring(x, g0, { rx0: 16, rx1: 100 * big, ys: 0.24, col: pal.b, w: 5, layer: 0, max: 0.44 });
+        ring(x, g0, { rx0: 8, rx1: 52, ys: 0.2, col: pal.a, w: 2, layer: 0, max: 0.3 });
+        for (let i = 0; i < 9; i++) {
+          P(x + rnd(-52, 52), g0 - rnd(80, 140), { vx: rnd(-40, 40), vy: rnd(280, 400), g: 1200,
             shape: 'rock', w: rnd(11, 19) * small, h: rnd(9, 15) * small, col: pick([pal.b, pal.c, pal.d]),
             rot: rnd(0, TAU), vr: rnd(-6, 6), max: 0.42, delay: i * 0.03 });
         }
         for (let i = 0; i < 11; i++) {
-          obj({ k: 'fog', x: x + rnd(-52, 52), y: g0 - rnd(0, 16), r0: 8, r1: rnd(28, 52), col: i % 3 ? pal.b : pal.a, max: rnd(0.36, 0.56), delay: rnd(0.05, 0.18), alpha: 0.3 });
+          obj({ k: 'fog', x: x + rnd(-52, 52), y: g0 - rnd(0, 16), r0: 8, r1: rnd(28, 52), col: i % 3 ? pal.b : pal.a, max: rnd(0.36, 0.56), delay: rnd(0.05, 0.18), alpha: 0.42 });
         }
         for (let i = 0; i < 3; i++) {
           obj({ k: 'crack', x, y: g0 - 2, len: rnd(44, 82), dx: i === 0 ? 0 : (i === 1 ? -1 : 1), ang: rnd(-0.35, 0.35), col: pal.e, col2: pal.b, max: 0.46, delay: 0.05, layer: 0 });
@@ -232,6 +233,7 @@
       case 'ice': {
         ring(x, y, { rx0: 10, rx1: 76 * big, ys: 0.9, col: pal.c, w: 3, max: 0.36 });
         obj({ k: 'hexc', x, y, r: 24 * big, col: pal.a, col2: pal.d, max: 0.36 });
+        obj({ k: 'burst', x, y, r: 46, col: pal.b, max: 0.24 });
         for (let i = 0; i < 8; i++) {
           const a2 = rnd(0, TAU), r0 = rnd(62, 96);
           P(x + Math.cos(a2) * r0, y + Math.sin(a2) * r0 * 0.8, {
@@ -302,10 +304,11 @@
       case 'heal': {
         ring(x, g0, { rx0: 10, rx1: 64, ys: 0.3, col: pal.c, w: 3, layer: 0, max: 0.62 });
         obj({ k: 'ring', x, y: y + 22, rx0: 18, rx1: 44, ys: 0.42, col: pal.b, w: 2, max: 0.52, delay: 0.08 });
-        obj({ k: 'glow', x, y, r0: 14, r1: 50, col: pal.b, max: 0.4, delay: 0.05, layer: 0 });
-        for (let i = 0; i < 20; i++) {
-          P(x + rnd(-34, 34), y + rnd(0, 40), { vx: rnd(-9, 9), vy: rnd(-110, -50), drag: 0.995,
-            shape: i % 4 === 0 ? 'plus' : 'dot', w: i % 4 === 0 ? 14 : 3, h: i % 4 === 0 ? 14 : 3,
+        obj({ k: 'glow', x, y, r0: 14, r1: 58, col: pal.b, max: 0.5, delay: 0.05, layer: 0 });
+        obj({ k: 'ring', x, y: y + 6, rx0: 22, rx1: 46, ys: 0.5, col: pal.a, w: 2, max: 0.55, delay: 0.18 });
+        for (let i = 0; i < 24; i++) {
+          P(x + rnd(-36, 36), y + rnd(0, 44), { vx: rnd(-9, 9), vy: rnd(-120, -55), drag: 0.995,
+            shape: i % 3 === 0 ? 'plus' : 'dot', w: i % 3 === 0 ? 16 : 3, h: i % 3 === 0 ? 16 : 3,
             col: pick([pal.a, pal.b, pal.c, '#ffe08a']), max: rnd(0.48, 0.7), delay: i * 0.02 });
         }
         for (let i = 0; i < 8; i++) {
@@ -336,10 +339,11 @@
       case 'multi': {
         const base = o.color || pal.b;
         obj({ k: 'glow', x, y, r0: 6, r1: 32, col: base, max: 0.16, layer: 0 });
-        ring(x, y, { rx0: 8, rx1: 52, ys: 0.9, col: base, w: 3, max: 0.28 });
-        for (let i = 0; i < 14; i++) {
+        ring(x, y, { rx0: 10, rx1: 66, ys: 0.9, col: base, w: 4, max: 0.3 });
+        obj({ k: 'burst', x, y, r: 40, col: base, max: 0.2 });
+        for (let i = 0; i < 18; i++) {
           const a2 = rnd(0, TAU);
-          P(x, y, { vx: Math.cos(a2) * rnd(140, 320), vy: Math.sin(a2) * rnd(110, 270), g: 120,
+          P(x, y, { vx: Math.cos(a2) * rnd(160, 360), vy: Math.sin(a2) * rnd(130, 300), g: 120,
             shape: 'streak', w: rnd(6, 13), h: 2, col: pick([pal.a, base]), max: rnd(0.2, 0.32) });
         }
         obj({ k: 'arc', x, y, r: 32, a0: -0.8, a1: 0.8, rot: (o.angle || 0) + rnd(-0.4, 0.4), col: pal.a, w: 5, max: 0.22 });
@@ -682,21 +686,25 @@
         g.save();
         g.globalAlpha = al;
         g.translate(o.x, o.y);
-        const r = o.r * (0.55 + eas(p) * 0.45);
-        g.rotate(p * 0.9);
-        // 6각 결계 — 패널이 차례로 켜진다
+        const r = o.r * (0.6 + eas(p) * 0.4);
         for (let i = 0; i < 6; i++) {
-          if (p < i * 0.07) continue;
-          const a0 = i / 6 * TAU, a1 = (i + 1) / 6 * TAU;
-          g.globalAlpha = al * (0.5 + 0.4 * Math.abs(Math.sin(p * 6 + i)));
-          g.strokeStyle = o.col2; g.lineWidth = 5;
-          g.beginPath(); g.arc(0, 0, r, a0, a1); g.stroke();
-          g.globalAlpha = al * 0.3; g.strokeStyle = o.col; g.lineWidth = 9;
-          g.beginPath(); g.arc(0, 0, r, a0 + 0.02, a1 - 0.02); g.stroke();
+          if (p < i * 0.06) continue;
+          const a0 = i / 6 * TAU - Math.PI / 2, a1 = (i + 1) / 6 * TAU - Math.PI / 2;
+          const x0 = Math.cos(a0) * r, y0 = Math.sin(a0) * r;
+          const x1 = Math.cos(a1) * r, y1 = Math.sin(a1) * r;
+          g.globalAlpha = al * 0.26; g.strokeStyle = o.col; g.lineWidth = 10;
+          g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+          g.globalAlpha = al * (0.55 + 0.4 * Math.abs(Math.sin(p * 6 + i)));
+          g.strokeStyle = o.col2; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
         }
-        g.globalAlpha = al * 0.55;
-        g.strokeStyle = o.col; g.lineWidth = 1.5;
-        g.beginPath(); g.arc(0, 0, r * 0.72, 0, TAU); g.stroke();
+        g.globalAlpha = al * 0.9; g.fillStyle = o.col2;
+        for (let i = 0; i < 6; i++) {
+          const a2 = i / 6 * TAU - Math.PI / 2;
+          g.fillRect(Math.round(Math.cos(a2) * r) - 2, Math.round(Math.sin(a2) * r) - 2, 5, 5);
+        }
+        g.globalAlpha = al * 0.4; g.strokeStyle = o.col; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(0, 0, r * 0.7, 0, TAU); g.stroke();
         g.restore();
         break;
       }
