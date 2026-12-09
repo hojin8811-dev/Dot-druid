@@ -110,7 +110,7 @@
     f02c: { name: '재꼬리 휘두르기', type: 'fire', fx: 'multi', pow: 30, cost: 7, kind: 'phys', hits: 2, status: 'burn', chance: 35, statusTurns: 3, desc: '재깃털 꼬리를 채찍처럼 휘두른다' },
     f02d: { name: '구미호 화염', type: 'fire', fx: 'multi', pow: 30, cost: 12, kind: 'mag', hits: 3, status: 'burn', chance: 60, statusTurns: 3, desc: '아홉 꼬리가 세 갈래 불꽃을 뿜는다' },
     f03a: { name: '촛농 봉합', type: 'fire', fx: 'heal', pow: 0, cost: 5, kind: 'heal', cleanse: true, heal: 0.22, desc: '녹은 촛농으로 상처를 덮는다' },
-    f03b: { name: '촛농 튀기기', type: 'fire', fx: 'fire', pow: 24, cost: 3, kind: 'mag', status: 'burn', chance: 40, statusTurns: 3, desc: '뜨거운 촛농을 튀긴다' },
+    f03b: { name: '촛농 튀기기', type: 'fire', fx: 'fire', pow: 24, cost: 3, kind: 'mag', status: 'burn', chance: 40, statusTurns: 3, status2: 'bind', chance2: 25, statusTurns2: 2, desc: '뜨거운 촛농이 굳어 붙으며 타오른다' },
     f03c: { name: '촛농 붕대', type: 'fire', fx: 'heal', pow: 0, cost: 8, kind: 'heal', cleanse: true, heal: 0.28, buff: { stat: 'def', amt: 20, turns: 3 }, desc: '촛농이 붕대처럼 감싼다. 회복 + 방어 +20% + 정화' },
     f03d: { name: '등대 불빛', type: 'fire', fx: 'heal', pow: 0, cost: 13, kind: 'heal', shield: { amt: 25, turns: 3 }, cleanse: true, heal: 0.36, desc: '등대의 불빛을 나눠 준다. 회복 + 정화 + 보호막 25%' },
     f04a: { name: '용암 장갑', type: 'fire', fx: 'shield', pow: 0, cost: 5, kind: 'buff', shield: { amt: 22, turns: 3 }, buff: { stat: 'def', amt: 40, turns: 3 }, desc: '식은 용암을 갑옷처럼 두른다. 보호막 22% + 방어 +40%' },
