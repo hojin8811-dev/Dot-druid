@@ -294,9 +294,53 @@
     thunderOath:   { name: '우레의 고동', type: 'bolt',  pow: 88, cost: 13, kind: 'mag', desc: '신북을 한 번 크게 쳐 하늘을 울린다' },
     scaleSpark:    { name: '비늘 스파크', type: 'bolt',  pow: 60, cost: 9,  kind: 'mag', desc: '비늘을 서로 부딪쳐 불꽃을 튀긴다' },
     dragonJudgement: { name: '뇌룡의 심판', type: 'bolt', pow: 98, cost: 14, kind: 'mag', desc: '협곡을 감싼 번개가 한 줄로 내리친다' },
+
+    // ── v8: 얼음(I)·독(P) 20계열 2·3단계 진화 기술 40종 ──
+    // 얼음
+    snowPileWall:  { name: '눈더미 성벽', type: 'ice', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '눈을 차곡차곡 쌓아 성벽을 세운다, 방어 +35% (3턴)' },
+    yetiWall:      { name: '설인의 벽',   type: 'ice', pow: 0,  cost: 12, kind: 'buff', buff: 'def', desc: '설인 대왕이 눈보라로 벽을 세운다, 방어 +50% (3턴)' },
+    bellySlide:    { name: '배 미끄러지기', type: 'ice', pow: 58, cost: 8, kind: 'phys', desc: '배로 얼음을 미끄러져 그대로 들이받는다' },
+    kingPenguinDive:{ name: '펭귄왕 강림', type: 'ice', pow: 90, cost: 13, kind: 'phys', desc: '빙하 왕좌에서 곧장 내려와 밟고 선다' },
+    frostCombo:    { name: '서릿발 연격', type: 'ice', pow: 32, cost: 8,  kind: 'phys', hits: 2, desc: '서리 발톱으로 두 번 할퀸다' },
+    iceCrystalTail:{ name: '빙정 꼬리 연격', type: 'ice', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '꼬리 끝 빙정이 두 번 부딪친다' },
+    glacierPaw:    { name: '빙하 앞발',   type: 'ice', pow: 60, cost: 9,  kind: 'phys', desc: '얼음 덩이 같은 앞발을 내리친다' },
+    kingBearIceberg:{ name: '곰왕의 빙산', type: 'ice', pow: 96, cost: 14, kind: 'phys', desc: '빙산을 통째로 들어 내려찍는다' },
+    icicleLance:   { name: '고드름 창',   type: 'ice', pow: 60, cost: 9,  kind: 'mag',  desc: '고드름을 창처럼 길게 뽑아 던진다' },
+    iceWallFall:   { name: '빙벽 낙하',   type: 'ice', pow: 96, cost: 14, kind: 'mag',  desc: '세워 둔 빙벽을 그대로 떨어뜨린다' },
+    snowTunnelKick:{ name: '눈굴 잇단 차기', type: 'ice', pow: 32, cost: 8, kind: 'phys', hits: 2, desc: '눈굴에서 튀어나와 두 번 찬다' },
+    moonSnowBarrage:{ name: '월설 연격',  type: 'ice', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '달빛 서린 발로 두 번 내리찬다' },
+    icefinCare:    { name: '얼음 지느러미', type: 'ice', pow: 0, cost: 9,  kind: 'heal', heal: 0.30, desc: '투명한 지느러미로 상처를 덮어 HP 30% 회복' },
+    glacierBreath: { name: '빙하룡의 숨결', type: 'ice', pow: 0, cost: 15, kind: 'heal', heal: 0.38, desc: '강이 된 숨결로 HP 38% 회복, 상태이상 1개 해제' },
+    petalFreeze:   { name: '눈꽃 서리',   type: 'ice', pow: 34, cost: 9,  kind: 'status', status: 'bind', chance: 0.70, desc: '눈꽃잎을 뿌려 그 자리를 얼려 붙인다' },
+    snowflowerStorm:{ name: '눈꽃 대왕의 눈보라', type: 'ice', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.80, desc: '손 한 번에 눈보라가 들판을 덮는다' },
+    tuskGuard:     { name: '엄니 방벽',   type: 'ice', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '엄니를 세우고 털을 곤두세워 방어 +35% (3턴)' },
+    mammothKingWall:{ name: '매머드왕의 빙벽', type: 'ice', pow: 0, cost: 12, kind: 'buff', buff: 'def', desc: '등에 진 빙하를 세워 방어 +50% (3턴)' },
+    frostVeil:     { name: '서리 장막',   type: 'ice', pow: 36, cost: 9,  kind: 'status', status: 'bind', chance: 0.72, desc: '서리 장막을 드리워 발을 묶는다' },
+    snowQueenCrown:{ name: '설국 여왕의 왕관', type: 'ice', pow: 46, cost: 14, kind: 'status', status: 'bind', chance: 0.80, desc: '왕관에서 눈보라가 쏟아져 사흘을 묶는다' },
+    // 독
+    toxicLeap:     { name: '독 도약',     type: 'poison', pow: 58, cost: 8,  kind: 'phys', status: 'poison', chance: 0.35, desc: '독을 흘리며 높이 뛰어 내리찍는다' },
+    kingCroakCrush:{ name: '왕개굴 강타', type: 'poison', pow: 92, cost: 13, kind: 'phys', desc: '울음과 함께 몸통으로 깔아뭉갠다' },
+    venomCoil:     { name: '맹독 휘감기', type: 'poison', pow: 34, cost: 9,  kind: 'status', status: 'bind', chance: 0.70, desc: '몸을 감아 맹독을 스며들게 한다' },
+    viperKingFang: { name: '살무사왕의 독니', type: 'poison', pow: 46, cost: 13, kind: 'status', status: 'poison', chance: 0.80, desc: '왕관 무늬를 펴고 독니를 박는다' },
+    tailStinger:   { name: '꼬리 독침',   type: 'poison', pow: 60, cost: 9,  kind: 'phys', status: 'poison', chance: 0.40, desc: '꼬리 끝 독침을 깊이 꽂는다' },
+    desertStingStorm:{ name: '사막 독침 폭풍', type: 'poison', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '꼬리를 두 번 휘둘러 독침을 퍼붓는다' },
+    webSpit:       { name: '거미줄 뿜기', type: 'poison', pow: 32, cost: 9,  kind: 'status', status: 'bind', chance: 0.72, desc: '끈적한 거미줄을 뿜어 붙인다' },
+    queenWeb:      { name: '거미여왕의 그물', type: 'poison', pow: 44, cost: 13, kind: 'status', status: 'bind', chance: 0.82, desc: '여왕의 그물이 사방을 한꺼번에 막는다' },
+    moldWrap:      { name: '곰팡이 붕대', type: 'poison', pow: 0,  cost: 9,  kind: 'heal', heal: 0.30, desc: '곰팡이 약을 겹겹이 발라 HP 30% 회복' },
+    rotLordBloom:  { name: '부패 군주의 버섯', type: 'poison', pow: 0, cost: 15, kind: 'heal', heal: 0.38, desc: '갓이 피어나며 HP 38% 회복, 상태이상 1개 해제' },
+    doubleSip:     { name: '두 번 빨기',  type: 'poison', pow: 32, cost: 8,  kind: 'phys', hits: 2, desc: '앵앵거리며 두 번 빨아댄다' },
+    kingSipCombo:  { name: '모기대왕 흡혈', type: 'poison', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '조용히 다가와 두 번 빨아댄다' },
+    sweetPoison:   { name: '달콤 맹독',   type: 'poison', pow: 34, cost: 8,  kind: 'status', status: 'poison', chance: 0.75, desc: '달콤한 향으로 맹독을 먹인다' },
+    queenBloomToxin:{ name: '꽃여왕의 독무', type: 'poison', pow: 46, cost: 13, kind: 'status', status: 'poison', chance: 0.85, desc: '꽃잎이 떨어지며 독안개를 하루 남긴다' },
+    legRush:       { name: '백발 돌격',   type: 'poison', pow: 32, cost: 8,  kind: 'phys', hits: 2, desc: '백 개의 발로 두 번 차고 지나간다' },
+    kingLegBarrage:{ name: '지네왕 백발 난타', type: 'poison', pow: 46, cost: 14, kind: 'phys', hits: 2, desc: '왕의 발이 두 번에 걸쳐 몰아친다' },
+    spikeGuard:    { name: '가시 방패',   type: 'poison', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '가시를 세워 방패로 삼는다, 방어 +35% (3턴)' },
+    kingPuffWall:  { name: '복어왕의 가시벽', type: 'poison', pow: 0, cost: 12, kind: 'buff', buff: 'def', desc: '부풀어 가시벽이 된다, 방어 +50% (3턴)' },
+    mudCushion:    { name: '진흙 방석',   type: 'poison', pow: 0,  cost: 9,  kind: 'buff', buff: 'def', desc: '진흙 방석에 파묻혀 버틴다, 방어 +35% (3턴)' },
+    swampMotherMud:{ name: '늪 어미의 진흙', type: 'poison', pow: 0, cost: 12, kind: 'buff', buff: 'def', desc: '늪을 통째로 끌어와 막는다, 방어 +50% (3턴)' },
   };
 
-  // ── 계열 100종 (3단계 60계열 180종 + 1단계 40계열 40종 = 220종) ──────────
+  // ── 계열 100종 (3단계 80계열 240종 + 1단계 20계열 20종 = 260종) ──────────
   // art: 절차 도트 이름 (assets PNG 가 있는 계열은 img 사용)
   const LINES = {
     G01: {
@@ -917,167 +961,167 @@
       skills: [['judgementBolt', 'shockDischarge'], ['judgementBolt', 'scaleSpark', 'shockDischarge'], ['scaleSpark', 'dragonJudgement', 'judgementBolt']],
       guardian: true
     },
-    // ── v5: 얼음(I) · 독(P) · 빛(H) · 어둠(D) 1단계 40종 (2·3단계는 후속 작업) ──
+    // ── v5: 얼음(I) · 독(P) · 빛(H) · 어둠(D) 1단계 40종 / v8: 얼음·독 20계열 2·3단계 완성(빛·어둠은 4차) ──
     I01: {
-      no: 'I-01', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 1,
-      names: ['눈뭉치'],
+      no: 'I-01', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 3,
+      names: ['눈뭉치', '눈사람', '설인 대왕'],
       specialty: '눈뭉치 몸', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
-      dex: ['당근 코가 자랑인 눈사람. 코가 길어서 문틈에 자주 끼인다.'],
-      img: ['assets/dex/i01_1.png'],
-      skills: [['tackle', 'snowballBody']]
+      dex: ['당근 코가 자랑인 눈사람. 코가 길어서 문틈에 자주 끼인다.', '눈덩이 세 개를 차곡차곡 쌓아 올린 눈사람. 목도리를 두르자 왠지 어른스러워졌다고 한다.', '눈사람이 눈을 이기지 못하고 뒤집어쓴 설인의 왕. 왕관은 고드름이고, 발자국마다 눈보라가 남는다.'],
+      img: ['assets/dex/i01_1.png', 'assets/dex/i01_2.png', 'assets/dex/i01_3.png'],
+      skills: [['tackle', 'snowballBody'], ['snowballBody', 'snowPileWall'], ['snowPileWall', 'yetiWall', 'snowballBody']]
     },
     I02: {
-      no: 'I-02', type: 'ice', role: 'vanguard', fruit: '눈열매', stages: 1,
-      names: ['뒤뚱이'],
+      no: 'I-02', type: 'ice', role: 'vanguard', fruit: '눈열매', stages: 3,
+      names: ['뒤뚱이', '아기펭귄', '빙하 펭귄왕'],
       specialty: '뒤뚱 돌진', trait: '전투 첫 턴 선제 공격 위력 +20%',
-      dex: ['뒤뚱뒤뚱 걷는 아기펭귄. 넘어져도 일어나서 다시 뒤뚱인다.'],
-      img: ['assets/dex/i02_1.png'],
-      skills: [['tackle', 'waddleRush']]
+      dex: ['뒤뚱뒤뚱 걷는 아기펭귄. 넘어져도 일어나서 다시 뒤뚱인다.', '뒤뚱이던 걸음이 제법 당당해진 아기펭귄. 물속에 들어가면 그 뒤뚱임이 사라진다.', '빙하의 왕좌에 앉은 펭귄왕. 눈보라가 몰아쳐도 발끝이 미끄러지지 않는다.'],
+      img: ['assets/dex/i02_1.png', 'assets/dex/i02_2.png', 'assets/dex/i02_3.png'],
+      skills: [['tackle', 'waddleRush'], ['waddleRush', 'bellySlide'], ['bellySlide', 'kingPenguinDive', 'waddleRush']]
     },
     I03: {
-      no: 'I-03', type: 'ice', role: 'combo', fruit: '눈열매', stages: 1,
-      names: ['눈여우'],
+      no: 'I-03', type: 'ice', role: 'combo', fruit: '눈열매', stages: 3,
+      names: ['눈여우', '서리 여우', '빙정 설여우'],
       specialty: '눈 속 연격', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
-      dex: ['눈 속에 엎드리면 꼬리 끝만 보인다. 그 꼬리도 사실 눈처럼 하얗다.'],
-      img: ['assets/dex/i03_1.png'],
-      skills: [['tackle', 'snowAmbush']]
+      dex: ['눈 속에 엎드리면 꼬리 끝만 보인다. 그 꼬리도 사실 눈처럼 하얗다.', '눈 위를 미끄러지듯 달리는 서리 여우. 꼬리 끝에 맺힌 서리가 길을 알려 준다.', '빙정을 이고 다니는 설여우. 꼬리를 한 번 치면 눈밭에 결정이 길게 남는다.'],
+      img: ['assets/dex/i03_1.png', 'assets/dex/i03_2.png', 'assets/dex/i03_3.png'],
+      skills: [['tackle', 'snowAmbush'], ['snowAmbush', 'frostCombo'], ['frostCombo', 'iceCrystalTail', 'snowAmbush']]
     },
     I04: {
-      no: 'I-04', type: 'ice', role: 'burst', fruit: '눈열매', stages: 1,
-      names: ['꼬마 북극곰'],
+      no: 'I-04', type: 'ice', role: 'burst', fruit: '눈열매', stages: 3,
+      names: ['꼬마 북극곰', '빙하 곰', '서리 곰왕'],
       specialty: '얼음 낚시 강타', trait: '얼음 위에서 공격 위력 +15%',
-      dex: ['구멍 뚫린 얼음 위에서 물고기를 기다리는 북극곰. 아직 한 마리도 못 잡았다.'],
-      img: ['assets/dex/i04_1.png'],
-      skills: [['tackle', 'iceFishSmash']]
+      dex: ['구멍 뚫린 얼음 위에서 물고기를 기다리는 북극곰. 아직 한 마리도 못 잡았다.', '얼음 낚시를 제법 하는 빙하 곰. 아직 물고기는 못 잡았지만 가슴팍 얼음은 자랑거리다.', '서리 갑옷을 두른 곰왕. 얼음 구멍 하나만 있으면 겨울 내내 배가 부르다.'],
+      img: ['assets/dex/i04_1.png', 'assets/dex/i04_2.png', 'assets/dex/i04_3.png'],
+      skills: [['tackle', 'iceFishSmash'], ['iceFishSmash', 'glacierPaw'], ['glacierPaw', 'kingBearIceberg', 'iceFishSmash']]
     },
     I05: {
-      no: 'I-05', type: 'ice', role: 'burst', fruit: '눈열매', stages: 1,
-      names: ['고드름콩'],
+      no: 'I-05', type: 'ice', role: 'burst', fruit: '눈열매', stages: 3,
+      names: ['고드름콩', '고드름 정령', '빙벽 정령'],
       specialty: '고드름 낙하', trait: 'HP가 낮을수록 얼음 위력 상승 (최대 +25%)',
-      dex: ['처마 끝에 매달려 자는 고드름 정령. 봄이 오면 조금 슬프다.'],
-      img: ['assets/dex/i05_1.png'],
-      skills: [['tackle', 'icicleDrop']]
+      dex: ['처마 끝에 매달려 자는 고드름 정령. 봄이 오면 조금 슬프다.', '처마를 떠나 길로 내려온 고드름 정령. 머리에 인 고드름이 자라면 더 추워진다.', '빙벽을 통째로 세우는 정령. 지나가는 이는 그 벽에 이름을 하나씩 새기고 간다.'],
+      img: ['assets/dex/i05_1.png', 'assets/dex/i05_2.png', 'assets/dex/i05_3.png'],
+      skills: [['tackle', 'icicleDrop'], ['icicleDrop', 'icicleLance'], ['icicleLance', 'iceWallFall', 'icicleDrop']]
     },
     I06: {
-      no: 'I-06', type: 'ice', role: 'combo', fruit: '눈열매', stages: 1,
-      names: ['눈토끼'],
+      no: 'I-06', type: 'ice', role: 'combo', fruit: '눈열매', stages: 3,
+      names: ['눈토끼', '서리 토끼', '월설 토끼왕'],
       specialty: '눈굴 연타', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
-      dex: ['눈을 파서 집을 만드는 토끼. 집이 열두 개라 어디 사는지 본인도 헷갈린다.'],
-      img: ['assets/dex/i06_1.png'],
-      skills: [['tackle', 'snowBurrow']]
+      dex: ['눈을 파서 집을 만드는 토끼. 집이 열두 개라 어디 사는지 본인도 헷갈린다.', '눈굴 열두 개를 잇는 지름길을 아는 서리 토끼. 귀끝에 눈이 앉아도 깜빡이지 않는다.', '달빛이 눈에 어리는 밤에만 나타나는 월설 토끼왕. 발자국이 달 모양으로 남는다.'],
+      img: ['assets/dex/i06_1.png', 'assets/dex/i06_2.png', 'assets/dex/i06_3.png'],
+      skills: [['tackle', 'snowBurrow'], ['snowBurrow', 'snowTunnelKick'], ['snowTunnelKick', 'moonSnowBarrage', 'snowBurrow']]
     },
     I07: {
-      no: 'I-07', type: 'ice', role: 'healer', fruit: '눈열매', stages: 1,
-      names: ['얼음붕어'],
+      no: 'I-07', type: 'ice', role: 'healer', fruit: '눈열매', stages: 3,
+      names: ['얼음붕어', '빙어', '빙하룡어'],
       specialty: '얼음물 냉찜질', trait: '회복 기술 사용 시 상태이상 1개 해제',
-      dex: ['얼음 밑에서도 헤엄치는 붕어. 차가운 물이 제일 편하다고 한다.'],
-      img: ['assets/dex/i07_1.png'],
-      skills: [['tackle', 'coldCompress']]
+      dex: ['얼음 밑에서도 헤엄치는 붕어. 차가운 물이 제일 편하다고 한다.', '얼음 밑 물길을 따라 헤엄치는 빙어. 지느러미가 얼음처럼 투명하다.', '얼음물이 몸에서 강이 되어 흐르는 빙하룡어. 비늘 하나가 호수 하나를 식힌다.'],
+      img: ['assets/dex/i07_1.png', 'assets/dex/i07_2.png', 'assets/dex/i07_3.png'],
+      skills: [['tackle', 'coldCompress'], ['coldCompress', 'icefinCare'], ['icefinCare', 'glacierBreath', 'coldCompress']]
     },
     I08: {
-      no: 'I-08', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 1,
-      names: ['눈송이'],
+      no: 'I-08', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 3,
+      names: ['눈송이', '눈꽃 정령', '눈꽃 대왕'],
       specialty: '눈꽃 뿌리기', trait: '상태이상 지속 +1턴',
-      dex: ['눈송이를 엮어 만든 요정. 손끝이 닿은 곳엔 눈꽃이 하나씩 핀다.'],
-      img: ['assets/dex/i08_1.png'],
-      skills: [['tackle', 'snowPetalFlurry']]
+      dex: ['눈송이를 엮어 만든 요정. 손끝이 닿은 곳엔 눈꽃이 하나씩 핀다.', '눈송이를 엮어 날개를 만든 눈꽃 정령. 손끝에서 눈꽃이 피면 그 자리가 겨울이 된다.', '눈꽃 한 송이로 들판을 덮는 대왕. 그의 웃음소리에 눈보라가 따라 춤춘다.'],
+      img: ['assets/dex/i08_1.png', 'assets/dex/i08_2.png', 'assets/dex/i08_3.png'],
+      skills: [['tackle', 'snowPetalFlurry'], ['snowPetalFlurry', 'petalFreeze'], ['petalFreeze', 'snowflowerStorm', 'snowPetalFlurry']]
     },
     I09: {
-      no: 'I-09', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 1,
-      names: ['솜털 맘모스'],
+      no: 'I-09', type: 'ice', role: 'bulwark', fruit: '눈열매', stages: 3,
+      names: ['솜털 맘모스', '매머드', '빙하 매머드왕'],
       specialty: '털 속 온기', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
-      dex: ['털 속에 온기를 품은 아기 매머드. 추운 날엔 꼬리 끝이 제일 따뜻하다.'],
-      img: ['assets/dex/i09_1.png'],
-      skills: [['tackle', 'furWarmth']]
+      dex: ['털 속에 온기를 품은 아기 매머드. 추운 날엔 꼬리 끝이 제일 따뜻하다.', '털이 두 배로 두꺼워진 매머드. 걸을 때마다 발밑이 파삭 소리를 낸다.', '빙하를 등에 이고 걷는 매머드왕. 엄니 사이에 겨울의 옛 노래가 걸려 있다.'],
+      img: ['assets/dex/i09_1.png', 'assets/dex/i09_2.png', 'assets/dex/i09_3.png'],
+      skills: [['tackle', 'furWarmth'], ['furWarmth', 'tuskGuard'], ['tuskGuard', 'mammothKingWall', 'furWarmth']]
     },
     I10: {
-      no: 'I-10', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 1,
-      names: ['서리 송이'],
+      no: 'I-10', type: 'ice', role: 'disruptor', fruit: '눈열매', stages: 3,
+      names: ['서리 송이', '겨울의 어머니', '설국 여왕'],
       specialty: '눈보라 왕관', trait: '눈보라가 이어지는 동안 민첩 -20%',
-      dex: ['겨울의 어머니가 잠든 자리에 남은 서리 송이. 아직 눈보라를 부르진 못한다.'],
-      img: ['assets/dex/i10_1.png'],
-      skills: [['tackle', 'blizzardCrown']],
+      dex: ['겨울의 어머니가 잠든 자리에 남은 서리 송이. 아직 눈보라를 부르진 못한다.', '서리 송이에서 깨어난 겨울의 어머니. 아직 눈보라는 잠깐이지만, 그 잠깐이 사흘이다.', '설국의 왕좌를 지키는 여왕. 손을 들면 강이 멈추고, 내리면 겨울이 사흘 더 길어진다.'],
+      img: ['assets/dex/i10_1.png', 'assets/dex/i10_2.png', 'assets/dex/i10_3.png'],
+      skills: [['tackle', 'blizzardCrown'], ['blizzardCrown', 'frostVeil'], ['frostVeil', 'snowQueenCrown', 'blizzardCrown']],
       guardian: true
     },
     P01: {
-      no: 'P-01', type: 'poison', role: 'vanguard', fruit: '독열매', stages: 1,
-      names: ['독알'],
+      no: 'P-01', type: 'poison', role: 'vanguard', fruit: '독열매', stages: 3,
+      names: ['독알', '독개구리', '맹독 왕개굴'],
       specialty: '독 돌진', trait: '전투 첫 턴 공격 위력 +15%',
-      dex: ['만지면 따끔한 독개구리 알. 손대지 않아도 자꾸 굴러온다.'],
-      img: ['assets/dex/p01_1.png'],
-      skills: [['tackle', 'poisonRush']]
+      dex: ['만지면 따끔한 독개구리 알. 손대지 않아도 자꾸 굴러온다.', '알을 깨고 나온 독개구리. 만지면 여전히 따끔하지만 이제 웃으면서 앞발을 내민다.', '늪의 왕좌에 앉은 왕개굴. 울음소리 한 번에 늪 전체가 끓어오른다.'],
+      img: ['assets/dex/p01_1.png', 'assets/dex/p01_2.png', 'assets/dex/p01_3.png'],
+      skills: [['tackle', 'poisonRush'], ['poisonRush', 'toxicLeap'], ['toxicLeap', 'kingCroakCrush', 'poisonRush']]
     },
     P02: {
-      no: 'P-02', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
-      names: ['꼬물이'],
+      no: 'P-02', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 3,
+      names: ['꼬물이', '독사', '맹독 살무사왕'],
       specialty: '맹독 이빨', trait: '상태이상 지속 +1턴',
-      dex: ['혀끝이 갈라진 아기 독사. 갈라진 혀로 인사하는 게 버릇이다.'],
-      img: ['assets/dex/p02_1.png'],
-      skills: [['tackle', 'venomFang']]
+      dex: ['혀끝이 갈라진 아기 독사. 갈라진 혀로 인사하는 게 버릇이다.', '혀를 갈라 인사하는 독사. 목을 세우면 그 자리가 조용해진다.', '살무사의 왕. 왕관을 쓴 목덜미 무늬를 본 이는 이미 독에 젖어 있다.'],
+      img: ['assets/dex/p02_1.png', 'assets/dex/p02_2.png', 'assets/dex/p02_3.png'],
+      skills: [['tackle', 'venomFang'], ['venomFang', 'venomCoil'], ['venomCoil', 'viperKingFang', 'venomFang']]
     },
     P03: {
-      no: 'P-03', type: 'poison', role: 'burst', fruit: '독열매', stages: 1,
-      names: ['집게콩'],
+      no: 'P-03', type: 'poison', role: 'burst', fruit: '독열매', stages: 3,
+      names: ['집게콩', '독전갈', '사막 독전갈왕'],
       specialty: '집게 강타', trait: '방어를 무시하고 20% 추가 피해',
-      dex: ['집게와 꼬리를 함께 쓰는 아기 전갈. 아직 둘 다 잘 못 다룬다.'],
-      img: ['assets/dex/p03_1.png'],
-      skills: [['tackle', 'pincerBash']]
+      dex: ['집게와 꼬리를 함께 쓰는 아기 전갈. 아직 둘 다 잘 못 다룬다.', '집게와 꼬리를 함께 쓰는 독전갈. 이제 둘 다 제법 능숙하다.', '사막의 독전갈왕. 집게 하나가 모래 언덕만 하고, 꼬리 끝에는 붉은 독이 맺힌다.'],
+      img: ['assets/dex/p03_1.png', 'assets/dex/p03_2.png', 'assets/dex/p03_3.png'],
+      skills: [['tackle', 'pincerBash'], ['pincerBash', 'tailStinger'], ['tailStinger', 'desertStingStorm', 'pincerBash']]
     },
     P04: {
-      no: 'P-04', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
-      names: ['실콩'],
+      no: 'P-04', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 3,
+      names: ['실콩', '독거미', '맹독 거미여왕'],
       specialty: '거미줄 덫', trait: '상태이상 지속 +1턴',
-      dex: ['실을 뽑아 공을 만드는 거미. 덫을 놓다가 자기가 걸려 잠든다.'],
-      img: ['assets/dex/p04_1.png'],
-      skills: [['tackle', 'webTrap']]
+      dex: ['실을 뽑아 공을 만드는 거미. 덫을 놓다가 자기가 걸려 잠든다.', '거미줄 공을 두 개까지 굴리는 독거미. 덫은 아직 자기가 먼저 걸린다.', '거미여왕. 그이 그물에 걸린 이는 하늘을 한 번도 보지 못한다.'],
+      img: ['assets/dex/p04_1.png', 'assets/dex/p04_2.png', 'assets/dex/p04_3.png'],
+      skills: [['tackle', 'webTrap'], ['webTrap', 'webSpit'], ['webSpit', 'queenWeb', 'webTrap']]
     },
     P05: {
-      no: 'P-05', type: 'poison', role: 'healer', fruit: '독열매', stages: 1,
-      names: ['곰팡이콩'],
+      no: 'P-05', type: 'poison', role: 'healer', fruit: '독열매', stages: 3,
+      names: ['곰팡이콩', '곰팡이 정령', '부패 군주'],
       specialty: '약곰팡이', trait: '회복 기술 사용 시 상태이상 1개 해제',
-      dex: ['축축한 곳에 사는 곰팡이 정령. 눅눅한 날에만 기분이 좋다.'],
-      img: ['assets/dex/p05_1.png'],
-      skills: [['tackle', 'mildMold']]
+      dex: ['축축한 곳에 사는 곰팡이 정령. 눅눅한 날에만 기분이 좋다.', '눅눅한 곳에서 몸집을 불린 곰팡이 정령. 기분이 좋으면 갓이 세 개까지 핀다.', '부패의 군주. 망토에서 떨어진 가루는 상처를 덮고, 동시에 독이 된다.'],
+      img: ['assets/dex/p05_1.png', 'assets/dex/p05_2.png', 'assets/dex/p05_3.png'],
+      skills: [['tackle', 'mildMold'], ['mildMold', 'moldWrap'], ['moldWrap', 'rotLordBloom', 'mildMold']]
     },
     P06: {
-      no: 'P-06', type: 'poison', role: 'combo', fruit: '독열매', stages: 1,
-      names: ['모기콩'],
+      no: 'P-06', type: 'poison', role: 'combo', fruit: '독열매', stages: 3,
+      names: ['모기콩', '모기 정령', '흡혈 모기대왕'],
       specialty: '흡혈 연타', trait: '같은 적을 연속 공격하면 위력 +8% (최대 3회)',
-      dex: ['어디서나 귀에 앵앵거리는 모기 정령. 밤에만 부르면 대답한다.'],
-      img: ['assets/dex/p06_1.png'],
-      skills: [['tackle', 'bloodSip']]
+      dex: ['어디서나 귀에 앵앵거리는 모기 정령. 밤에만 부르면 대답한다.', '밤마다 앵앵거리며 돌아다니는 모기 정령. 이제 부르면 대답까지 한다.', '흡혈 모기대왕. 왕관을 쓴 뒤로는 앵앵거리지도 않고 조용히 다가온다.'],
+      img: ['assets/dex/p06_1.png', 'assets/dex/p06_2.png', 'assets/dex/p06_3.png'],
+      skills: [['tackle', 'bloodSip'], ['bloodSip', 'doubleSip'], ['doubleSip', 'kingSipCombo', 'bloodSip']]
     },
     P07: {
-      no: 'P-07', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 1,
-      names: ['독꽃봉오리'],
+      no: 'P-07', type: 'poison', role: 'disruptor', fruit: '독열매', stages: 3,
+      names: ['독꽃봉오리', '독꽃 요정', '맹독 꽃여왕'],
       specialty: '독꽃가루', trait: '상태이상 지속 +1턴',
-      dex: ['예쁜 꽃에 맹독을 품은 봉오리. 향을 맡으면 하루가 아른아른하다.'],
-      img: ['assets/dex/p07_1.png'],
-      skills: [['tackle', 'toxicPollen']]
+      dex: ['예쁜 꽃에 맹독을 품은 봉오리. 향을 맡으면 하루가 아른아른하다.', '봉오리를 활짝 연 독꽃 요정. 예뻐진 만큼 향도 위험해졌다.', '꽃여왕. 꽃잎 하나가 떨어지면 그 자리에 독안개가 하루 남는다.'],
+      img: ['assets/dex/p07_1.png', 'assets/dex/p07_2.png', 'assets/dex/p07_3.png'],
+      skills: [['tackle', 'toxicPollen'], ['toxicPollen', 'sweetPoison'], ['sweetPoison', 'queenBloomToxin', 'toxicPollen']]
     },
     P08: {
-      no: 'P-08', type: 'poison', role: 'combo', fruit: '독열매', stages: 1,
-      names: ['꼬리콩'],
+      no: 'P-08', type: 'poison', role: 'combo', fruit: '독열매', stages: 3,
+      names: ['꼬리콩', '독지네', '백족 지네왕'],
       specialty: '백발 연격', trait: '같은 기술을 연속 사용하면 위력 +10% (최대 3회)',
-      dex: ['발이 백 개인 아기 지네. 신발은 아직 두 짝뿐이다.'],
-      img: ['assets/dex/p08_1.png'],
-      skills: [['tackle', 'hundredLegs']]
+      dex: ['발이 백 개인 아기 지네. 신발은 아직 두 짝뿐이다.', '발이 더 늘어난 독지네. 신발은 여전히 두 짝뿐이고, 그래서 맨발이 제일 빠르다.', '백족의 왕. 지나간 자리에는 발자국 대신 독이 줄지어 남는다.'],
+      img: ['assets/dex/p08_1.png', 'assets/dex/p08_2.png', 'assets/dex/p08_3.png'],
+      skills: [['tackle', 'hundredLegs'], ['hundredLegs', 'legRush'], ['legRush', 'kingLegBarrage', 'hundredLegs']]
     },
     P09: {
-      no: 'P-09', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 1,
-      names: ['복어콩'],
+      no: 'P-09', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 3,
+      names: ['복어콩', '독복어', '맹독 복어왕'],
       specialty: '가시 부풀리기', trait: '방어 기술을 쓴 턴 받는 피해 -20%',
-      dex: ['부풀면 가시가 돋는 복어. 화가 나면 먼저 자기가 둥글어진다.'],
-      img: ['assets/dex/p09_1.png'],
-      skills: [['tackle', 'spikePuff']]
+      dex: ['부풀면 가시가 돋는 복어. 화가 나면 먼저 자기가 둥글어진다.', '부풀면 가시가 더 길어진 독복어. 화가 나면 먼저 자기가 둥글어진다.', '복어왕. 한 번 부풀면 늪 하나가 통째로 가시에 덮인다.'],
+      img: ['assets/dex/p09_1.png', 'assets/dex/p09_2.png', 'assets/dex/p09_3.png'],
+      skills: [['tackle', 'spikePuff'], ['spikePuff', 'spikeGuard'], ['spikeGuard', 'kingPuffWall', 'spikePuff']]
     },
     P10: {
-      no: 'P-10', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 1,
-      names: ['늪방울'],
+      no: 'P-10', type: 'poison', role: 'bulwark', fruit: '독열매', stages: 3,
+      names: ['늪방울', '늪 슬라임', '늪의 어미'],
       specialty: '늪의 진흙', trait: '방어 기술을 쓴 턴 받는 피해 -25%',
-      dex: ['늪의 고대 어미가 잠든 자리에 맺힌 방울. 아직 말을 걸면 웅얼거린다.'],
-      img: ['assets/dex/p10_1.png'],
-      skills: [['tackle', 'swampMud']],
+      dex: ['늪의 고대 어미가 잠든 자리에 맺힌 방울. 아직 말을 걸면 웅얼거린다.', '늪방울이 뭉쳐 만든 슬라임. 말을 걸면 이제 웅얼거림 대신 대답이 돌아온다.', '늪의 어미가 깨어났다. 진흙 한 줌이면 발이 붙고, 한숨이면 늪이 불어난다.'],
+      img: ['assets/dex/p10_1.png', 'assets/dex/p10_2.png', 'assets/dex/p10_3.png'],
+      skills: [['tackle', 'swampMud'], ['swampMud', 'mudCushion'], ['mudCushion', 'swampMotherMud', 'swampMud']],
       guardian: true
     },
     H01: {
