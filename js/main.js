@@ -8,31 +8,87 @@
     state: null, selected: null, cine: false, saveT: 0, started: false,
 
     // ── 사운드(작은 칩튠 효과음) ─────────────────────────────
-    audio: null,
-    beep(freq, dur, type, vol) {
+    audio: null, _noise: null,
+    ac() {
+      if (!this.audio) this.audio = new (window.AudioContext || window.webkitAudioContext)();
+      const ac = this.audio;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      return ac;
+    },
+    // 단음 — to를 주면 주파수가 미끄러진다
+    beep(freq, dur, type, vol, to) {
       try {
-        if (!this.audio) this.audio = new (window.AudioContext || window.webkitAudioContext)();
-        const ac = this.audio;
-        if (ac.state === 'suspended') ac.resume();
+        const ac = this.ac();
         const o = ac.createOscillator(), g = ac.createGain();
+        const d = dur || 0.08, v = vol === undefined ? 0.045 : vol;
         o.type = type || 'square';
-        o.frequency.value = freq;
-        g.gain.value = vol === undefined ? 0.045 : vol;
-        o.connect(g); g.connect(ac.destination);
         const t = ac.currentTime;
-        g.gain.setValueAtTime(g.gain.value, t);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + (dur || 0.08));
-        o.start(t); o.stop(t + (dur || 0.08) + 0.01);
+        o.frequency.setValueAtTime(freq, t);
+        if (to !== undefined) o.frequency.exponentialRampToValueAtTime(Math.max(24, to), t + d);
+        g.gain.setValueAtTime(v, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + d);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + d + 0.02);
+      } catch (e) { /* 사운드 없이 진행 */ }
+    },
+    // 잡음(밴드패스) — 타격·바람·폭발의 질감
+    noise(dur, vol, freq, q) {
+      try {
+        const ac = this.ac();
+        if (!this._noise) {
+          const len = Math.floor(ac.sampleRate * 0.5);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          this._noise = buf;
+        }
+        const src = ac.createBufferSource(); src.buffer = this._noise;
+        const f = ac.createBiquadFilter();
+        f.type = 'bandpass'; f.frequency.value = freq || 1200; f.Q.value = q || 1.1;
+        const g = ac.createGain();
+        const t = ac.currentTime, d = dur || 0.08, v = vol === undefined ? 0.05 : vol;
+        g.gain.setValueAtTime(v, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + d);
+        src.connect(f); f.connect(g); g.connect(ac.destination);
+        src.start(t); src.stop(t + d + 0.02);
       } catch (e) { /* 사운드 없이 진행 */ }
     },
     sfx(kind) {
-      if (kind === 'tap') this.beep(660, 0.05, 'square', 0.03);
-      else if (kind === 'hit') { this.beep(160, 0.09, 'square', 0.05); setTimeout(() => this.beep(110, 0.1, 'square', 0.04), 60); }
-      else if (kind === 'ok') { this.beep(520, 0.07, 'square', 0.04); setTimeout(() => this.beep(780, 0.09, 'square', 0.035), 70); }
-      else if (kind === 'heart') { this.beep(880, 0.07, 'sine', 0.05); setTimeout(() => this.beep(1180, 0.1, 'sine', 0.04), 80); }
-      else if (kind === 'evo') { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.beep(f, 0.13, 'square', 0.045), i * 110)); }
-      else if (kind === 'purify') { [392, 523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.beep(f, 0.35, 'triangle', 0.05), i * 190)); }
-      else if (kind === 'fail') { this.beep(180, 0.18, 'sawtooth', 0.04); }
+      const later = (ms, fn) => setTimeout(fn, ms);
+      try {
+        switch (kind) {
+          case 'tap': this.beep(660, 0.05, 'square', 0.028); break;
+          case 'ok': this.beep(520, 0.07, 'square', 0.035); later(70, () => this.beep(780, 0.09, 'square', 0.032)); break;
+          case 'cast': this.beep(520, 0.06, 'triangle', 0.028, 700); this.noise(0.07, 0.018, 900, 0.9); break;
+          case 'hit': this.noise(0.05, 0.045, 900, 0.9); this.beep(180, 0.07, 'square', 0.04, 90); break;
+          case 'crit': this.noise(0.09, 0.055, 1600, 0.8); this.beep(270, 0.12, 'square', 0.045, 90); later(40, () => this.beep(1046, 0.09, 'triangle', 0.03)); break;
+          case 'weak': this.beep(900, 0.07, 'square', 0.032, 640); this.noise(0.06, 0.03, 1500, 1); break;
+          case 'miss': this.noise(0.13, 0.025, 520, 0.7); this.beep(300, 0.12, 'sine', 0.02, 170); break;
+          case 'reflect': this.beep(1240, 0.05, 'square', 0.03); later(50, () => this.beep(900, 0.06, 'square', 0.024)); break;
+          case 'fire': this.noise(0.16, 0.045, 720, 0.8); this.beep(320, 0.18, 'sawtooth', 0.03, 80); break;
+          case 'water': this.beep(700, 0.1, 'sine', 0.038, 300); later(60, () => this.beep(1100, 0.08, 'sine', 0.024, 520)); break;
+          case 'thunder': this.noise(0.22, 0.055, 2200, 0.6); this.beep(90, 0.2, 'square', 0.038, 50); break;
+          case 'ice': this.beep(1400, 0.06, 'triangle', 0.033, 900); later(45, () => this.beep(1900, 0.09, 'triangle', 0.026, 1200)); break;
+          case 'leaf': this.noise(0.12, 0.034, 2600, 0.9); this.beep(600, 0.05, 'triangle', 0.02, 900); break;
+          case 'earth': this.noise(0.2, 0.055, 180, 0.7); this.beep(70, 0.2, 'square', 0.042, 45); break;
+          case 'wind': this.noise(0.18, 0.036, 1000, 0.6); later(70, () => this.noise(0.12, 0.026, 1800, 0.8)); break;
+          case 'poison': this.beep(240, 0.16, 'sine', 0.032, 170); later(80, () => this.beep(360, 0.12, 'sine', 0.02, 260)); break;
+          case 'light': [660, 880, 1320].forEach((f, i) => later(i * 55, () => this.beep(f, 0.1, 'triangle', 0.03))); break;
+          case 'dark': this.beep(150, 0.2, 'sawtooth', 0.038, 60); this.noise(0.12, 0.028, 400, 0.8); break;
+          case 'heal': [523, 659, 784].forEach((f, i) => later(i * 70, () => this.beep(f, 0.14, 'sine', 0.035))); break;
+          case 'shield': this.beep(880, 0.06, 'square', 0.028); later(40, () => this.beep(1180, 0.1, 'triangle', 0.024)); break;
+          case 'bond': this.beep(740, 0.08, 'sine', 0.034); later(70, () => this.beep(990, 0.1, 'sine', 0.03)); break;
+          case 'bondOk': [660, 880, 1100, 1320].forEach((f, i) => later(i * 80, () => this.beep(f, 0.14, 'sine', 0.038))); break;
+          case 'seed': [784, 988, 1318].forEach((f, i) => later(i * 70, () => this.beep(f, 0.16, 'triangle', 0.032))); break;
+          case 'swap': this.noise(0.1, 0.028, 1500, 1); this.beep(520, 0.08, 'triangle', 0.026, 700); break;
+          case 'win': [523, 659, 784, 1046].forEach((f, i) => later(i * 90, () => this.beep(f, 0.15, 'square', 0.036))); break;
+          case 'heart': this.beep(880, 0.07, 'sine', 0.045); later(80, () => this.beep(1180, 0.1, 'sine', 0.036)); break;
+          case 'evo': [523, 659, 784, 1046].forEach((f, i) => later(i * 110, () => this.beep(f, 0.13, 'square', 0.042))); break;
+          case 'purify': [392, 523, 659, 784, 1046].forEach((f, i) => later(i * 190, () => this.beep(f, 0.35, 'triangle', 0.046))); break;
+          case 'fail': this.beep(180, 0.18, 'sawtooth', 0.036); break;
+          default: break;
+        }
+      } catch (e) { /* 사운드 없이 진행 */ }
     },
 
     // ── 저장/불러오기 ────────────────────────────────────────

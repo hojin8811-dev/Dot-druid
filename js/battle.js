@@ -11,9 +11,10 @@
     druid: { hp: 32, maxhp: 32, mp: 100, maxmp: 100 },
     heart: 0, turn: 1, warmed: false,
     log: [], scene: null,
-    fx: [], floaters: [], shake: 0, flash: 0, mode: 'bad',
+    mode: 'bad',
     onEnd: null, onCapture: null, onEvolve: null,
-    anim: 0, lungeP: 0, lungeE: 0, hurtP: 0, hurtE: 0,
+    anim: 0, hurtP: 0, hurtE: 0, kbP: 0, kbE: 0,
+    dashP: null, dashE: null, _last: 0,
     submenu: null, enemyActed: false
   };
 
@@ -107,7 +108,9 @@
     B.mode = opts.mode || 'bad';
     B.heart = 0; B.warmed = false;
     B.log = [];
-    B.fx = []; B.floaters = []; B.shake = 0; B.flash = 0;
+    FX.reset();
+    B.hurtP = 0; B.hurtE = 0; B.kbP = 0; B.kbE = 0;
+    B.dashP = null; B.dashE = null; B._last = 0;
     B.enemyActed = false;
     const e = opts.enemy;
     const sp = DATA.species(e.line, e.stage);
@@ -275,7 +278,9 @@
     const red = Math.max(0.4, 1 - d / 260);
     dmg *= red;
     if (stOf(def, 'curse') > 0) dmg *= 1.15;
-    return { miss: false, dmg: Math.max(1, Math.round(dmg)), crit, mult };
+    const exec = !!(sk.execute && def.hp / def.maxhp < 0.3);
+    const desp = !!(sk.desperation && att.hp / att.maxhp < 0.35);
+    return { miss: false, dmg: Math.max(1, Math.round(dmg)), crit, mult, exec, desp };
   }
 
   function absorb(u, dmg) {
@@ -335,34 +340,47 @@
     const bits = [];
     const selfPos = side === 'p' ? playerPos() : enemyPos();
     const foePos = side === 'p' ? enemyPos() : playerPos();
+    const selfPt = bodyPt(selfPos), foePt = bodyPt(foePos);
+    const fxName = sk.fx || FX.forType(sk.type);
+    const pal = FX.PAL[fxName] || FX.PAL.multi;
+    const defSide = side === 'p' ? 'e' : 'p';
+    const dirSign = foePt.x >= selfPt.x ? 1 : -1;
 
-    // ── 자기 강화/회복/정화 ──
+    // ── 자기 대상: 회복 · 보호막 · 반사 · 강화 · 정화 ──
+    let auraed = false;
     if (sk.heal) {
       const h = healUnit(att, sk.heal);
       if (h > 0) {
-        floater(selfPos.x, selfPos.y - 60, '+' + h, '#8cf07a');
+        FX.skill('heal', selfPt.x, selfPt.y, { ground: selfPt.ground, from: selfPt });
+        FX.text(selfPt.x + selfPt.h * 0.38, selfPt.y - selfPt.h * 0.04, '+' + h, 'heal');
+        sfx('heal');
         bits.push('HP ' + h + ' 회복');
+        auraed = true;
       }
-    }
-    if (sk.cleanse) {
-      const n = cleanseUnit(att);
-      bits.push(n ? '상태이상 ' + n + '개 정화' : '정화!');
-      floater(selfPos.x, selfPos.y - 78, '정화!', '#d8ffc8');
-    }
-    if (sk.buff) {
-      addBuff(att, sk.buff.stat, sk.buff.amt);
-      floater(selfPos.x, selfPos.y - 78, (sk.buff.stat === 'def' ? '방어' : '공격') + ' UP', '#8fd8ee');
-      bits.push((sk.buff.stat === 'def' ? '방어' : '공격') + ' +' + sk.buff.amt + '%');
     }
     if (sk.shield) {
       const s = addShield(att, sk.shield.amt);
-      floater(selfPos.x, selfPos.y - 96, '보호막 ' + s, '#9fe0ff');
+      if (!auraed) { FX.skill('shield', selfPt.x, selfPt.y, { ground: selfPt.ground, from: selfPt, spikes: !!sk.reflect }); auraed = true; sfx('shield'); }
+      FX.text(selfPt.x, selfPt.y - selfPt.h * 0.78, '보호막 ' + s, 'block', { delay: 0.05 });
       bits.push('보호막 ' + s);
     }
     if (sk.reflect) {
       addReflect(att, sk.reflect.ratio);
-      floater(selfPos.x, selfPos.y - 96, '가시 ' + sk.reflect.ratio + '%', '#ffc48a');
+      if (!auraed) { FX.skill('shield', selfPt.x, selfPt.y, { ground: selfPt.ground, spikes: true }); auraed = true; sfx('shield'); }
+      FX.text(selfPt.x, selfPt.y - selfPt.h * 0.6, '가시 ' + sk.reflect.ratio + '%', 'counter', { delay: 0.12 });
       bits.push('반사 ' + sk.reflect.ratio + '%');
+    }
+    if (sk.buff) {
+      addBuff(att, sk.buff.stat, sk.buff.amt);
+      if (!auraed) { FX.skill('shield', selfPt.x, selfPt.y, { ground: selfPt.ground, from: selfPt }); auraed = true; sfx('shield'); }
+      FX.text(selfPt.x, selfPt.y - selfPt.h * 0.6, (sk.buff.stat === 'def' ? '방어' : '공격') + ' UP', 'buff', { delay: 0.1 });
+      bits.push((sk.buff.stat === 'def' ? '방어' : '공격') + ' +' + sk.buff.amt + '%');
+    }
+    if (sk.cleanse) {
+      const n = cleanseUnit(att);
+      FX.ring(selfPt.x, selfPt.ground, { rx0: 10, rx1: 48, ys: 0.3, col: '#d8ffc8', w: 2, max: 0.5, layer: 0 });
+      FX.text(selfPt.x, selfPt.y - selfPt.h * 0.44, '정화!', 'info', { delay: 0.04 });
+      bits.push(n ? '상태이상 ' + n + '개 정화' : '정화!');
     }
 
     // ── 피해 ──
@@ -371,31 +389,69 @@
       const hits = sk.hits || 1;
       const each = [], crits = [];
       let total = 0, missed = 0, blocked = 0;
+      const mult = DATA.typeMult(sk.type, def.type);
       for (let i = 0; i < hits; i++) {
         const h = computeHit(att, def, dmgSkill);
-        if (h.miss) { missed++; each.push('빗나감'); await wait(120); continue; }
+        if (h.miss) {
+          missed++; each.push('빗나감');
+          FX.text(foePt.x + rnd(-14, 14), foePt.y - foePt.h * 0.42, '빗나감', 'miss');
+          sfx('miss');
+          refreshHud();
+          await wait(170);
+          continue;
+        }
         const absorbed = absorb(def, h.dmg);
         blocked += absorbed;
         def.hp -= Math.max(0, h.dmg - absorbed);
         total += h.dmg;
         each.push(h.dmg);
         if (h.crit) crits.push(i + 1);
-        const px = foePos.x + rnd(-16, 16), py = foePos.y - 30 - i * 8;
-        floater(px, py, String(h.dmg), h.crit ? '#ffe066' : '#ffffff');
-        burst(foePos.x, foePos.y - 40, sk.type);
-        if (absorbed > 0) floater(foePos.x + 26, foePos.y - 58, '막음 ' + absorbed, '#9fe0ff');
-        if (side === 'p') { B.hurtE = 1; B.shake = 4 + i; } else { B.hurtP = 1; B.shake = 5 + i; B.lungeE = 1; }
+
+        // 1) 속성 이펙트 + 명중 스파크 + 개성 연출
+        const heavy = (dmgSkill.pow >= 60) || h.crit || !!h.exec;
+        // 연타는 타격 지점을 옮겨가며 때린다
+        const hox = hits > 1 ? (i % 2 ? 1 : -1) * 16 : 0;
+        const hoy = hits > 1 ? (i - (hits - 1) / 2) * 11 : 0;
+        FX.skill(fxName, foePt.x + hox + rnd(-4, 4), foePt.y + hoy, {
+          from: selfPt, ground: foePt.ground, big: heavy, crit: h.crit,
+          color: pal.b, angle: (i / hits) * Math.PI + rnd(-0.4, 0.4)
+        });
+        FX.spark(foePt.x + hox + rnd(-10, 10), foePt.y + hoy + rnd(-8, 8),
+          { crit: h.crit || blocked > 0 && false, color: h.crit ? '#ffe066' : '#ffffff', big: heavy });
+        if (h.crit) { FX.flash('#ffffff', 0.12, 13); FX.hitstop(0.05); }
+        if (h.exec) { FX.execute(foePt.x, foePt.y); FX.hitstop(0.07); }
+        if (sk.pierce) FX.lance(foePt.x, foePt.y, selfPt);
+        if (absorbed > 0) FX.shieldBreak(foePt.x, foePt.y);
+
+        // 2) 피격 반응 — 흰 깜빡임 + 넉백 + 화면 흔들림
+        hurtUnit(defSide, dirSign, heavy ? 1.15 : 0.9);
+        let sh = 3.2;
+        if (dmgSkill.pow >= 60) sh = 6.5;
+        if (mult > 1) sh += 2.6;
+        if (h.crit) sh += 4.5;
+        if (h.exec) sh += 5;
+        if (absorbed > 0) sh = Math.min(sh, 2.6);
+        FX.shake(sh);
+
+        // 3) 플로팅 데미지 · 막음
+        FX.num(foePt.x + rnd(-14, 14), foePt.y - foePt.h * 0.36 - 4 - i * 12, h.dmg, { crit: h.crit, mult, dx: rnd(-6, 6) });
+        if (absorbed > 0) FX.text(foePt.x + 26, foePt.y - foePt.h * 0.34, '막음 ' + absorbed, 'block', { delay: 0.05 });
+        sfx(fxName);
+        sfx(h.crit ? 'crit' : mult > 1 ? 'weak' : 'hit');
         refreshHud();
-        await wait(hits > 1 ? 210 : 260);
+        await wait(hits > 1 ? 250 : 300);
       }
 
       // 반사 — 맞은 쪽이 가시를 세워 두었으면 때린 쪽이 되돌려 받는다
       if (def.reflect && def.reflect.turns > 0 && total > 0) {
         const back = Math.max(1, Math.round(total * def.reflect.ratio / 100));
         att.hp -= back;
-        floater(selfPos.x, selfPos.y - 40, '-' + back, '#ffb0a0');
+        FX.reflectStrike(selfPt.x, selfPt.y);
+        FX.text(selfPt.x, selfPt.y - 8, '-' + back + ' 반사', 'counter', { delay: 0.08 });
+        hurtUnit(side === 'p' ? 'p' : 'e', -dirSign, 0.7);
+        FX.shake(3.4);
+        sfx('reflect');
         bits.push('가시 반사 ' + back);
-        if (side === 'e') B.hurtE = 1;
       }
       // 흡혈
       if (sk.drain && total > 0) {
@@ -404,7 +460,8 @@
         att.hp = Math.min(att.maxhp, att.hp + gain);
         const real = Math.round(att.hp - before);
         if (real > 0) {
-          floater(selfPos.x, selfPos.y - 60, '+' + real, '#b0ffa0');
+          FX.drain(foePt, selfPt);
+          FX.text(selfPt.x + selfPt.h * 0.38, selfPt.y + selfPt.h * 0.12, '+' + real, 'heal', { delay: 0.18 });
           bits.push('흡혈 ' + real);
         } else bits.push('흡혈(가득)');
       }
@@ -412,7 +469,8 @@
       if (sk.recoil && total > 0) {
         const rc = Math.max(1, Math.round(total * sk.recoil));
         att.hp -= rc;
-        floater(selfPos.x, selfPos.y - 30, '-' + rc, '#ffb0a0');
+        FX.text(selfPt.x, selfPt.y - selfPt.h * 0.1, '-' + rc + ' 반동', 'counter', { delay: 0.1 });
+        FX.shake(2.6);
         bits.push('반동 ' + rc);
       }
 
@@ -420,7 +478,6 @@
       else if (hits > 1) bits.unshift(`${hits}연타! ${each.join('+')} = ${total} 피해`);
       else bits.unshift(`${dName}에게 ${total}의 피해` + (crits.length ? ' (급소!)' : ''));
       if (blocked > 0) bits.push('보호막이 ' + blocked + ' 막음');
-      const mult = DATA.typeMult(sk.type, def.type);
       if (mult > 1) bits.push('상성 ×2');
       else if (mult < 1) bits.push('상성 ×½');
     }
@@ -428,13 +485,18 @@
     // ── 상태이상 부여 ──
     const stList = [];
     if (sk.status && applyStatus(def, sk.status, sk.statusTurns || 3, sk.chance === undefined ? 100 : sk.chance)) {
-      stList.push(DATA.STATUS[sk.status].name);
-      floater(foePos.x, foePos.y - 70, DATA.STATUS[sk.status].name + '!', DATA.STATUS[sk.status].color);
+      const st = DATA.STATUS[sk.status];
+      stList.push(st.name);
+      FX.text(foePt.x, foePt.y - foePt.h * 0.3, st.name + '!', 'status', { delay: 0.16, max: 0.95 });
+      statusPuff(foePt, sk.status);
     }
     if (sk.status2 && applyStatus(def, sk.status2, sk.statusTurns2 || 2, sk.chance2 === undefined ? 100 : sk.chance2)) {
-      stList.push(DATA.STATUS[sk.status2].name);
+      const st = DATA.STATUS[sk.status2];
+      stList.push(st.name);
+      FX.text(foePt.x, foePt.y - foePt.h * 0.3 + 18, st.name + '!', 'status', { delay: 0.24, max: 0.95 });
     }
     if (stList.length) bits.push(stList.join('·') + '!');
+    if (!bits.length) bits.push('…');
 
     return bits.join(' · ');
   }
@@ -462,12 +524,13 @@
       if (cur !== a || a.hp <= 0) { endTurn(); return; }
     }
     pushLog(`${nameOf(a)}의 ${sk.name}!`);
-    B.lungeP = 1;
-    await wait(sk.priority ? 120 : 180);
+    startDash('p', (sk.hits || 1) > 1 ? 0.42 : 0.4);
+    sfx(sk.heal || sk.shield || sk.buff ? 'cast' : 'cast');
+    await wait(sk.priority ? 120 : 150);
     const line = await resolveSkill('p', sk);
     pushLog(line);
     refreshHud();
-    await wait(320);
+    await wait(200);
     if (B.enemy.hp <= 0) { await winBattle(); return; }
     if (a.hp <= 0) { await faintActive(); if (B.over) return; }
     if (!B.enemyActed) await enemyTurn();
@@ -482,26 +545,32 @@
     const a = activeCreature();
     ensure(a);
     pushLog(`드루이드의 ${spell.name}!`);
-    B.flash = 0.4;
-    await wait(240);
+    sfx('cast');
+    const pp = bodyPt(playerPos()), ep = bodyPt(enemyPos());
+    await wait(200);
     if (spell.kind === 'heal') {
       const heal = healUnit(a, spell.heal);
-      floater(playerPos().x, playerPos().y - 70, '+' + heal, '#8cf07a');
+      FX.skill('water', pp.x, pp.y, { ground: pp.ground, from: { x: pp.x, y: pp.y - 90 }, big: true });
+      FX.text(pp.x + pp.h * 0.38, pp.y - pp.h * 0.04, '+' + heal, 'heal', { delay: 0.1 });
+      sfx('heal');
       pushLog(`따뜻한 비가 내려 HP ${heal} 회복.`);
-      burst(playerPos().x, playerPos().y - 40, 'water');
     } else if (spell.kind === 'bind') {
       if (Math.random() < spell.chance) {
         applyStatus(B.enemy, 'bind', 2);
-        floater(enemyPos().x, enemyPos().y - 50, '속박!', '#a8dc7a');
+        FX.skill('leaf', ep.x, ep.y, { ground: ep.ground, from: { x: ep.x - 50, y: ep.y + 20 }, big: true });
+        FX.text(ep.x, ep.y - ep.h * 0.25, '속박!', 'status', { delay: 0.08 });
+        sfx('leaf');
         pushLog('덩굴이 적을 휘감았다!');
-      } else pushLog('덩굴이 미끄러졌다…');
+      } else { FX.text(ep.x, ep.y, '벗어남', 'miss'); pushLog('덩굴이 미끄러졌다…'); }
     } else if (spell.kind === 'buff') {
       addBuff(a, 'def', 30);
-      floater(playerPos().x, playerPos().y - 70, '방어 UP', '#8fd8ee');
+      FX.skill('shield', pp.x, pp.y, { ground: pp.ground, from: pp });
+      FX.text(pp.x, pp.y - pp.h * 0.6, '방어 UP', 'buff', { delay: 0.06 });
+      sfx('shield');
       pushLog('잎사귀가 몸을 감쌌다. (방어 +30%)');
     }
     refreshHud();
-    await wait(360);
+    await wait(280);
     if (!B.enemyActed) await enemyTurn();
     if (B.over) return;
     endTurn();
@@ -517,8 +586,11 @@
       if (B.heart < 60) { pushLog('아직 마음이 열리지 않았다. (하트 60 이상)'); B.busy = false; endTurn(); return; }
       B.bag.seed--;
       pushLog('영혼 씨앗을 내밀었다…');
-      B.flash = 0.6;
-      await wait(700);
+      const ep = bodyPt(enemyPos());
+      FX.charm(ep.x, ep.y - 10, 'seed');
+      FX.flash('#fff4c0', 0.18, 5);
+      sfx('seed');
+      await wait(620);
       const rates = B.heart >= 100 ? 1 : B.heart >= 80 ? 0.9 : 0.7;
       if (Math.random() < rates) {
         await captureSuccess();
@@ -547,9 +619,12 @@
     gain = Math.round(gain * lowMul);
     B.heart = Math.min(100, B.heart + gain);
     pushLog(`${line} (하트 +${gain})`);
-    floater(enemyPos().x, enemyPos().y - 60, '+' + gain, '#ff9ab0');
+    const ep = bodyPt(enemyPos());
+    FX.charm(ep.x, ep.y - 6, kind === 'pipe' ? 'note' : kind === 'fruit' ? 'sprout' : 'heart');
+    FX.text(ep.x, ep.y - ep.h * 0.26, '+' + gain, 'heart', { delay: 0.08 });
+    sfx('bond');
     refreshHud();
-    await wait(420);
+    await wait(360);
     if (!B.enemyActed) await enemyTurn();
     if (B.over) return;
     endTurn();
@@ -563,9 +638,11 @@
     const c = activeCreature();
     ensure(c);
     pushLog(`${DATA.species(prev.line, prev.stage).name}아, 돌아와! ${DATA.species(c.line, c.stage).name}, 나가!`);
-    B.lungeP = 0.6;
+    const pp = bodyPt(playerPos());
+    FX.skill('leaf', pp.x, pp.y, { ground: pp.ground, big: false, from: { x: pp.x - 40, y: pp.y } });
+    sfx('swap');
     refreshHud();
-    await wait(420);
+    await wait(340);
     if (!B.enemyActed) await enemyTurn();
     if (B.over) return;
     endTurn();
@@ -600,14 +677,19 @@
     const sk = chooseEnemySkill();
     const a = activeCreature();
     pushLog(`${e.name}의 ${sk.name}!`);
-    B.lungeE = 1;
-    await wait(200);
+    startDash('e', 0.38);
+    sfx('cast');
+    await wait(160);
     // 가끔 드루이드를 노린다
     if (sk.kind !== 'heal' && Math.random() < 0.1) {
       const dmg = Math.max(2, Math.round(B.druid.maxhp * rnd(0.1, 0.18)));
       B.druid.hp -= dmg;
-      floater(sceneSize().w * 0.8, sceneSize().h * 0.72, String(dmg), '#ff9a9a');
-      B.shake = 4;
+      const s = sceneSize();
+      FX.skill(sk.fx || FX.forType(sk.type), s.w * 0.83, s.h * 0.66, { ground: s.h * 0.9, from: bodyPt(enemyPos()) });
+      FX.text(s.w * 0.83, s.h * 0.6, String(dmg), 'dmg');
+      FX.flash('#ff6a5a', 0.09, 10);
+      FX.shake(4.4);
+      sfx('hit');
       pushLog(`드루이드가 ${dmg}의 피해를 입었다!`);
       if (B.druid.hp <= 0) { await loseBattle('드루이드가 쓰러질 뻔했다…'); return; }
     } else {
@@ -615,24 +697,26 @@
       pushLog(line);
     }
     refreshHud();
-    await wait(420);
+    await wait(280);
     if (a.hp <= 0) await faintActive();
   }
 
   function tickStatus(u, side) {
     if (!u.status) return;
-    const pos = side === 'p' ? playerPos() : enemyPos();
+    const pt = bodyPt(side === 'p' ? playerPos() : enemyPos());
     if (stOf(u, 'burn') > 0) {
       const d = Math.max(1, Math.round(u.maxhp / 16));
       u.hp -= d;
-      floater(pos.x, pos.y - 56, '-' + d, '#ffb257');
-      burst(pos.x, pos.y - 40, 'fire');
+      FX.skill('fire', pt.x, pt.y, { ground: pt.ground, from: pt, small: true });
+      FX.text(pt.x, pt.y - 4, '-' + d, 'counter', { delay: 0.06 });
+      sfx('fire');
     }
     if (stOf(u, 'poison') > 0) {
       const d = Math.max(1, Math.round(u.maxhp / 10));
       u.hp -= d;
-      floater(pos.x + 16, pos.y - 74, '-' + d, '#dca8e8');
-      burst(pos.x, pos.y - 40, 'poison');
+      FX.skill('poison', pt.x, pt.y, { ground: pt.ground, from: pt });
+      FX.text(pt.x + 18, pt.y - 22, '-' + d, 'status', { delay: 0.08, max: 0.9 });
+      sfx('poison');
     }
     for (const k in u.status) if (u.status[k] > 0) u.status[k]--;
     if (u.buffs) for (const k in u.buffs) { u.buffs[k].turns--; if (u.buffs[k].turns <= 0) delete u.buffs[k]; }
@@ -679,6 +763,10 @@
   async function winBattle() {
     if (B.over) return;
     B.over = true; B.busy = true;
+    const ep0 = bodyPt(enemyPos());
+    FX.skill('light', ep0.x, ep0.y, { ground: ep0.ground, from: ep0, big: true });
+    FX.shake(5);
+    sfx('win');
     if (B.boss) {
       pushLog('고목 대왕이 힘을 잃고 무릎을 꿇었다…');
       $('#cmdGrid').style.display = 'none';
@@ -692,6 +780,7 @@
     pushLog(`승리했다! 경험치 ${xp}를 얻었다.`);
     B.bag.seed = (B.bag.seed || 0) + 1;
     B.bag.fruit = (B.bag.fruit || 0) + 1;
+    FX.text(ep0.x, ep0.y - 10, '승리!', 'crit', { delay: 0.1 });
     await wait(900);
     const evo = await gainXp(a, xp);
     await wait(300);
@@ -702,9 +791,12 @@
   async function captureSuccess() {
     B.over = true; B.busy = true;
     pushLog(`계약 성공! ${B.enemy.name}${jI(B.enemy.name)} 마음을 열었다!`);
-    B.flash = 0.9;
-    for (let i = 0; i < 10; i++) { burst(enemyPos().x + rnd(-20, 20), enemyPos().y - 30, 'grass'); await wait(70); }
-    await wait(700);
+    const ep = bodyPt(enemyPos());
+    FX.flash('#ffe8b0', 0.3, 4);
+    FX.skill('heal', ep.x, ep.y, { ground: ep.ground, from: ep, big: true });
+    for (let i = 0; i < 4; i++) { FX.charm(ep.x, ep.y - 6, 'heart'); await wait(110); }
+    sfx('bondOk');
+    await wait(520);
     const e = B.enemy;
     const c = { line: e.line, stage: e.stage, lv: e.lv, xp: 0, hp: e.hp, status: {}, maxhp: 0 };
     recalc(c);
@@ -719,6 +811,8 @@
     B.over = true; B.busy = true;
     pushLog(msg || '눈앞이 흐려졌다…');
     $('#cmdGrid').style.display = 'none';
+    FX.flash('#200018', 0.35, 3);
+    sfx('fail');
     await wait(1100);
     B.active = false;
     if (B.onEnd) B.onEnd({ result: 'lose' });
@@ -821,14 +915,41 @@
   }
 
   // ── 이펙트 ────────────────────────────────────────────────
-  function floater(x, y, text, color) {
-    B.floaters.push({ x, y, text, color, life: 1 });
+  function sfx(kind) { try { if (global.Game && Game.sfx) Game.sfx(kind); } catch (e) {} }
+  function bodyPt(pos) { return { x: pos.x, y: pos.y - pos.h * 0.52, h: pos.h, ground: pos.y }; }
+  function hurtUnit(side, dir, k) {
+    k = k || 1;
+    const sign = dir >= 0 ? 1 : -1;
+    if (side === 'e') { B.hurtE = 1; B.kbE = 15 * k * sign; }
+    else { B.hurtP = 1; B.kbP = 15 * k * sign; }
   }
-  function burst(x, y, type) {
-    const col = (DATA.TYPES[type] || DATA.TYPES.grass).light;
-    for (let i = 0; i < 8; i++) {
-      B.fx.push({ x, y, vx: rnd(-60, 60), vy: rnd(-90, -20), life: 0.6, col, s: Math.random() < 0.4 ? 3 : 2 });
+  function startDash(side, dur) {
+    if (side === 'p') {
+      const a = playerPos(), e = enemyPos();
+      B.dashP = { t: 0, dur: dur || 0.4, dist: (e.x - a.x) * 0.42, hop: 10 };
+    } else {
+      const a = enemyPos(), e = playerPos();
+      B.dashE = { t: 0, dur: dur || 0.38, dist: (e.x - a.x) * 0.36, hop: 8 };
     }
+  }
+  function dashK(key) {
+    const d = B[key];
+    if (!d) return 0;
+    const p = clamp(d.t / d.dur, 0, 1);
+    return p < 0.26 ? p / 0.26 : Math.max(0, 1 - (p - 0.26) / 0.74);
+  }
+  function dashOff(key) { const d = B[key]; return d ? d.dist * dashK(key) : 0; }
+  function dashHop(key) { const d = B[key]; return d ? Math.sin(dashK(key) * Math.PI) * d.hop : 0; }
+
+  function statusPuff(pt, key) {
+    const col = (DATA.STATUS[key] || {}).color || '#fff';
+    for (let i = 0; i < 10; i++) {
+      FX.part(pt.x + rnd(-22, 22), pt.y + rnd(-18, 18), {
+        vx: rnd(-30, 30), vy: rnd(-90, -30), g: 60, shape: i % 3 ? 'dot' : 'bubble',
+        w: rnd(3, 6), col, max: rnd(0.3, 0.5), delay: rnd(0, 0.05)
+      });
+    }
+    FX.ring(pt.x, pt.y, { rx0: 6, rx1: 30, ys: 0.8, col, w: 2, max: 0.3, delay: 0.04 });
   }
 
   // ── 장면 ─────────────────────────────────────────────────
@@ -866,6 +987,16 @@
       tg.fillStyle = '#12060a'; tg.fillRect(0, 0, img.width, img.height);
       g.drawImage(tmp, x, y, w, h);
     } else g.drawImage(img, x, y, w, h);
+    // 피격 흰 깜발임 — 스프라이트 실루엣만 반짝인다
+    if (opts.flash > 0) {
+      const tmp = Art.cv(img.width, img.height), tg = tmp.getContext('2d');
+      tg.drawImage(img, 0, 0);
+      tg.globalCompositeOperation = 'source-in';
+      tg.fillStyle = '#ffffff'; tg.fillRect(0, 0, img.width, img.height);
+      g.globalAlpha = Math.min(0.38, opts.flash * 0.7);
+      g.drawImage(tmp, x, y, w, h);
+      g.globalAlpha = 1;
+    }
   }
 
   // 상태이상 칩 — 이름과 색으로 표시
@@ -910,57 +1041,44 @@
     }
     g.drawImage(bgCache[key], 0, 0, s.w, s.h);
 
+    // 카메라 셰이크 — 스프라이트·이펙트만 흘들고 UI는 고정
+    const so = FX.shakeOffset();
     g.save();
-    const sh = B.shake;
-    if (sh > 0) g.translate(rnd(-sh, sh), rnd(-sh, sh));
+    if (so.x || so.y) g.translate(so.x, so.y);
+
+    FX.drawLayer(g, 0);
 
     const ep = enemyPos();
-    const eimg = spriteImage(B.enemy.line, B.enemy.stage);
-    drawBattler(g, eimg, { x: ep.x + B.lungeE * -18, y: ep.y, h: ep.h }, { dark: false });
     const pp = playerPos();
     const a = activeCreature();
+    const eimg = spriteImage(B.enemy.line, B.enemy.stage);
     const pimg = spriteImage(a.line, a.stage);
-    drawBattler(g, pimg, { x: pp.x + B.lungeP * 26, y: pp.y, h: pp.h }, {});
+    drawBattler(g, eimg, { x: ep.x + dashOff('dashE') + B.kbE, y: ep.y - dashHop('dashE'), h: ep.h }, { flash: B.hurtE });
+    drawBattler(g, pimg, { x: pp.x + dashOff('dashP') + B.kbP, y: pp.y - dashHop('dashP'), h: pp.h }, { flash: B.hurtP });
     const hero = Art.battleHero();
     const hs = Math.min(110, s.h * 0.17) / hero.height;
     g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 18, hero.width * hs, hero.height * hs);
     g.fillStyle = 'rgba(20,30,15,.3)';
     g.beginPath(); g.ellipse(s.w * 0.83, pp.y - 14, 22, 5, 0, 0, Math.PI * 2); g.fill();
 
-    // 보호막 / 반사 표시
+    // 보호막 / 반사 링 (살아 있는 동안 은은하게 꿈틀)
+    const pulse = 0.55 + 0.22 * Math.sin(B.anim * 6);
     const ring = (u, p, col) => {
-      g.strokeStyle = col; g.lineWidth = 2; g.globalAlpha = 0.75;
+      g.strokeStyle = col; g.lineWidth = 2; g.globalAlpha = pulse;
+      g.beginPath(); g.ellipse(p.x, p.y - p.h * 0.42, p.h * 0.36, p.h * 0.42, 0, 0, Math.PI * 2); g.stroke();
+      g.globalAlpha = pulse * 0.45; g.lineWidth = 4;
       g.beginPath(); g.ellipse(p.x, p.y - p.h * 0.42, p.h * 0.36, p.h * 0.42, 0, 0, Math.PI * 2); g.stroke();
       g.globalAlpha = 1;
     };
-    if (B.enemy.shield) ring(B.enemy, ep, '#9fe0ff');
-    if (a.shield) ring(a, pp, '#9fe0ff');
-    if (B.enemy.reflect) ring(B.enemy, ep, '#ffc48a');
-    if (a.reflect) ring(a, pp, '#ffc48a');
+    if (B.enemy.shield) ring(B.enemy, { x: ep.x + B.kbE, y: ep.y, h: ep.h }, '#9fe0ff');
+    if (a.shield) ring(a, { x: pp.x + B.kbP, y: pp.y, h: pp.h }, '#9fe0ff');
+    if (B.enemy.reflect) ring(B.enemy, { x: ep.x + B.kbE, y: ep.y, h: ep.h }, '#ffc48a');
+    if (a.reflect) ring(a, { x: pp.x + B.kbP, y: pp.y, h: pp.h }, '#ffc48a');
 
-    if (B.hurtE > 0) {
-      g.globalAlpha = B.hurtE * 0.6;
-      g.fillStyle = '#ffffff';
-      g.fillRect(0, 0, s.w, s.h);
-      g.globalAlpha = 1;
-    }
-    for (const p of B.fx) {
-      g.globalAlpha = Math.max(0, p.life);
-      g.fillStyle = p.col;
-      g.fillRect(p.x, p.y, p.s, p.s);
-    }
-    g.globalAlpha = 1;
-    g.font = 'bold 20px "Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-    g.textAlign = 'center';
-    for (const f of B.floaters) {
-      g.globalAlpha = Math.min(1, f.life * 1.6);
-      g.lineWidth = 3; g.strokeStyle = 'rgba(20,10,6,.85)';
-      g.strokeText(f.text, f.x, f.y);
-      g.fillStyle = f.color;
-      g.fillText(f.text, f.x, f.y);
-    }
-    g.globalAlpha = 1;
+    FX.drawLayer(g, 1);
+    FX.drawLayer(g, 2);
     g.restore();
+    FX.drawFlash(g, s.w, s.h);
 
     // 상태 칩
     drawChips(g, B.enemy, 12, 78);
@@ -969,14 +1087,20 @@
 
   function hudLoop() {
     if (!B.active) return;
-    B.anim += 1 / 60;
-    B.shake *= 0.86; if (B.shake < 0.2) B.shake = 0;
-    B.lungeP *= 0.88; B.lungeE *= 0.88;
-    B.hurtP *= 0.9; B.hurtE *= 0.9;
-    for (const p of B.fx) { p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 180 / 60; p.life -= 0.04; }
-    B.fx = B.fx.filter(p => p.life > 0);
-    for (const f of B.floaters) { f.y -= 0.7; f.life -= 0.014; }
-    B.floaters = B.floaters.filter(f => f.life > 0);
+    const now = performance.now();
+    let dt = B._last ? (now - B._last) / 1000 : 1 / 60;
+    B._last = now;
+    if (!(dt > 0)) dt = 1 / 60;
+    if (dt > 0.06) dt = 0.06;
+    B.anim += dt;
+    B.hurtP = Math.max(0, B.hurtP - dt * 10);
+    B.hurtE = Math.max(0, B.hurtE - dt * 10);
+    B.kbP -= B.kbP * Math.min(1, dt * 11);
+    B.kbE -= B.kbE * Math.min(1, dt * 11);
+    if (Math.abs(B.kbP) < 0.2) B.kbP = 0;
+    if (Math.abs(B.kbE) < 0.2) B.kbE = 0;
+    for (const k of ['dashP', 'dashE']) { const d = B[k]; if (d) { d.t += dt; if (d.t > d.dur) B[k] = null; } }
+    FX.update(dt);
     renderScene();
     requestAnimationFrame(hudLoop);
   }
