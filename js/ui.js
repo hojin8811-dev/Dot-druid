@@ -222,6 +222,7 @@
       body.appendChild(bar);
 
       const single = lines.filter(l => DATA.stagesOf(l) === 1).length;
+      const speciesCount = lines.reduce((n, l) => n + DATA.stagesOf(l), 0);
 
       // 속성별 구룹
       DATA.TYPE_ORDER.forEach(type => {
@@ -292,7 +293,8 @@
 
       const tie = el('div', 'sub');
       tie.style.cssText = 'font-size:10.5px;line-height:1.5;padding:2px 3px 10px;color:#8f7f5a;';
-      tie.textContent = `전체 ${lines.length}계열 · 1단계 ${single}종 수록. 1단계만 있는 ${single}계열은 2·3단계를 다음 업데이트에서 채웁니다.`;
+      tie.textContent = `전체 ${lines.length}계열 · ${speciesCount}종 수록.`
+        + (single ? ` 1단계만 있는 ${single}계열은 2·3단계를 다음 업데이트에서 채웁니다.` : ' 전 계열 3단계 진화 완성.');
       body.appendChild(tie);
     },
 
