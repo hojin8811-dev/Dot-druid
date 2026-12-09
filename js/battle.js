@@ -895,7 +895,7 @@
   }
 
   function drawFit(g, img, dx, scale, dark) {
-    if (!img) return;
+    if (!img || !img.width) return;
     const w = img.width, h = img.height;
     const s = Math.min(160 / w, 160 / h) * scale;
     const x = 90 - w * s / 2 + dx, y = 170 - h * s;
@@ -972,7 +972,7 @@
   }
 
   function drawBattler(g, img, pos, opts) {
-    if (!img) return;
+    if (!img || !img.width || !img.height) return;
     const maxH = pos.h;
     const s = Math.min(maxH / img.height, (maxH * 1.1) / img.width);
     const w = img.width * s, h = img.height * s;
@@ -1039,7 +1039,7 @@
       bgCache[key] = Art.battleBg(B.mode);
       bgCache[key + '_r'] = Art.ready(['tree_pine', 'tree_oak', 'tree_broad', 'tree_dead']);
     }
-    g.drawImage(bgCache[key], 0, 0, s.w, s.h);
+    if (bgCache[key] && bgCache[key].width) g.drawImage(bgCache[key], 0, 0, s.w, s.h);
 
     // 카메라 셰이크 — 스프라이트·이펙트만 흘들고 UI는 고정
     const so = FX.shakeOffset();
@@ -1056,8 +1056,10 @@
     drawBattler(g, eimg, { x: ep.x + dashOff('dashE') + B.kbE, y: ep.y - dashHop('dashE'), h: ep.h }, { flash: B.hurtE });
     drawBattler(g, pimg, { x: pp.x + dashOff('dashP') + B.kbP, y: pp.y - dashHop('dashP'), h: pp.h }, { flash: B.hurtP });
     const hero = Art.battleHero();
-    const hs = Math.min(110, s.h * 0.17) / hero.height;
-    g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 18, hero.width * hs, hero.height * hs);
+    if (hero && hero.width && hero.height) {
+      const hs = Math.min(110, s.h * 0.17) / hero.height;
+      g.drawImage(hero, s.w * 0.83 - hero.width * hs / 2, pp.y - hero.height * hs - 18, hero.width * hs, hero.height * hs);
+    }
     g.fillStyle = 'rgba(20,30,15,.3)';
     g.beginPath(); g.ellipse(s.w * 0.83, pp.y - 14, 22, 5, 0, 0, Math.PI * 2); g.fill();
 
