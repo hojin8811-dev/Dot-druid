@@ -329,8 +329,10 @@
       const total = pool.reduce((a, b) => a + b.w, 0);
       let r = Math.random() * total, pick = pool[0];
       for (const p of pool) { r -= p.w; if (r <= 0) { pick = p; break; } }
+      // 2단계 야생은 선두가 한 번 진화한 뒤(lv3)부터 섞여 나온다 — 초반 즉사 방지
+      const lead = s.party[0];
       let stage = 1;
-      if (pick.line !== 'G10' && Math.random() < 0.22) stage = 2;
+      if (pick.line !== 'G10' && lead && lead.lv >= 3 && Math.random() < 0.22) stage = 2;
       const lv = Math.round((pick.lv[0] + Math.random() * (pick.lv[1] - pick.lv[0])) + (stage - 1) * 2);
       Engine.stop();
       Engine.active = false;
@@ -365,7 +367,8 @@
       this.addDex(c);
       if (s.party.length < 3) s.party.push(c);
       else s.box.push(c);
-      UI.toast(`${DATA.species(c.line, c.stage).name}이(가) 파티에 합류!`);
+      const nm = DATA.species(c.line, c.stage).name;
+      UI.toast(`${nm}${(/[가-힣]/.test(nm.slice(-1)) && (nm.charCodeAt(nm.length-1)-0xAC00)%28 ? '이' : '가')} 파티에 합류!`);
     },
 
     addDex(c) {

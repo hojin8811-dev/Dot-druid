@@ -280,6 +280,22 @@
             }
           }
           card.appendChild(chain);
+
+          // 대표 기술 칩 — 1~3단계 기술 이름 + 개성 태그 (한 줄 컴팩트)
+          const skWrap = el('div', 'dexsk');
+          for (let st = 1; st <= nStages; st++) {
+            const sp2 = DATA.species(line, st);
+            const sig = sp2.skills[0];
+            const seen2 = !!s.dex[sp2.id];
+            const hid2 = !seen2 && !all;
+            const chip = el('div', 'skchip' + (hid2 ? ' locked' : ''));
+            chip.style.borderLeftColor = DATA.TYPES[sp2.type].color;
+            const tg = hid2 ? '' : (DATA.tagsOf(sig) || []).slice(0, 2).join(' · ');
+            chip.innerHTML = `<b>${hid2 ? '???' : sig.name}</b><i>${tg || (hid2 ? '' : '고유 기술')}</i>`;
+            skWrap.appendChild(chip);
+          }
+          card.appendChild(skWrap);
+
           const first = DATA.species(line, 1);
           const desc = el('div', 'sub');
           desc.style.cssText = 'margin-top:5px;line-height:1.45;';

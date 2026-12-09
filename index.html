@@ -146,6 +146,12 @@ canvas{display:block; image-rendering:pixelated; image-rendering:crisp-edges;}
 .dexchain .slot.locked canvas{filter:brightness(0) opacity(.55);}
 .dexchain .slot .cn{font-size:9.5px; color:#b8a67c; text-align:center; line-height:1.1;}
 .dexchain .slot.big img,.dexchain .slot.big canvas{width:112px; height:112px;}
+.dexsk{display:flex; gap:3px; margin-top:5px;}
+.dexsk .skchip{flex:1; min-width:0; display:flex; flex-direction:column; gap:0; padding:3px 4px 3px 6px; background:#1c1209; border:1px solid #150d07; border-left-width:3px;}
+.dexsk .skchip b{font-size:9.5px; color:#f0e2bc; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.35;}
+.dexsk .skchip i{font-style:normal; font-size:8.5px; color:#9fb87a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.3;}
+.dexsk .skchip.locked b{color:#6f6248;}
+.dexsk .skchip.locked i{display:none;}
 .bagitem{display:flex; align-items:center; gap:10px; padding:9px; background:#2b1d12; border:1px solid #150d07; margin-bottom:6px;}
 .bagitem .ic{width:30px; height:30px; display:flex; align-items:center; justify-content:center;}
 .bagitem .ic canvas{width:26px; height:26px;}
@@ -182,9 +188,14 @@ canvas{display:block; image-rendering:pixelated; image-rendering:crisp-edges;}
 .cmd .tx i{font-style:normal; font-size:10px; color:#bda87c;}
 #subPanel{display:none; flex-direction:column; gap:4px;}
 #subPanel.on{display:flex;}
-.subrow{display:flex; align-items:center; gap:6px; padding:7px 9px; background:linear-gradient(180deg,#4a3018,#2b1d12); border:2px solid #150d07; box-shadow:inset 0 1px 0 #7a5430; font-size:12.5px; text-align:left;}
+.subrow{display:grid; grid-template-columns:1fr auto; align-items:center; gap:1px 6px; padding:6px 9px; background:linear-gradient(180deg,#4a3018,#2b1d12); border:2px solid #150d07; box-shadow:inset 0 1px 0 #7a5430; font-size:12.5px; text-align:left;}
 .subrow:active{transform:translateY(1px);}
-.subrow .pw{margin-left:auto; font-size:11px; color:#c8b48a;}
+.subrow .skl{display:flex; align-items:center; gap:5px; min-width:0;}
+.subrow .skl b{font-size:12.5px; color:#f8f0d0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:700;}
+.subrow .skl .tp{font-style:normal; font-size:9px; padding:0 3px; line-height:1.45; border:1px solid currentColor; opacity:.95; flex:0 0 auto;}
+.subrow .pw{font-size:10.5px; color:#c8b48a; white-space:nowrap;}
+.subrow .tg{grid-column:1 / -1; display:flex; gap:3px; flex-wrap:wrap;}
+.subrow .tg em{font-style:normal; font-size:9px; line-height:1.5; color:#d6e8b0; background:#1e1409; border:1px solid #3a2718; padding:0 4px;}
 .subrow .mx{color:#e05a5a; font-weight:700;}
 #subBack{margin-top:2px; text-align:center; font-size:11px; color:#d8c49a; padding:6px; border:1px solid #3a2718; background:#1e1409;}
 
@@ -344,12 +355,12 @@ canvas{display:block; image-rendering:pixelated; image-rendering:crisp-edges;}
   <div id="banner"><div class="b1" id="bannerText"></div></div>
 </div>
 
-<script src="js/data.js?v=10"></script>
-<script src="js/art.js?v=10"></script>
-<script src="js/mapdata.js?v=10"></script>
-<script src="js/engine.js?v=10"></script>
-<script src="js/battle.js?v=10"></script>
-<script src="js/ui.js?v=10"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/data.js?v=11"></script>
+<script src="js/art.js?v=11"></script>
+<script src="js/mapdata.js?v=11"></script>
+<script src="js/engine.js?v=11"></script>
+<script src="js/battle.js?v=11"></script>
+<script src="js/ui.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
